@@ -43,3 +43,24 @@ También se observa una organización clara de clases, funciones y módulos, ade
 La principal dificultad es el tamaño del proyecto. Eigen contiene 1572 archivos relevantes y más de 277000 líneas de código, por lo que generar documentación para todo el repositorio podría producir una cantidad muy grande de páginas y aumentar el tiempo de procesamiento.
 
 Además, el uso intensivo de templates y archivos de cabecera puede hacer que la documentación generada sea más compleja. Debido al tamaño total del proyecto, puede resultar conveniente seleccionar un subsistema coherente para la generación de documentación.
+
+## Alcance seleccionado para Doxygen
+
+Debido al tamaño total de Eigen, que supera las 277000 líneas de código en los archivos analizados, se decidió limitar la generación de documentación al subsistema `Eigen/src/Core`.
+
+Este subsistema contiene una parte central de la biblioteca, relacionada con las estructuras y operaciones fundamentales utilizadas por Eigen, y mantiene un tamaño suficientemente amplio para realizar el análisis requerido sin procesar el proyecto completo.
+
+El tamaño del subsistema se verificó mediante:
+
+`cloc Eigen\src\Core --include-ext=h,hpp,hh,hxx,c,cc,cpp,cxx`
+
+El resultado obtenido fue:
+
+| Lenguaje | Archivos | Líneas de código |
+|---|---:|---:|
+| C/C++ Header | 221 | 92368 |
+| Total | 221 | 92368 |
+
+Además, `cloc` reportó 16581 líneas de comentarios dentro del subsistema.
+
+Por lo tanto, `Eigen/src/Core` supera ampliamente los requisitos mínimos de 30 archivos fuente relevantes y 10000 líneas de código, manteniendo al mismo tiempo un alcance más manejable para la generación de documentación mediante Doxygen.
