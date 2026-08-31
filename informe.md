@@ -303,3 +303,35 @@ El historial completo puede consultarse mediante:
 `git log --graph --oneline --decorate --all`
 
 Esta salida permite observar las ramas utilizadas, sus commits y los puntos donde fueron integradas nuevamente en la rama principal.
+
+## 6.1 Historial del repositorio
+
+Como evidencia de la estrategia de ramas e integración utilizada durante el laboratorio, se obtuvo la siguiente salida mediante git log --graph --oneline --decorate --all:
+
+* 29de354 (HEAD -> final-report, origin/final-report) Complete final report and README
+*   302b79f (origin/main, origin/HEAD, main) Merge static documentation site
+|\
+| * 013566e (origin/static-site, static-site) Ignore local Netlify configuration
+| * 3ac40e9 Build static documentation site
+|/
+*   e95074a Merge Sphinx documentation
+|\
+| * 5b4c0e1 (origin/sphinx-docs, sphinx-docs) Add python-control selection evidence
+| * 9dcf366 Configure Sphinx documentation for python-control
+* |   8e12ed7 Merge Doxygen documentation
+|\ \
+| * | f0484c4 (origin/doxygen-docs, doxygen-docs) Add Eigen selection evidence
+| * | 39e0b75 Configure Doxygen documentation for Eigen Core
+| |/
+* | 3e91eac Merge project selection
+|\|
+| * 00e8b68 (origin/project-selection, project-selection) Define Eigen Core documentation scope
+| * 243fe48 Document selected open source projects
+|/
+*   c8dc364 Merge Git branching work
+|\
+| * 510f429 (origin/git-branching, git-branching) Complete Git branching exercises and analysis
+|/
+* d4c1c00 Initialize laboratory repository
+
+El historial muestra el desarrollo de las partes principales en ramas independientes y su integración posterior en main. También supera el mínimo de ocho commits sustantivos solicitado para el laboratorio.
