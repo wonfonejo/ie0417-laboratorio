@@ -308,8 +308,13 @@ Esta salida permite observar las ramas utilizadas, sus commits y los puntos dond
 
 Como evidencia de la estrategia de ramas e integración utilizada durante el laboratorio, se obtuvo la siguiente salida mediante git log --graph --oneline --decorate --all:
 
-* 29de354 (HEAD -> final-report, origin/final-report) Complete final report and README
-*   302b79f (origin/main, origin/HEAD, main) Merge static documentation site
+* 45a0f5d (HEAD -> main, tag: v1.0-laboratorio, origin/main, origin/HEAD) Fix README formatting and encoding
+*   e315549 Merge final report
+|\
+| * a8bbebd (origin/final-report, final-report) Add Git history evidence
+| * 29de354 Complete final report and README
+|/
+*   302b79f Merge static documentation site
 |\
 | * 013566e (origin/static-site, static-site) Ignore local Netlify configuration
 | * 3ac40e9 Build static documentation site
