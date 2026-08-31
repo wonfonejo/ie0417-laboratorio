@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1nested__eval_3_01_return_by_value_3_01_derived_01_4_00_01n_00_01_plain_object_01_4 =
+[
+    [ "type", "struct_eigen_1_1internal_1_1nested__eval_3_01_return_by_value_3_01_derived_01_4_00_01n_00_01_plain_object_01_4.html#abf046167dd05353784ad91b8f8c12a08", null ]
+];

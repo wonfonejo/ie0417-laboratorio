@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1find__largest__packet__helper_3_01_size_00_01_packet_type_00_01false_01_4 =
+[
+    [ "type", "struct_eigen_1_1internal_1_1find__largest__packet__helper_3_01_size_00_01_packet_type_00_01false_01_4.html#ab3bb76f2397b2a36e1840a62a5c5af05", null ]
+];

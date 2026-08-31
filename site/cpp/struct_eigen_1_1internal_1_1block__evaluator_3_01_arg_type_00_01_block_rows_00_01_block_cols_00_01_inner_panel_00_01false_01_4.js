@@ -1,0 +1,5 @@
+var struct_eigen_1_1internal_1_1block__evaluator_3_01_arg_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01false_01_4 =
+[
+    [ "XprType", "struct_eigen_1_1internal_1_1block__evaluator_3_01_arg_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01false_01_4.html#ad4be626d0ad58b765994d401c3b30532", null ],
+    [ "block_evaluator", "struct_eigen_1_1internal_1_1block__evaluator_3_01_arg_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01false_01_4.html#a839dd8ee5affb811677f3c10778fc0ea", null ]
+];

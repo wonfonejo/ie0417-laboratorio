@@ -1,0 +1,5 @@
+var struct_eigen_1_1internal_1_1abs__knowing__score_3_01_scalar_00_01typename_01scalar__score__coeff5c3b449f8772ed2666062ac71b9807cd =
+[
+    [ "result_type", "struct_eigen_1_1internal_1_1abs__knowing__score_3_01_scalar_00_01typename_01scalar__score__coeff5c3b449f8772ed2666062ac71b9807cd.html#ad2114421f6f39d75bdc35303cbc73350", null ],
+    [ "operator()", "struct_eigen_1_1internal_1_1abs__knowing__score_3_01_scalar_00_01typename_01scalar__score__coeff5c3b449f8772ed2666062ac71b9807cd.html#a27e9ab885707ed4500f6ad2caa304273", null ]
+];

@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1evaluator__traits_3_01_band_matrix_wrapper_3_01_coefficients_type___736f445bedaa1c0f9dee9820e0cc098c =
+[
+    [ "Shape", "struct_eigen_1_1internal_1_1evaluator__traits_3_01_band_matrix_wrapper_3_01_coefficients_type___736f445bedaa1c0f9dee9820e0cc098c.html#a013d8d5cfcd040f7cc48c4df8da2fbe9", null ]
+];

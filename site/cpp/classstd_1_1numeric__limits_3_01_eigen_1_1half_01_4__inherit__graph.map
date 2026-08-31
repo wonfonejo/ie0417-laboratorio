@@ -1,0 +1,11 @@
+<map id="std::numeric_limits&lt; Eigen::half &gt;" name="std::numeric_limits&lt; Eigen::half &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="253,80,384,123"/>
+<area shape="rect" id="Node000003" href="$classstd_1_1numeric__limits_3_01const_01_eigen_1_1half_01_4.html" title=" " alt="" coords="436,5,580,48"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="388,71,450,49,455,48,390,76"/>
+<area shape="rect" id="Node000004" href="$classstd_1_1numeric__limits_3_01const_01volatile_01_eigen_1_1half_01_4.html" title=" " alt="" coords="434,72,582,131"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="400,99,437,101,432,102,400,104"/>
+<area shape="rect" id="Node000005" href="$classstd_1_1numeric__limits_3_01volatile_01_eigen_1_1half_01_4.html" title=" " alt="" coords="432,155,584,197"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="389,126,455,154,449,154,388,132"/>
+<area shape="rect" id="Node000002" href="$struct_eigen_1_1half__impl_1_1numeric__limits__half__impl.html" title=" " alt="" coords="5,80,205,123"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,99,255,101,250,102,220,104"/>
+</map>

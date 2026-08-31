@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1traits_3_01_ref_3_01_plain_object_type___00_01_options___00_01_stride_type___01_4_01_4_1_1match =
+[
+    [ "type", "struct_eigen_1_1internal_1_1traits_3_01_ref_3_01_plain_object_type___00_01_options___00_01_stride_type___01_4_01_4_1_1match.html#acc429492e3129c552048fc24ef6e39d7", null ]
+];

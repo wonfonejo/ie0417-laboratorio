@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1find__coeff__loop_3_01_evaluator_00_01_func_00_01false_00_01false_01_4 =
+[
+    [ "Scalar", "struct_eigen_1_1internal_1_1find__coeff__loop_3_01_evaluator_00_01_func_00_01false_00_01false_01_4.html#acdfa78d5c8abf58b988a5ffa5f840c1c", null ]
+];

@@ -1,0 +1,7 @@
+<map id="Eigen::Map&lt; Transpositions&lt; SizeAtCompileTime, MaxSizeAtCompileTime, StorageIndex_ &gt;, PacketAccess &gt;" name="Eigen::Map&lt; Transpositions&lt; SizeAtCompileTime, MaxSizeAtCompileTime, StorageIndex_ &gt;, PacketAccess &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="325,39,594,97"/>
+<area shape="rect" id="Node000002" href="$class_eigen_1_1_map_base.html" title=" " alt="" coords="52,5,230,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="245,38,327,50,322,51,246,43"/>
+<area shape="rect" id="Node000003" href="$class_eigen_1_1_transpositions_base.html" title=" " alt="" coords="5,72,277,147"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="292,87,327,85,322,86,293,92"/>
+</map>

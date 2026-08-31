@@ -1,0 +1,7 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$struct_eigen_1_1_eigen_base.html" title=" " alt="" coords="5,13,213,56"/>
+<area shape="rect" id="Node000001" href="$class_eigen_1_1_permutation_base.html" title=" " alt="" coords="261,5,423,64"/>
+<area shape="poly" id="edge757_Node000000_Node000001" title=" " alt="" coords="228,32,263,34,257,35,229,37"/>
+<area shape="rect" id="Node000002" href="$class_eigen_1_1_permutation_wrapper.html" title="Class to view a vector of integers as a permutation matrix." alt="" coords="471,13,651,56"/>
+<area shape="poly" id="edge758_Node000001_Node000002" title=" " alt="" coords="438,32,473,35,468,35,438,37"/>
+</map>

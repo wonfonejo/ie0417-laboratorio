@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1redux__novec__linear__unroller_3_01_func_00_01_evaluator_00_01_start_00_010_01_4 =
+[
+    [ "Scalar", "struct_eigen_1_1internal_1_1redux__novec__linear__unroller_3_01_func_00_01_evaluator_00_01_start_00_010_01_4.html#a00867b553a99befe33d072cdd6df324f", null ]
+];

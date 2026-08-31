@@ -1,0 +1,5 @@
+var struct_eigen_1_1internal_1_1traits_3_01_transpositions_3_01_size_at_compile_time_00_01_max_size_763ab740987bf21dedc0766329c53fdb =
+[
+    [ "IndicesType", "struct_eigen_1_1internal_1_1traits_3_01_transpositions_3_01_size_at_compile_time_00_01_max_size_763ab740987bf21dedc0766329c53fdb.html#a69dc2fe2f99485c2c93c67b0041b6b12", null ],
+    [ "StorageKind", "struct_eigen_1_1internal_1_1traits_3_01_transpositions_3_01_size_at_compile_time_00_01_max_size_763ab740987bf21dedc0766329c53fdb.html#a6a248db957a487c52055b147171116bd", null ]
+];

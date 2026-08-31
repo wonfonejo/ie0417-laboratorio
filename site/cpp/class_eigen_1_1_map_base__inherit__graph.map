@@ -1,0 +1,33 @@
+<map id="Eigen::MapBase&lt; Derived, Level &gt;" name="Eigen::MapBase&lt; Derived, Level &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,600,184,643"/>
+<area shape="rect" id="Node000002" href="$class_eigen_1_1_map.html" title=" " alt="" coords="264,5,469,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,584,114,469,142,317,160,240,181,171,204,114,230,74,265,52,262,56,234,78,209,116,186,173,165,242,147,318,119,470,103,585"/>
+<area shape="rect" id="Node000003" href="$class_eigen_1_1_map.html" title=" " alt="" coords="282,88,451,147"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="93,584,98,498,105,443,117,383,134,323,158,263,190,206,230,157,253,139,283,128,279,132,256,144,234,161,194,209,163,265,139,324,122,385,111,444,103,498,98,585"/>
+<area shape="rect" id="Node000004" href="$class_eigen_1_1_map.html" title=" " alt="" coords="278,171,455,277"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="99,584,114,522,139,444,177,361,201,323,230,287,251,269,279,254,275,258,254,273,234,291,205,326,181,364,144,445,119,523,105,585"/>
+<area shape="rect" id="Node000005" href="$class_eigen_1_1_map.html" title=" " alt="" coords="250,301,483,376"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="105,585,124,540,150,487,186,433,230,386,251,373,248,378,233,390,190,436,155,489,129,542,110,586"/>
+<area shape="rect" id="Node000006" href="$class_eigen_1_1_map.html" title=" " alt="" coords="292,400,440,443"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="112,586,160,517,193,482,230,452,260,438,294,429,290,433,262,443,233,457,196,486,164,521,117,588"/>
+<area shape="rect" id="Node000007" href="$class_eigen_1_1_map.html" title=" " alt="" coords="292,467,440,509"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="129,588,176,551,231,519,293,499,290,503,233,524,179,556,133,591"/>
+<area shape="rect" id="Node000008" href="$class_eigen_1_1_map.html" title=" " alt="" coords="284,533,449,576"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="197,594,285,573,281,577,200,598"/>
+<area shape="rect" id="Node000009" href="$class_eigen_1_1_map.html" title=" " alt="" coords="274,600,458,643"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="198,619,276,620,272,623,200,624"/>
+<area shape="rect" id="Node000010" href="$class_eigen_1_1_map.html" title=" " alt="" coords="279,667,454,709"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="198,644,281,665,276,668,200,649"/>
+<area shape="rect" id="Node000011" href="$class_eigen_1_1_map.html" title=" " alt="" coords="274,733,458,776"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="130,651,179,687,233,719,276,736,271,738,231,724,176,691,132,656"/>
+<area shape="rect" id="Node000012" href="$class_eigen_1_1_map.html" title=" " alt="" coords="287,800,446,859"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="115,653,165,722,197,756,233,786,259,800,289,813,284,814,257,805,230,790,193,760,161,725,116,659"/>
+<area shape="rect" id="Node000013" href="$class_eigen_1_1_map_3_01_permutation_matrix_3_01_size_at_compile_time_00_01_max_size_at_compile_66a1e10ae4db42d6363fa8f6f7a7be45.html" title=" " alt="" coords="232,883,501,941"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="106,655,126,705,152,762,187,820,209,846,233,869,251,882,246,883,230,873,205,849,183,823,147,765,121,707,106,661"/>
+<area shape="rect" id="Node000014" href="$class_eigen_1_1_map_3_01_transpositions_3_01_size_at_compile_time_00_01_max_size_at_compile_time6b48bb88d22d4b22c4bc1d2ca31538c4.html" title=" " alt="" coords="232,965,501,1024"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="101,655,116,721,140,800,157,841,178,881,203,919,233,951,249,965,244,965,230,955,199,922,173,884,152,843,134,802,110,722,100,661"/>
+<area shape="rect" id="Node000015" href="$class_eigen_1_1_ref_base.html" title=" " alt="" coords="287,1048,446,1075"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="96,655,105,737,113,787,125,839,142,893,165,945,195,993,233,1034,259,1049,289,1060,284,1060,256,1054,230,1038,191,996,161,948,137,895,120,841,108,788,100,738,96,661"/>
+<area shape="rect" id="Node000016" href="$class_eigen_1_1_ref_base.html" title=" " alt="" coords="275,1099,458,1125"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="95,656,101,746,107,802,118,862,135,923,159,983,192,1037,233,1085,253,1098,277,1109,272,1108,251,1103,230,1089,187,1040,154,985,130,925,113,863,102,803,95,747,94,661"/>
+</map>

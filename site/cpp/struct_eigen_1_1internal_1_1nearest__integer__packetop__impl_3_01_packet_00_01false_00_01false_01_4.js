@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1nearest__integer__packetop__impl_3_01_packet_00_01false_00_01false_01_4 =
+[
+    [ "Scalar", "struct_eigen_1_1internal_1_1nearest__integer__packetop__impl_3_01_packet_00_01false_00_01false_01_4.html#aa6d5e0b1f8217f07a23e802a7f24d291", null ]
+];

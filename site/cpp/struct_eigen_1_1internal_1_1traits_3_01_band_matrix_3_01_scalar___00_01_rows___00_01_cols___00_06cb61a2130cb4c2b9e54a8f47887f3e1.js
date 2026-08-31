@@ -1,0 +1,7 @@
+var struct_eigen_1_1internal_1_1traits_3_01_band_matrix_3_01_scalar___00_01_rows___00_01_cols___00_06cb61a2130cb4c2b9e54a8f47887f3e1 =
+[
+    [ "CoefficientsType", "struct_eigen_1_1internal_1_1traits_3_01_band_matrix_3_01_scalar___00_01_rows___00_01_cols___00_06cb61a2130cb4c2b9e54a8f47887f3e1.html#a0b2a24c6b4627c6a0c3bf96322967244", null ],
+    [ "Scalar", "struct_eigen_1_1internal_1_1traits_3_01_band_matrix_3_01_scalar___00_01_rows___00_01_cols___00_06cb61a2130cb4c2b9e54a8f47887f3e1.html#ab207add29f0e9f429e28d2b3a5d5d8c2", null ],
+    [ "StorageIndex", "struct_eigen_1_1internal_1_1traits_3_01_band_matrix_3_01_scalar___00_01_rows___00_01_cols___00_06cb61a2130cb4c2b9e54a8f47887f3e1.html#a832259c6586ba5738087adff9b219db5", null ],
+    [ "StorageKind", "struct_eigen_1_1internal_1_1traits_3_01_band_matrix_3_01_scalar___00_01_rows___00_01_cols___00_06cb61a2130cb4c2b9e54a8f47887f3e1.html#acf31c708b467eda1f7865f01f1298d98", null ]
+];

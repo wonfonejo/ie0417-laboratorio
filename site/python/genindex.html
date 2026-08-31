@@ -1,0 +1,1776 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="#"><link rel="search" title="Search" href="search.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 --><title>Index - python-control commit a7754794 documentation</title>
+<link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">python-control commit a7754794 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  
+  <span class="sidebar-brand-text">python-control commit a7754794 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="overview.html">Descripción general</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="api/modules.html">control</a><input aria-label="Toggle navigation of control" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="api/control.html">control package</a><input aria-label="Toggle navigation of control package" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/control.flatsys.html">control.flatsys package</a><input aria-label="Toggle navigation of control.flatsys package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/control.flatsys.basis.html">control.flatsys.basis module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/control.flatsys.bezier.html">control.flatsys.bezier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/control.flatsys.bspline.html">control.flatsys.bspline module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/control.flatsys.flatsys.html">control.flatsys.flatsys module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/control.flatsys.linflat.html">control.flatsys.linflat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/control.flatsys.poly.html">control.flatsys.poly module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/control.flatsys.systraj.html">control.flatsys.systraj module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="api/control.matlab.html">control.matlab package</a><input aria-label="Toggle navigation of control.matlab package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="api/control.matlab.timeresp.html">control.matlab.timeresp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/control.matlab.wrappers.html">control.matlab.wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.bdalg.html">control.bdalg module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.canonical.html">control.canonical module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.config.html">control.config module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.ctrlplot.html">control.ctrlplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.ctrlutil.html">control.ctrlutil module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.delay.html">control.delay module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.descfcn.html">control.descfcn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.dtime.html">control.dtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.exception.html">control.exception module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.frdata.html">control.frdata module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.freqplot.html">control.freqplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.grid.html">control.grid module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.iosys.html">control.iosys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.lti.html">control.lti module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.margins.html">control.margins module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.mateqn.html">control.mateqn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.modelsimp.html">control.modelsimp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.nichols.html">control.nichols module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.nlsys.html">control.nlsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.optimal.html">control.optimal module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.passivity.html">control.passivity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.phaseplot.html">control.phaseplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.pzmap.html">control.pzmap module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.rlocus.html">control.rlocus module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.robust.html">control.robust module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.sisotool.html">control.sisotool module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.statefbk.html">control.statefbk module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.statesp.html">control.statesp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.stochsys.html">control.stochsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.sysnorm.html">control.sysnorm module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.timeplot.html">control.timeplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.timeresp.html">control.timeresp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api/control.xferfcn.html">control.xferfcn module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          
+<section class="genindex-section">
+  <h1 id="index">Index</h1>
+  <div class="genindex-jumpbox"><a href="#A"><strong>A</strong></a> | <a href="#B"><strong>B</strong></a> | <a href="#C"><strong>C</strong></a> | <a href="#D"><strong>D</strong></a> | <a href="#E"><strong>E</strong></a> | <a href="#F"><strong>F</strong></a> | <a href="#G"><strong>G</strong></a> | <a href="#H"><strong>H</strong></a> | <a href="#I"><strong>I</strong></a> | <a href="#L"><strong>L</strong></a> | <a href="#M"><strong>M</strong></a> | <a href="#N"><strong>N</strong></a> | <a href="#O"><strong>O</strong></a> | <a href="#P"><strong>P</strong></a> | <a href="#Q"><strong>Q</strong></a> | <a href="#R"><strong>R</strong></a> | <a href="#S"><strong>S</strong></a> | <a href="#T"><strong>T</strong></a> | <a href="#U"><strong>U</strong></a> | <a href="#V"><strong>V</strong></a> | <a href="#W"><strong>W</strong></a> | <a href="#Z"><strong>Z</strong></a></div>
+</section>
+<section id="A" class="genindex-section">
+  <h2>A</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.A">A (control.statesp.StateSpace attribute)</a>
+</li>
+        <li><a href="api/control.statefbk.html#control.statefbk.acker">acker() (in module control.statefbk)</a>
+</li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.append">append() (control.frdata.FrequencyResponseData method)</a>
+
+        <ul>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.append">(control.statesp.StateSpace method)</a>
+</li>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.append">(control.xferfcn.TransferFunction method)</a>
+</li>
+          <li><a href="api/control.bdalg.html#control.bdalg.append">(in module control.bdalg)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.robust.html#control.robust.augw">augw() (in module control.robust)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="B" class="genindex-section">
+  <h2>B</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.B">B (control.statesp.StateSpace attribute)</a>
+</li>
+        <li><a href="api/control.modelsimp.html#control.modelsimp.balanced_reduction">balanced_reduction() (in module control.modelsimp)</a>
+</li>
+        <li><a href="api/control.modelsimp.html#control.modelsimp.balred">balred() (in module control.modelsimp)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI.bandwidth">bandwidth() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.lti.html#control.lti.bandwidth">(in module control.lti)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.flatsys.basis.html#control.flatsys.basis.BasisFamily">BasisFamily (class in control.flatsys.basis)</a>
+</li>
+        <li><a href="api/control.canonical.html#control.canonical.bdschur">bdschur() (in module control.canonical)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.flatsys.bezier.html#control.flatsys.bezier.BezierFamily">BezierFamily (class in control.flatsys.bezier)</a>
+</li>
+        <li><a href="api/control.freqplot.html#control.freqplot.bode">bode() (in module control.freqplot)</a>
+
+        <ul>
+          <li><a href="api/control.matlab.wrappers.html#control.matlab.wrappers.bode">(in module control.matlab.wrappers)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.lti.html#control.lti.LTI.bode_plot">bode_plot() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.freqplot.html#control.freqplot.bode_plot">(in module control.freqplot)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.phaseplot.html#control.phaseplot.box_grid">box_grid() (in module control.phaseplot)</a>
+</li>
+        <li><a href="api/control.flatsys.bspline.html#control.flatsys.bspline.BSplineFamily">BSplineFamily (class in control.flatsys.bspline)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="C" class="genindex-section">
+  <h2>C</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.C">C (control.statesp.StateSpace attribute)</a>
+</li>
+        <li><a href="api/control.dtime.html#control.dtime.c2d">c2d() (in module control.dtime)</a>
+</li>
+        <li><a href="api/control.canonical.html#control.canonical.canonical_form">canonical_form() (in module control.canonical)</a>
+</li>
+        <li><a href="api/control.mateqn.html#control.mateqn.care">care() (in module control.mateqn)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.InterconnectedSystem.check_unused_signals">check_unused_signals() (control.nlsys.InterconnectedSystem method)</a>
+</li>
+        <li><a href="api/control.bdalg.html#control.bdalg.combine_tf">combine_tf() (in module control.bdalg)</a>
+</li>
+        <li><a href="api/control.timeplot.html#control.timeplot.combine_time_responses">combine_time_responses() (in module control.timeplot)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.common_timebase">common_timebase() (in module control.iosys)</a>
+</li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.complex">complex (control.frdata.FrequencyResponseData property)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.OptimalEstimationProblem.compute_estimate">compute_estimate() (control.optimal.OptimalEstimationProblem method)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.OptimalControlProblem.compute_mpc">compute_mpc() (control.optimal.OptimalControlProblem method)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.OptimalControlProblem.compute_trajectory">compute_trajectory() (control.optimal.OptimalControlProblem method)</a>
+</li>
+        <li><a href="api/control.bdalg.html#control.bdalg.connect">connect() (in module control.bdalg)</a>
+
+        <ul>
+          <li><a href="api/control.matlab.wrappers.html#control.matlab.wrappers.connect">(in module control.matlab.wrappers)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.nlsys.html#control.nlsys.InterconnectedSystem.connection_table">connection_table() (control.nlsys.InterconnectedSystem method)</a>
+
+        <ul>
+          <li><a href="api/control.nlsys.html#control.nlsys.connection_table">(in module control.nlsys)</a>
+</li>
+        </ul></li>
+        <li>
+    control
+
+        <ul>
+          <li><a href="api/control.html#module-control">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.bdalg
+
+        <ul>
+          <li><a href="api/control.bdalg.html#module-control.bdalg">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.canonical
+
+        <ul>
+          <li><a href="api/control.canonical.html#module-control.canonical">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.config
+
+        <ul>
+          <li><a href="api/control.config.html#module-control.config">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.ctrlplot
+
+        <ul>
+          <li><a href="api/control.ctrlplot.html#module-control.ctrlplot">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.ctrlutil
+
+        <ul>
+          <li><a href="api/control.ctrlutil.html#module-control.ctrlutil">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.delay
+
+        <ul>
+          <li><a href="api/control.delay.html#module-control.delay">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.descfcn
+
+        <ul>
+          <li><a href="api/control.descfcn.html#module-control.descfcn">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.dtime
+
+        <ul>
+          <li><a href="api/control.dtime.html#module-control.dtime">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.exception
+
+        <ul>
+          <li><a href="api/control.exception.html#module-control.exception">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.flatsys
+
+        <ul>
+          <li><a href="api/control.flatsys.html#module-control.flatsys">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.flatsys.basis
+
+        <ul>
+          <li><a href="api/control.flatsys.basis.html#module-control.flatsys.basis">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.flatsys.bezier
+
+        <ul>
+          <li><a href="api/control.flatsys.bezier.html#module-control.flatsys.bezier">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.flatsys.bspline
+
+        <ul>
+          <li><a href="api/control.flatsys.bspline.html#module-control.flatsys.bspline">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.flatsys.flatsys
+
+        <ul>
+          <li><a href="api/control.flatsys.flatsys.html#module-control.flatsys.flatsys">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.flatsys.linflat
+
+        <ul>
+          <li><a href="api/control.flatsys.linflat.html#module-control.flatsys.linflat">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.flatsys.poly
+
+        <ul>
+          <li><a href="api/control.flatsys.poly.html#module-control.flatsys.poly">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.flatsys.systraj
+
+        <ul>
+          <li><a href="api/control.flatsys.systraj.html#module-control.flatsys.systraj">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.frdata
+
+        <ul>
+          <li><a href="api/control.frdata.html#module-control.frdata">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.freqplot
+
+        <ul>
+          <li><a href="api/control.freqplot.html#module-control.freqplot">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.grid
+
+        <ul>
+          <li><a href="api/control.grid.html#module-control.grid">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.iosys
+
+        <ul>
+          <li><a href="api/control.iosys.html#module-control.iosys">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.lti
+
+        <ul>
+          <li><a href="api/control.lti.html#module-control.lti">module</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li>
+    control.margins
+
+        <ul>
+          <li><a href="api/control.margins.html#module-control.margins">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.mateqn
+
+        <ul>
+          <li><a href="api/control.mateqn.html#module-control.mateqn">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.matlab
+
+        <ul>
+          <li><a href="api/control.matlab.html#module-control.matlab">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.matlab.timeresp
+
+        <ul>
+          <li><a href="api/control.matlab.timeresp.html#module-control.matlab.timeresp">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.matlab.wrappers
+
+        <ul>
+          <li><a href="api/control.matlab.wrappers.html#module-control.matlab.wrappers">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.modelsimp
+
+        <ul>
+          <li><a href="api/control.modelsimp.html#module-control.modelsimp">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.nichols
+
+        <ul>
+          <li><a href="api/control.nichols.html#module-control.nichols">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.nlsys
+
+        <ul>
+          <li><a href="api/control.nlsys.html#module-control.nlsys">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.optimal
+
+        <ul>
+          <li><a href="api/control.optimal.html#module-control.optimal">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.passivity
+
+        <ul>
+          <li><a href="api/control.passivity.html#module-control.passivity">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.phaseplot
+
+        <ul>
+          <li><a href="api/control.phaseplot.html#module-control.phaseplot">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.pzmap
+
+        <ul>
+          <li><a href="api/control.pzmap.html#module-control.pzmap">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.rlocus
+
+        <ul>
+          <li><a href="api/control.rlocus.html#module-control.rlocus">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.robust
+
+        <ul>
+          <li><a href="api/control.robust.html#module-control.robust">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.sisotool
+
+        <ul>
+          <li><a href="api/control.sisotool.html#module-control.sisotool">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.statefbk
+
+        <ul>
+          <li><a href="api/control.statefbk.html#module-control.statefbk">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.statesp
+
+        <ul>
+          <li><a href="api/control.statesp.html#module-control.statesp">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.stochsys
+
+        <ul>
+          <li><a href="api/control.stochsys.html#module-control.stochsys">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.sysnorm
+
+        <ul>
+          <li><a href="api/control.sysnorm.html#module-control.sysnorm">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.timeplot
+
+        <ul>
+          <li><a href="api/control.timeplot.html#module-control.timeplot">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.timeresp
+
+        <ul>
+          <li><a href="api/control.timeresp.html#module-control.timeresp">module</a>
+</li>
+        </ul></li>
+        <li>
+    control.xferfcn
+
+        <ul>
+          <li><a href="api/control.xferfcn.html#module-control.xferfcn">module</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.exception.html#control.exception.ControlArgument">ControlArgument</a>
+</li>
+        <li><a href="api/control.exception.html#control.exception.ControlDimension">ControlDimension</a>
+</li>
+        <li><a href="api/control.exception.html#control.exception.ControlIndexError">ControlIndexError</a>
+</li>
+        <li><a href="api/control.exception.html#control.exception.ControlMIMONotImplemented">ControlMIMONotImplemented</a>
+</li>
+        <li><a href="api/control.exception.html#control.exception.ControlNotImplemented">ControlNotImplemented</a>
+</li>
+        <li><a href="api/control.ctrlplot.html#control.ctrlplot.ControlPlot">ControlPlot (class in control.ctrlplot)</a>
+</li>
+        <li><a href="api/control.exception.html#control.exception.ControlSlycot">ControlSlycot</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.copy">copy() (control.iosys.InputOutputSystem method)</a>
+</li>
+        <li><a href="api/control.stochsys.html#control.stochsys.correlation">correlation() (in module control.stochsys)</a>
+</li>
+        <li><a href="api/control.stochsys.html#control.stochsys.create_estimator_iosystem">create_estimator_iosystem() (in module control.stochsys)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.OptimalEstimationProblem.create_mhe_iosystem">create_mhe_iosystem() (control.optimal.OptimalEstimationProblem method)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.OptimalControlProblem.create_mpc_iosystem">create_mpc_iosystem() (control.optimal.OptimalControlProblem method)</a>
+
+        <ul>
+          <li><a href="api/control.optimal.html#control.optimal.create_mpc_iosystem">(in module control.optimal)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.statefbk.html#control.statefbk.create_statefbk_iosystem">create_statefbk_iosystem() (in module control.statefbk)</a>
+</li>
+        <li><a href="api/control.statefbk.html#control.statefbk.ctrb">ctrb() (in module control.statefbk)</a>
+</li>
+        <li><a href="api/control.exception.html#control.exception.cvxopt_check">cvxopt_check() (in module control.exception)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="D" class="genindex-section">
+  <h2>D</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.D">D (control.statesp.StateSpace attribute)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI.damp">damp() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.lti.html#control.lti.damp">(in module control.lti)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.mateqn.html#control.mateqn.dare">dare() (in module control.mateqn)</a>
+</li>
+        <li><a href="api/control.ctrlutil.html#control.ctrlutil.db2mag">db2mag() (in module control.ctrlutil)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI.dcgain">dcgain() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.dcgain">(control.statesp.StateSpace method)</a>
+</li>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.dcgain">(control.xferfcn.TransferFunction method)</a>
+</li>
+          <li><a href="api/control.lti.html#control.lti.dcgain">(in module control.lti)</a>
+</li>
+          <li><a href="api/control.matlab.wrappers.html#control.matlab.wrappers.dcgain">(in module control.matlab.wrappers)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.den">den (control.xferfcn.TransferFunction property)</a>
+</li>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.den_array">den_array (control.xferfcn.TransferFunction attribute)</a>
+</li>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.den_list">den_list (control.xferfcn.TransferFunction property)</a>
+</li>
+        <li><a href="api/control.descfcn.html#control.descfcn.DescribingFunctionNonlinearity.describing_function">describing_function() (control.descfcn.DescribingFunctionNonlinearity method)</a>
+
+        <ul>
+          <li><a href="api/control.descfcn.html#control.descfcn.friction_backlash_nonlinearity.describing_function">(control.descfcn.friction_backlash_nonlinearity method)</a>
+</li>
+          <li><a href="api/control.descfcn.html#control.descfcn.relay_hysteresis_nonlinearity.describing_function">(control.descfcn.relay_hysteresis_nonlinearity method)</a>
+</li>
+          <li><a href="api/control.descfcn.html#control.descfcn.saturation_nonlinearity.describing_function">(control.descfcn.saturation_nonlinearity method)</a>
+</li>
+          <li><a href="api/control.descfcn.html#control.descfcn.describing_function">(in module control.descfcn)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.descfcn.html#control.descfcn.describing_function_plot">describing_function_plot() (in module control.descfcn)</a>
+</li>
+        <li><a href="api/control.descfcn.html#control.descfcn.describing_function_response">describing_function_response() (in module control.descfcn)</a>
+</li>
+        <li><a href="api/control.descfcn.html#control.descfcn.DescribingFunctionNonlinearity">DescribingFunctionNonlinearity (class in control.descfcn)</a>
+</li>
+        <li><a href="api/control.descfcn.html#control.descfcn.DescribingFunctionResponse">DescribingFunctionResponse (class in control.descfcn)</a>
+</li>
+        <li><a href="api/control.margins.html#control.margins.disk_margins">disk_margins() (in module control.margins)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.disturbance_range_constraint">disturbance_range_constraint() (in module control.optimal)</a>
+</li>
+        <li><a href="api/control.stochsys.html#control.stochsys.dlqe">dlqe() (in module control.stochsys)</a>
+</li>
+        <li><a href="api/control.statefbk.html#control.statefbk.dlqr">dlqr() (in module control.statefbk)</a>
+</li>
+        <li><a href="api/control.mateqn.html#control.mateqn.dlyap">dlyap() (in module control.mateqn)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.drss">drss() (in module control.statesp)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.dt">dt (control.iosys.InputOutputSystem attribute)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.NonlinearIOSystem.dynamics">dynamics() (control.nlsys.NonlinearIOSystem method)</a>
+
+        <ul>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.dynamics">(control.statesp.StateSpace method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="E" class="genindex-section">
+  <h2>E</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.modelsimp.html#control.modelsimp.eigensys_realization">eigensys_realization() (in module control.modelsimp)</a>
+</li>
+        <li><a href="api/control.modelsimp.html#control.modelsimp.era">era() (in module control.modelsimp)</a>
+</li>
+        <li><a href="api/control.flatsys.basis.html#control.flatsys.basis.BasisFamily.eval">eval() (control.flatsys.basis.BasisFamily method)</a>
+
+        <ul>
+          <li><a href="api/control.flatsys.systraj.html#control.flatsys.systraj.SystemTrajectory.eval">(control.flatsys.systraj.SystemTrajectory method)</a>
+</li>
+          <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.eval">(control.frdata.FrequencyResponseData method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.flatsys.basis.html#control.flatsys.basis.BasisFamily.eval_deriv">eval_deriv() (control.flatsys.basis.BasisFamily method)</a>
+
+        <ul>
+          <li><a href="api/control.flatsys.bezier.html#control.flatsys.bezier.BezierFamily.eval_deriv">(control.flatsys.bezier.BezierFamily method)</a>
+</li>
+          <li><a href="api/control.flatsys.bspline.html#control.flatsys.bspline.BSplineFamily.eval_deriv">(control.flatsys.bspline.BSplineFamily method)</a>
+</li>
+          <li><a href="api/control.flatsys.poly.html#control.flatsys.poly.PolyFamily.eval_deriv">(control.flatsys.poly.PolyFamily method)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.lti.html#control.lti.evalfr">evalfr() (in module control.lti)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="F" class="genindex-section">
+  <h2>F</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.feedback">feedback() (control.frdata.FrequencyResponseData method)</a>
+
+        <ul>
+          <li><a href="api/control.lti.html#control.lti.LTI.feedback">(control.lti.LTI method)</a>
+</li>
+          <li><a href="api/control.nlsys.html#control.nlsys.NonlinearIOSystem.feedback">(control.nlsys.NonlinearIOSystem method)</a>
+</li>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.feedback">(control.statesp.StateSpace method)</a>
+</li>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.feedback">(control.xferfcn.TransferFunction method)</a>
+</li>
+          <li><a href="api/control.bdalg.html#control.bdalg.feedback">(in module control.bdalg)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.nlsys.html#control.nlsys.find_eqpt">find_eqpt() (in module control.nlsys)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.find_input">find_input() (control.iosys.InputOutputSystem method)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.find_inputs">find_inputs() (control.iosys.InputOutputSystem method)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.find_operating_point">find_operating_point() (in module control.nlsys)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.find_output">find_output() (control.iosys.InputOutputSystem method)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.find_outputs">find_outputs() (control.iosys.InputOutputSystem method)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.find_state">find_state() (control.iosys.InputOutputSystem method)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.find_states">find_states() (control.iosys.InputOutputSystem method)</a>
+</li>
+        <li><a href="api/control.flatsys.flatsys.html#control.flatsys.flatsys.flatsys">flatsys() (in module control.flatsys.flatsys)</a>
+</li>
+        <li><a href="api/control.flatsys.flatsys.html#control.flatsys.flatsys.FlatSystem">FlatSystem (class in control.flatsys.flatsys)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI.forced_response">forced_response() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.timeresp.html#control.timeresp.forced_response">(in module control.timeresp)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.grid.html#control.grid.FormatterDMS">FormatterDMS (class in control.grid)</a>
+</li>
+        <li><a href="api/control.flatsys.flatsys.html#control.flatsys.flatsys.FlatSystem.forward">forward() (control.flatsys.flatsys.FlatSystem method)</a>
+
+        <ul>
+          <li><a href="api/control.flatsys.linflat.html#control.flatsys.linflat.LinearFlatSystem.forward">(control.flatsys.linflat.LinearFlatSystem method)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.frdata.html#control.frdata.FRD">FRD (in module control.frdata)</a>
+</li>
+        <li><a href="api/control.frdata.html#control.frdata.frd">frd() (in module control.frdata)</a>
+</li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.freqresp">freqresp() (control.frdata.FrequencyResponseData method)</a>
+
+        <ul>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.freqresp">(control.statesp.StateSpace method)</a>
+</li>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.freqresp">(control.xferfcn.TransferFunction method)</a>
+</li>
+          <li><a href="api/control.lti.html#control.lti.freqresp">(in module control.lti)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.frequency">frequency (control.frdata.FrequencyResponseData property)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI.frequency_response">frequency_response() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.lti.html#control.lti.frequency_response">(in module control.lti)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData">FrequencyResponseData (class in control.frdata)</a>
+</li>
+        <li><a href="api/control.freqplot.html#control.freqplot.FrequencyResponseList">FrequencyResponseList (class in control.freqplot)</a>
+</li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.fresp">fresp (control.frdata.FrequencyResponseData property)</a>
+</li>
+        <li><a href="api/control.descfcn.html#control.descfcn.friction_backlash_nonlinearity">friction_backlash_nonlinearity (class in control.descfcn)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="G" class="genindex-section">
+  <h2>G</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.freqplot.html#control.freqplot.gangof4">gangof4() (in module control.freqplot)</a>
+</li>
+        <li><a href="api/control.freqplot.html#control.freqplot.gangof4_plot">gangof4_plot() (in module control.freqplot)</a>
+</li>
+        <li><a href="api/control.freqplot.html#control.freqplot.gangof4_response">gangof4_response() (in module control.freqplot)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.gaussian_likelihood_cost">gaussian_likelihood_cost() (in module control.optimal)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.passivity.html#control.passivity.get_input_ff_index">get_input_ff_index() (in module control.passivity)</a>
+</li>
+        <li><a href="api/control.passivity.html#control.passivity.get_output_fb_index">get_output_fb_index() (in module control.passivity)</a>
+</li>
+        <li><a href="api/control.ctrlplot.html#control.ctrlplot.get_plot_axes">get_plot_axes() (in module control.ctrlplot)</a>
+</li>
+        <li><a href="api/control.statefbk.html#control.statefbk.gram">gram() (in module control.statefbk)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="H" class="genindex-section">
+  <h2>H</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.robust.html#control.robust.h2syn">h2syn() (in module control.robust)</a>
+</li>
+        <li><a href="api/control.modelsimp.html#control.modelsimp.hankel_singular_values">hankel_singular_values() (in module control.modelsimp)</a>
+</li>
+        <li><a href="api/control.robust.html#control.robust.hinfsyn">hinfsyn() (in module control.robust)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.horner">horner() (control.statesp.StateSpace method)</a>
+
+        <ul>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.horner">(control.xferfcn.TransferFunction method)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.modelsimp.html#control.modelsimp.hsvd">hsvd() (in module control.modelsimp)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="I" class="genindex-section">
+  <h2>I</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.matlab.timeresp.html#control.matlab.timeresp.impulse">impulse() (in module control.matlab.timeresp)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI.impulse_response">impulse_response() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.timeresp.html#control.timeresp.impulse_response">(in module control.timeresp)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.matlab.timeresp.html#control.matlab.timeresp.initial">initial() (in module control.matlab.timeresp)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI.initial_response">initial_response() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.initial_response">(control.statesp.StateSpace method)</a>
+</li>
+          <li><a href="api/control.timeresp.html#control.timeresp.initial_response">(in module control.timeresp)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.input_labels">input_labels (control.iosys.InputOutputSystem property)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.input_output_response">input_output_response() (in module control.nlsys)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.input_poly_constraint">input_poly_constraint() (in module control.optimal)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.input_range_constraint">input_range_constraint() (in module control.optimal)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem">InputOutputSystem (class in control.iosys)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.timeresp.html#control.timeresp.TimeResponseData.inputs">inputs (control.timeresp.TimeResponseData property)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.interconnect">interconnect() (in module control.nlsys)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.InterconnectedSystem">InterconnectedSystem (class in control.nlsys)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.iosys_repr">iosys_repr() (in module control.iosys)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.isctime">isctime() (control.iosys.InputOutputSystem method)</a>
+
+        <ul>
+          <li><a href="api/control.iosys.html#control.iosys.isctime">(in module control.iosys)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.isdtime">isdtime() (control.iosys.InputOutputSystem method)</a>
+
+        <ul>
+          <li><a href="api/control.iosys.html#control.iosys.isdtime">(in module control.iosys)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.lti.html#control.lti.LTI.ispassive">ispassive() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.passivity.html#control.passivity.ispassive">(in module control.passivity)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.issiso">issiso() (control.iosys.InputOutputSystem method)</a>
+
+        <ul>
+          <li><a href="api/control.iosys.html#control.iosys.issiso">(in module control.iosys)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.ctrlutil.html#control.ctrlutil.issys">issys() (in module control.ctrlutil)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="L" class="genindex-section">
+  <h2>L</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.lft">lft() (control.statesp.StateSpace method)</a>
+</li>
+        <li><a href="api/control.flatsys.linflat.html#control.flatsys.linflat.LinearFlatSystem">LinearFlatSystem (class in control.flatsys.linflat)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.LinearICSystem">LinearICSystem (class in control.statesp)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.NonlinearIOSystem.linearize">linearize() (control.nlsys.NonlinearIOSystem method)</a>
+
+        <ul>
+          <li><a href="api/control.nlsys.html#control.nlsys.linearize">(in module control.nlsys)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.statesp.html#control.statesp.linfnorm">linfnorm() (in module control.statesp)</a>
+</li>
+        <li><a href="api/control.stochsys.html#control.stochsys.lqe">lqe() (in module control.stochsys)</a>
+</li>
+        <li><a href="api/control.statefbk.html#control.statefbk.lqr">lqr() (in module control.statefbk)</a>
+</li>
+        <li><a href="api/control.matlab.timeresp.html#control.matlab.timeresp.lsim">lsim() (in module control.matlab.timeresp)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI">LTI (class in control.lti)</a>
+</li>
+        <li><a href="api/control.mateqn.html#control.mateqn.lyap">lyap() (in module control.mateqn)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="M" class="genindex-section">
+  <h2>M</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.ctrlutil.html#control.ctrlutil.mag2db">mag2db() (in module control.ctrlutil)</a>
+</li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.magnitude">magnitude (control.frdata.FrequencyResponseData property)</a>
+</li>
+        <li><a href="api/control.margins.html#control.margins.margin">margin() (in module control.margins)</a>
+</li>
+        <li><a href="api/control.modelsimp.html#control.modelsimp.markov">markov() (in module control.modelsimp)</a>
+</li>
+        <li><a href="api/control.modelsimp.html#control.modelsimp.minimal_realization">minimal_realization() (in module control.modelsimp)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.minreal">minreal() (control.statesp.StateSpace method)</a>
+
+        <ul>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.minreal">(control.xferfcn.TransferFunction method)</a>
+</li>
+          <li><a href="api/control.modelsimp.html#control.modelsimp.minreal">(in module control.modelsimp)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.robust.html#control.robust.mixsyn">mixsyn() (in module control.robust)</a>
+</li>
+        <li><a href="api/control.canonical.html#control.canonical.modal_form">modal_form() (in module control.canonical)</a>
+</li>
+        <li><a href="api/control.modelsimp.html#control.modelsimp.model_reduction">model_reduction() (in module control.modelsimp)</a>
+</li>
+        <li><a href="api/control.grid.html#control.grid.ModifiedExtremeFinderCycle">ModifiedExtremeFinderCycle (class in control.grid)</a>
+</li>
+        <li><a href="api/control.modelsimp.html#control.modelsimp.modred">modred() (in module control.modelsimp)</a>
+</li>
+        <li>
+    module
+
+        <ul>
+          <li><a href="api/control.html#module-control">control</a>
+</li>
+          <li><a href="api/control.bdalg.html#module-control.bdalg">control.bdalg</a>
+</li>
+          <li><a href="api/control.canonical.html#module-control.canonical">control.canonical</a>
+</li>
+          <li><a href="api/control.config.html#module-control.config">control.config</a>
+</li>
+          <li><a href="api/control.ctrlplot.html#module-control.ctrlplot">control.ctrlplot</a>
+</li>
+          <li><a href="api/control.ctrlutil.html#module-control.ctrlutil">control.ctrlutil</a>
+</li>
+          <li><a href="api/control.delay.html#module-control.delay">control.delay</a>
+</li>
+          <li><a href="api/control.descfcn.html#module-control.descfcn">control.descfcn</a>
+</li>
+          <li><a href="api/control.dtime.html#module-control.dtime">control.dtime</a>
+</li>
+          <li><a href="api/control.exception.html#module-control.exception">control.exception</a>
+</li>
+          <li><a href="api/control.flatsys.html#module-control.flatsys">control.flatsys</a>
+</li>
+          <li><a href="api/control.flatsys.basis.html#module-control.flatsys.basis">control.flatsys.basis</a>
+</li>
+          <li><a href="api/control.flatsys.bezier.html#module-control.flatsys.bezier">control.flatsys.bezier</a>
+</li>
+          <li><a href="api/control.flatsys.bspline.html#module-control.flatsys.bspline">control.flatsys.bspline</a>
+</li>
+          <li><a href="api/control.flatsys.flatsys.html#module-control.flatsys.flatsys">control.flatsys.flatsys</a>
+</li>
+          <li><a href="api/control.flatsys.linflat.html#module-control.flatsys.linflat">control.flatsys.linflat</a>
+</li>
+          <li><a href="api/control.flatsys.poly.html#module-control.flatsys.poly">control.flatsys.poly</a>
+</li>
+          <li><a href="api/control.flatsys.systraj.html#module-control.flatsys.systraj">control.flatsys.systraj</a>
+</li>
+          <li><a href="api/control.frdata.html#module-control.frdata">control.frdata</a>
+</li>
+          <li><a href="api/control.freqplot.html#module-control.freqplot">control.freqplot</a>
+</li>
+          <li><a href="api/control.grid.html#module-control.grid">control.grid</a>
+</li>
+          <li><a href="api/control.iosys.html#module-control.iosys">control.iosys</a>
+</li>
+          <li><a href="api/control.lti.html#module-control.lti">control.lti</a>
+</li>
+          <li><a href="api/control.margins.html#module-control.margins">control.margins</a>
+</li>
+          <li><a href="api/control.mateqn.html#module-control.mateqn">control.mateqn</a>
+</li>
+          <li><a href="api/control.matlab.html#module-control.matlab">control.matlab</a>
+</li>
+          <li><a href="api/control.matlab.timeresp.html#module-control.matlab.timeresp">control.matlab.timeresp</a>
+</li>
+          <li><a href="api/control.matlab.wrappers.html#module-control.matlab.wrappers">control.matlab.wrappers</a>
+</li>
+          <li><a href="api/control.modelsimp.html#module-control.modelsimp">control.modelsimp</a>
+</li>
+          <li><a href="api/control.nichols.html#module-control.nichols">control.nichols</a>
+</li>
+          <li><a href="api/control.nlsys.html#module-control.nlsys">control.nlsys</a>
+</li>
+          <li><a href="api/control.optimal.html#module-control.optimal">control.optimal</a>
+</li>
+          <li><a href="api/control.passivity.html#module-control.passivity">control.passivity</a>
+</li>
+          <li><a href="api/control.phaseplot.html#module-control.phaseplot">control.phaseplot</a>
+</li>
+          <li><a href="api/control.pzmap.html#module-control.pzmap">control.pzmap</a>
+</li>
+          <li><a href="api/control.rlocus.html#module-control.rlocus">control.rlocus</a>
+</li>
+          <li><a href="api/control.robust.html#module-control.robust">control.robust</a>
+</li>
+          <li><a href="api/control.sisotool.html#module-control.sisotool">control.sisotool</a>
+</li>
+          <li><a href="api/control.statefbk.html#module-control.statefbk">control.statefbk</a>
+</li>
+          <li><a href="api/control.statesp.html#module-control.statesp">control.statesp</a>
+</li>
+          <li><a href="api/control.stochsys.html#module-control.stochsys">control.stochsys</a>
+</li>
+          <li><a href="api/control.sysnorm.html#module-control.sysnorm">control.sysnorm</a>
+</li>
+          <li><a href="api/control.timeplot.html#module-control.timeplot">control.timeplot</a>
+</li>
+          <li><a href="api/control.timeresp.html#module-control.timeresp">control.timeresp</a>
+</li>
+          <li><a href="api/control.xferfcn.html#module-control.xferfcn">control.xferfcn</a>
+</li>
+        </ul></li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="N" class="genindex-section">
+  <h2>N</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.iosys.html#control.iosys.NamedSignal">NamedSignal (class in control.iosys)</a>
+</li>
+        <li><a href="api/control.bdalg.html#control.bdalg.negate">negate() (in module control.bdalg)</a>
+</li>
+        <li><a href="api/control.matlab.wrappers.html#control.matlab.wrappers.ngrid">ngrid() (in module control.matlab.wrappers)</a>
+</li>
+        <li><a href="api/control.nichols.html#control.nichols.nichols">nichols() (in module control.nichols)</a>
+</li>
+        <li><a href="api/control.nichols.html#control.nichols.nichols_grid">nichols_grid() (in module control.nichols)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI.nichols_plot">nichols_plot() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.nichols.html#control.nichols.nichols_plot">(in module control.nichols)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.ninputs">ninputs (control.frdata.FrequencyResponseData attribute)</a>
+
+        <ul>
+          <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.ninputs">(control.iosys.InputOutputSystem attribute)</a>
+</li>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.ninputs">(control.statesp.StateSpace attribute)</a>
+</li>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.ninputs">(control.xferfcn.TransferFunction attribute)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.nlsys.html#control.nlsys.nlsys">nlsys() (in module control.nlsys)</a>
+</li>
+        <li><a href="api/control.grid.html#control.grid.nogrid">nogrid() (in module control.grid)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.NonlinearIOSystem">NonlinearIOSystem (class in control.nlsys)</a>
+</li>
+        <li><a href="api/control.sysnorm.html#control.sysnorm.norm">norm() (in module control.sysnorm)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.noutputs">noutputs (control.frdata.FrequencyResponseData attribute)</a>
+
+        <ul>
+          <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.noutputs">(control.iosys.InputOutputSystem attribute)</a>
+</li>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.noutputs">(control.statesp.StateSpace attribute)</a>
+</li>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.noutputs">(control.xferfcn.TransferFunction attribute)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.nstates">nstates (control.iosys.InputOutputSystem attribute)</a>
+
+        <ul>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.nstates">(control.statesp.StateSpace attribute)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.num">num (control.xferfcn.TransferFunction property)</a>
+</li>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.num_array">num_array (control.xferfcn.TransferFunction attribute)</a>
+</li>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.num_list">num_list (control.xferfcn.TransferFunction property)</a>
+</li>
+        <li><a href="api/control.freqplot.html#control.freqplot.nyquist">nyquist() (in module control.freqplot)</a>
+
+        <ul>
+          <li><a href="api/control.matlab.wrappers.html#control.matlab.wrappers.nyquist">(in module control.matlab.wrappers)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.lti.html#control.lti.LTI.nyquist_plot">nyquist_plot() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.freqplot.html#control.freqplot.nyquist_plot">(in module control.freqplot)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.freqplot.html#control.freqplot.nyquist_response">nyquist_response() (in module control.freqplot)</a>
+</li>
+        <li><a href="api/control.freqplot.html#control.freqplot.NyquistResponseData">NyquistResponseData (class in control.freqplot)</a>
+</li>
+        <li><a href="api/control.freqplot.html#control.freqplot.NyquistResponseList">NyquistResponseList (class in control.freqplot)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="O" class="genindex-section">
+  <h2>O</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.canonical.html#control.canonical.observable_form">observable_form() (in module control.canonical)</a>
+</li>
+        <li><a href="api/control.statefbk.html#control.statefbk.obsv">obsv() (in module control.statefbk)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.OperatingPoint">OperatingPoint (class in control.nlsys)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.OptimalControlProblem">OptimalControlProblem (class in control.optimal)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.OptimalControlResult">OptimalControlResult (class in control.optimal)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.OptimalEstimationProblem">OptimalEstimationProblem (class in control.optimal)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.optimal.html#control.optimal.OptimalEstimationResult">OptimalEstimationResult (class in control.optimal)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.NonlinearIOSystem.output">output() (control.nlsys.NonlinearIOSystem method)</a>
+
+        <ul>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.output">(control.statesp.StateSpace method)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.output_labels">output_labels (control.iosys.InputOutputSystem property)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.output_poly_constraint">output_poly_constraint() (in module control.optimal)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.output_range_constraint">output_range_constraint() (in module control.optimal)</a>
+</li>
+        <li><a href="api/control.timeresp.html#control.timeresp.TimeResponseData.outputs">outputs (control.timeresp.TimeResponseData property)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="P" class="genindex-section">
+  <h2>P</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.delay.html#control.delay.pade">pade() (in module control.delay)</a>
+</li>
+        <li><a href="api/control.exception.html#control.exception.pandas_check">pandas_check() (in module control.exception)</a>
+</li>
+        <li><a href="api/control.bdalg.html#control.bdalg.parallel">parallel() (in module control.bdalg)</a>
+</li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.phase">phase (control.frdata.FrequencyResponseData property)</a>
+</li>
+        <li><a href="api/control.margins.html#control.margins.phase_crossover_frequencies">phase_crossover_frequencies() (in module control.margins)</a>
+</li>
+        <li><a href="api/control.phaseplot.html#control.phaseplot.phase_plane_plot">phase_plane_plot() (in module control.phaseplot)</a>
+</li>
+        <li><a href="api/control.phaseplot.html#control.phaseplot.phase_plot">phase_plot() (in module control.phaseplot)</a>
+</li>
+        <li><a href="api/control.statefbk.html#control.statefbk.place">place() (in module control.statefbk)</a>
+</li>
+        <li><a href="api/control.statefbk.html#control.statefbk.place_acker">place_acker() (in module control.statefbk)</a>
+</li>
+        <li><a href="api/control.statefbk.html#control.statefbk.place_varga">place_varga() (in module control.statefbk)</a>
+</li>
+        <li><a href="api/control.descfcn.html#control.descfcn.DescribingFunctionResponse.plot">plot() (control.descfcn.DescribingFunctionResponse method)</a>
+
+        <ul>
+          <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.plot">(control.frdata.FrequencyResponseData method)</a>
+</li>
+          <li><a href="api/control.freqplot.html#control.freqplot.FrequencyResponseList.plot">(control.freqplot.FrequencyResponseList method)</a>
+</li>
+          <li><a href="api/control.freqplot.html#control.freqplot.NyquistResponseData.plot">(control.freqplot.NyquistResponseData method)</a>
+</li>
+          <li><a href="api/control.freqplot.html#control.freqplot.NyquistResponseList.plot">(control.freqplot.NyquistResponseList method)</a>
+</li>
+          <li><a href="api/control.pzmap.html#control.pzmap.PoleZeroData.plot">(control.pzmap.PoleZeroData method)</a>
+</li>
+          <li><a href="api/control.pzmap.html#control.pzmap.PoleZeroList.plot">(control.pzmap.PoleZeroList method)</a>
+</li>
+          <li><a href="api/control.timeresp.html#control.timeresp.TimeResponseData.plot">(control.timeresp.TimeResponseData method)</a>
+</li>
+          <li><a href="api/control.timeresp.html#control.timeresp.TimeResponseList.plot">(control.timeresp.TimeResponseList method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.flatsys.flatsys.html#control.flatsys.flatsys.point_to_point">point_to_point() (in module control.flatsys.flatsys)</a>
+</li>
+        <li><a href="api/control.pzmap.html#control.pzmap.pole_zero_map">pole_zero_map() (in module control.pzmap)</a>
+</li>
+        <li><a href="api/control.pzmap.html#control.pzmap.pole_zero_plot">pole_zero_plot() (in module control.pzmap)</a>
+</li>
+        <li><a href="api/control.ctrlplot.html#control.ctrlplot.pole_zero_subplots">pole_zero_subplots() (in module control.ctrlplot)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.poles">poles() (control.statesp.StateSpace method)</a>
+
+        <ul>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.poles">(control.xferfcn.TransferFunction method)</a>
+</li>
+          <li><a href="api/control.lti.html#control.lti.poles">(in module control.lti)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.pzmap.html#control.pzmap.PoleZeroData">PoleZeroData (class in control.pzmap)</a>
+</li>
+        <li><a href="api/control.pzmap.html#control.pzmap.PoleZeroList">PoleZeroList (class in control.pzmap)</a>
+</li>
+        <li><a href="api/control.flatsys.poly.html#control.flatsys.poly.PolyFamily">PolyFamily (class in control.flatsys.poly)</a>
+</li>
+        <li><a href="api/control.matlab.wrappers.html#control.matlab.wrappers.pzmap">pzmap() (in module control.matlab.wrappers)</a>
+
+        <ul>
+          <li><a href="api/control.pzmap.html#control.pzmap.pzmap">(in module control.pzmap)</a>
+</li>
+        </ul></li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="Q" class="genindex-section">
+  <h2>Q</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.optimal.html#control.optimal.quadratic_cost">quadratic_cost() (in module control.optimal)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="R" class="genindex-section">
+  <h2>R</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.canonical.html#control.canonical.reachable_form">reachable_form() (in module control.canonical)</a>
+</li>
+        <li><a href="api/control.descfcn.html#control.descfcn.relay_hysteresis_nonlinearity">relay_hysteresis_nonlinearity (class in control.descfcn)</a>
+</li>
+        <li><a href="api/control.pzmap.html#control.pzmap.PoleZeroList.replot">replot() (control.pzmap.PoleZeroList method)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.repr_format">repr_format (control.iosys.InputOutputSystem property)</a>
+</li>
+        <li><a href="api/control.config.html#control.config.reset_defaults">reset_defaults() (in module control.config)</a>
+</li>
+        <li><a href="api/control.ctrlplot.html#control.ctrlplot.reset_rcParams">reset_rcParams() (in module control.ctrlplot)</a>
+</li>
+        <li><a href="api/control.ctrlplot.html#control.ctrlplot.ControlPlot.reshape">reshape() (control.ctrlplot.ControlPlot method)</a>
+</li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.response">response (control.frdata.FrequencyResponseData property)</a>
+</li>
+        <li><a href="api/control.flatsys.systraj.html#control.flatsys.systraj.SystemTrajectory.response">response() (control.flatsys.systraj.SystemTrajectory method)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.returnScipySignalLTI">returnScipySignalLTI() (control.statesp.StateSpace method)</a>
+
+        <ul>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.returnScipySignalLTI">(control.xferfcn.TransferFunction method)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.flatsys.flatsys.html#control.flatsys.flatsys.FlatSystem.reverse">reverse() (control.flatsys.flatsys.FlatSystem method)</a>
+
+        <ul>
+          <li><a href="api/control.flatsys.linflat.html#control.flatsys.linflat.LinearFlatSystem.reverse">(control.flatsys.linflat.LinearFlatSystem method)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.matlab.wrappers.html#control.matlab.wrappers.rlocus">rlocus() (in module control.matlab.wrappers)</a>
+
+        <ul>
+          <li><a href="api/control.rlocus.html#control.rlocus.rlocus">(in module control.rlocus)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.rlocus.html#control.rlocus.root_locus">root_locus() (in module control.rlocus)</a>
+</li>
+        <li><a href="api/control.rlocus.html#control.rlocus.root_locus_map">root_locus_map() (in module control.rlocus)</a>
+</li>
+        <li><a href="api/control.rlocus.html#control.rlocus.root_locus_plot">root_locus_plot() (in module control.rlocus)</a>
+</li>
+        <li><a href="api/control.sisotool.html#control.sisotool.rootlocus_pid_designer">rootlocus_pid_designer() (in module control.sisotool)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.rss">rss() (in module control.statesp)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="S" class="genindex-section">
+  <h2>S</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.s">s (control.xferfcn.TransferFunction attribute)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.sample">sample() (control.statesp.StateSpace method)</a>
+
+        <ul>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.sample">(control.xferfcn.TransferFunction method)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.dtime.html#control.dtime.sample_system">sample_system() (in module control.dtime)</a>
+</li>
+        <li><a href="api/control.descfcn.html#control.descfcn.saturation_nonlinearity">saturation_nonlinearity (class in control.descfcn)</a>
+</li>
+        <li><a href="api/control.bdalg.html#control.bdalg.series">series() (in module control.bdalg)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.InterconnectedSystem.set_connect_map">set_connect_map() (control.nlsys.InterconnectedSystem method)</a>
+</li>
+        <li><a href="api/control.config.html#control.config.set_defaults">set_defaults() (in module control.config)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.InterconnectedSystem.set_input_map">set_input_map() (control.nlsys.InterconnectedSystem method)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.set_inputs">set_inputs() (control.iosys.InputOutputSystem method)</a>
+</li>
+        <li><a href="api/control.nlsys.html#control.nlsys.InterconnectedSystem.set_output_map">set_output_map() (control.nlsys.InterconnectedSystem method)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.set_outputs">set_outputs() (control.iosys.InputOutputSystem method)</a>
+</li>
+        <li><a href="api/control.ctrlplot.html#control.ctrlplot.ControlPlot.set_plot_title">set_plot_title() (control.ctrlplot.ControlPlot method)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.set_states">set_states() (control.iosys.InputOutputSystem method)</a>
+</li>
+        <li><a href="api/control.grid.html#control.grid.sgrid">sgrid() (in module control.grid)</a>
+</li>
+        <li><a href="api/control.ctrlplot.html#control.ctrlplot.ControlPlot.shape">shape (control.ctrlplot.ControlPlot property)</a>
+
+        <ul>
+          <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.shape">(control.iosys.InputOutputSystem property)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.canonical.html#control.canonical.similarity_transform">similarity_transform() (in module control.canonical)</a>
+</li>
+        <li><a href="api/control.freqplot.html#control.freqplot.singular_values_plot">singular_values_plot() (in module control.freqplot)</a>
+</li>
+        <li><a href="api/control.freqplot.html#control.freqplot.singular_values_response">singular_values_response() (in module control.freqplot)</a>
+</li>
+        <li><a href="api/control.sisotool.html#control.sisotool.sisotool">sisotool() (in module control.sisotool)</a>
+</li>
+        <li><a href="api/control.exception.html#control.exception.slycot_check">slycot_check() (in module control.exception)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.slycot_laub">slycot_laub() (control.statesp.StateSpace method)</a>
+</li>
+        <li><a href="api/control.flatsys.flatsys.html#control.flatsys.flatsys.solve_flat_ocp">solve_flat_ocp() (in module control.flatsys.flatsys)</a>
+</li>
+        <li><a href="api/control.flatsys.flatsys.html#control.flatsys.flatsys.solve_flat_optimal">solve_flat_optimal() (in module control.flatsys.flatsys)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.solve_ocp">solve_ocp() (in module control.optimal)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.solve_oep">solve_oep() (in module control.optimal)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.optimal.html#control.optimal.solve_optimal_estimate">solve_optimal_estimate() (in module control.optimal)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.solve_optimal_trajectory">solve_optimal_trajectory() (in module control.optimal)</a>
+</li>
+        <li><a href="api/control.passivity.html#control.passivity.solve_passivity_LMI">solve_passivity_LMI() (in module control.passivity)</a>
+</li>
+        <li><a href="api/control.bdalg.html#control.bdalg.split_tf">split_tf() (in module control.bdalg)</a>
+</li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.squeeze">squeeze (control.frdata.FrequencyResponseData attribute)</a>
+
+        <ul>
+          <li><a href="api/control.timeresp.html#control.timeresp.TimeResponseData.squeeze">(control.timeresp.TimeResponseData attribute)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.statesp.html#control.statesp.ss">ss() (in module control.statesp)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.ss2io">ss2io() (in module control.statesp)</a>
+</li>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.ss2tf">ss2tf() (in module control.xferfcn)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.ssdata">ssdata() (in module control.statesp)</a>
+</li>
+        <li><a href="api/control.margins.html#control.margins.stability_margins">stability_margins() (in module control.margins)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.state_labels">state_labels (control.iosys.InputOutputSystem property)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.state_poly_constraint">state_poly_constraint() (in module control.optimal)</a>
+</li>
+        <li><a href="api/control.optimal.html#control.optimal.state_range_constraint">state_range_constraint() (in module control.optimal)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.LinearICSystem.states">states (control.statesp.LinearICSystem property)</a>
+
+        <ul>
+          <li><a href="api/control.statesp.html#control.statesp.StateSpace.states">(control.statesp.StateSpace property)</a>
+</li>
+          <li><a href="api/control.timeresp.html#control.timeresp.TimeResponseData.states">(control.timeresp.TimeResponseData property)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace">StateSpace (class in control.statesp)</a>
+</li>
+        <li><a href="api/control.matlab.timeresp.html#control.matlab.timeresp.step">step() (in module control.matlab.timeresp)</a>
+</li>
+        <li><a href="api/control.timeresp.html#control.timeresp.step_info">step_info() (in module control.timeresp)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI.step_response">step_response() (control.lti.LTI method)</a>
+
+        <ul>
+          <li><a href="api/control.timeresp.html#control.timeresp.step_response">(in module control.timeresp)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.matlab.timeresp.html#control.matlab.timeresp.stepinfo">stepinfo() (in module control.matlab.timeresp)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.summing_junction">summing_junction() (in module control.statesp)</a>
+</li>
+        <li><a href="api/control.ctrlplot.html#control.ctrlplot.suptitle">suptitle() (in module control.ctrlplot)</a>
+</li>
+        <li><a href="api/control.sysnorm.html#control.sysnorm.system_norm">system_norm() (in module control.sysnorm)</a>
+</li>
+        <li><a href="api/control.flatsys.systraj.html#control.flatsys.systraj.SystemTrajectory">SystemTrajectory (class in control.flatsys.systraj)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="T" class="genindex-section">
+  <h2>T</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.tf">tf() (in module control.xferfcn)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.tf2io">tf2io() (in module control.statesp)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.tf2ss">tf2ss() (in module control.statesp)</a>
+</li>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.tfdata">tfdata() (in module control.xferfcn)</a>
+</li>
+        <li><a href="api/control.timeresp.html#control.timeresp.TimeResponseData.time">time (control.timeresp.TimeResponseData property)</a>
+</li>
+        <li><a href="api/control.timeplot.html#control.timeplot.time_response_plot">time_response_plot() (in module control.timeplot)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.timebase">timebase() (in module control.iosys)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.timeresp.html#control.timeresp.TimeResponseData">TimeResponseData (class in control.timeresp)</a>
+</li>
+        <li><a href="api/control.timeresp.html#control.timeresp.TimeResponseList">TimeResponseList (class in control.timeresp)</a>
+</li>
+        <li><a href="api/control.frdata.html#control.frdata.FrequencyResponseData.to_pandas">to_pandas() (control.frdata.FrequencyResponseData method)</a>
+
+        <ul>
+          <li><a href="api/control.timeresp.html#control.timeresp.TimeResponseData.to_pandas">(control.timeresp.TimeResponseData method)</a>
+</li>
+        </ul></li>
+        <li><a href="api/control.lti.html#control.lti.LTI.to_ss">to_ss() (control.lti.LTI method)</a>
+</li>
+        <li><a href="api/control.lti.html#control.lti.LTI.to_tf">to_tf() (control.lti.LTI method)</a>
+</li>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction">TransferFunction (class in control.xferfcn)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="U" class="genindex-section">
+  <h2>U</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.nlsys.html#control.nlsys.InterconnectedSystem.unused_signals">unused_signals() (control.nlsys.InterconnectedSystem method)</a>
+</li>
+        <li><a href="api/control.ctrlutil.html#control.ctrlutil.unwrap">unwrap() (in module control.ctrlutil)</a>
+</li>
+        <li><a href="api/control.iosys.html#control.iosys.InputOutputSystem.update_names">update_names() (control.iosys.InputOutputSystem method)</a>
+</li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.config.html#control.config.use_fbs_defaults">use_fbs_defaults() (in module control.config)</a>
+</li>
+        <li><a href="api/control.config.html#control.config.use_legacy_defaults">use_legacy_defaults() (in module control.config)</a>
+</li>
+        <li><a href="api/control.config.html#control.config.use_matlab_defaults">use_matlab_defaults() (in module control.config)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="V" class="genindex-section">
+  <h2>V</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.flatsys.basis.html#control.flatsys.basis.BasisFamily.var_ncoefs">var_ncoefs() (control.flatsys.basis.BasisFamily method)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="W" class="genindex-section">
+  <h2>W</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.stochsys.html#control.stochsys.white_noise">white_noise() (in module control.stochsys)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+<section id="Z" class="genindex-section">
+  <h2>Z</h2>
+  <table style="width: 100%" class="indextable genindextable"><tr>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.z">z (control.xferfcn.TransferFunction attribute)</a>
+</li>
+        <li><a href="api/control.statesp.html#control.statesp.StateSpace.zeros">zeros() (control.statesp.StateSpace method)</a>
+
+        <ul>
+          <li><a href="api/control.xferfcn.html#control.xferfcn.TransferFunction.zeros">(control.xferfcn.TransferFunction method)</a>
+</li>
+          <li><a href="api/control.lti.html#control.lti.zeros">(in module control.lti)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/control.grid.html#control.grid.zgrid">zgrid() (in module control.grid)</a>
+</li>
+        <li><a href="api/control.xferfcn.html#control.xferfcn.zpk">zpk() (in module control.xferfcn)</a>
+</li>
+    </ul></td>
+  </tr></table>
+</section>
+
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=b36d651a"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

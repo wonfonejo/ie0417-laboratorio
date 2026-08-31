@@ -1,0 +1,7 @@
+var struct_eigen_1_1internal_1_1traits_3_01_partial_redux_expr_3_01_matrix_type_00_01_member_op_00_01_direction_01_4_01_4 =
+[
+    [ "InputScalar", "struct_eigen_1_1internal_1_1traits_3_01_partial_redux_expr_3_01_matrix_type_00_01_member_op_00_01_direction_01_4_01_4.html#a9971d4573b5b658174640e742a041eff", null ],
+    [ "Scalar", "struct_eigen_1_1internal_1_1traits_3_01_partial_redux_expr_3_01_matrix_type_00_01_member_op_00_01_direction_01_4_01_4.html#a98e91ba92886690f14fb46d98e9e5298", null ],
+    [ "StorageKind", "struct_eigen_1_1internal_1_1traits_3_01_partial_redux_expr_3_01_matrix_type_00_01_member_op_00_01_direction_01_4_01_4.html#a60bc3f6f62b570030e601349b2b0fcae", null ],
+    [ "XprKind", "struct_eigen_1_1internal_1_1traits_3_01_partial_redux_expr_3_01_matrix_type_00_01_member_op_00_01_direction_01_4_01_4.html#a3c0472eb9306d2db1c50b2df6a285a4f", null ]
+];

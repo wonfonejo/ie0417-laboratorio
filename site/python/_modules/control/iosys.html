@@ -1,0 +1,1756 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>control.iosys - python-control commit a7754794 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">python-control commit a7754794 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  
+  <span class="sidebar-brand-text">python-control commit a7754794 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../overview.html">Descripción general</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../api/modules.html">control</a><input aria-label="Toggle navigation of control" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../api/control.html">control package</a><input aria-label="Toggle navigation of control package" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/control.flatsys.html">control.flatsys package</a><input aria-label="Toggle navigation of control.flatsys package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/control.flatsys.basis.html">control.flatsys.basis module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/control.flatsys.bezier.html">control.flatsys.bezier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/control.flatsys.bspline.html">control.flatsys.bspline module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/control.flatsys.flatsys.html">control.flatsys.flatsys module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/control.flatsys.linflat.html">control.flatsys.linflat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/control.flatsys.poly.html">control.flatsys.poly module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/control.flatsys.systraj.html">control.flatsys.systraj module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../../api/control.matlab.html">control.matlab package</a><input aria-label="Toggle navigation of control.matlab package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../api/control.matlab.timeresp.html">control.matlab.timeresp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../api/control.matlab.wrappers.html">control.matlab.wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.bdalg.html">control.bdalg module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.canonical.html">control.canonical module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.config.html">control.config module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.ctrlplot.html">control.ctrlplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.ctrlutil.html">control.ctrlutil module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.delay.html">control.delay module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.descfcn.html">control.descfcn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.dtime.html">control.dtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.exception.html">control.exception module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.frdata.html">control.frdata module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.freqplot.html">control.freqplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.grid.html">control.grid module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.iosys.html">control.iosys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.lti.html">control.lti module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.margins.html">control.margins module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.mateqn.html">control.mateqn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.modelsimp.html">control.modelsimp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.nichols.html">control.nichols module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.nlsys.html">control.nlsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.optimal.html">control.optimal module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.passivity.html">control.passivity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.phaseplot.html">control.phaseplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.pzmap.html">control.pzmap module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.rlocus.html">control.rlocus module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.robust.html">control.robust module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.sisotool.html">control.sisotool module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.statefbk.html">control.statefbk module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.statesp.html">control.statesp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.stochsys.html">control.stochsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.sysnorm.html">control.sysnorm module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.timeplot.html">control.timeplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.timeresp.html">control.timeresp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../api/control.xferfcn.html">control.xferfcn module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for control.iosys</h1><div class="highlight"><pre>
+<span></span><span class="c1"># iosys.py - I/O system class and helper functions</span>
+<span class="c1"># RMM, 13 Mar 2022</span>
+
+<span class="sd">"""I/O system class and helper functions.</span>
+
+<span class="sd">This module implements the `InputOutputSystem` class, which is used as a</span>
+<span class="sd">parent class for `LTI`, `StateSpace`, `TransferFunction`,</span>
+<span class="sd">`NonlinearIOSystem`, class:`FrequencyResponseData`, `InterconnectedSystem`</span>
+<span class="sd">and other similar classes that allow naming of signals.</span>
+
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">copy</span><span class="w"> </span><span class="kn">import</span> <span class="n">deepcopy</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">config</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.exception</span><span class="w"> </span><span class="kn">import</span> <span class="n">ControlIndexError</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'InputOutputSystem'</span><span class="p">,</span> <span class="s1">'NamedSignal'</span><span class="p">,</span> <span class="s1">'issiso'</span><span class="p">,</span> <span class="s1">'timebase'</span><span class="p">,</span>
+           <span class="s1">'common_timebase'</span><span class="p">,</span> <span class="s1">'isdtime'</span><span class="p">,</span> <span class="s1">'isctime'</span><span class="p">,</span> <span class="s1">'iosys_repr'</span><span class="p">]</span>
+
+<span class="c1"># Define module default parameter values</span>
+<span class="n">_iosys_defaults</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'iosys.state_name_delim'</span><span class="p">:</span> <span class="s1">'_'</span><span class="p">,</span>
+    <span class="s1">'iosys.duplicate_system_name_prefix'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+    <span class="s1">'iosys.duplicate_system_name_suffix'</span><span class="p">:</span> <span class="s1">'$copy'</span><span class="p">,</span>
+    <span class="s1">'iosys.linearized_system_name_prefix'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+    <span class="s1">'iosys.linearized_system_name_suffix'</span><span class="p">:</span> <span class="s1">'$linearized'</span><span class="p">,</span>
+    <span class="s1">'iosys.sampled_system_name_prefix'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+    <span class="s1">'iosys.sampled_system_name_suffix'</span><span class="p">:</span> <span class="s1">'$sampled'</span><span class="p">,</span>
+    <span class="s1">'iosys.indexed_system_name_prefix'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+    <span class="s1">'iosys.indexed_system_name_suffix'</span><span class="p">:</span> <span class="s1">'$indexed'</span><span class="p">,</span>
+    <span class="s1">'iosys.converted_system_name_prefix'</span><span class="p">:</span> <span class="s1">''</span><span class="p">,</span>
+    <span class="s1">'iosys.converted_system_name_suffix'</span><span class="p">:</span> <span class="s1">'$converted'</span><span class="p">,</span>
+    <span class="s1">'iosys.repr_format'</span><span class="p">:</span> <span class="s1">'eval'</span><span class="p">,</span>
+    <span class="s1">'iosys.repr_show_count'</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="p">}</span>
+
+
+<span class="c1"># Named signal class</span>
+<div class="viewcode-block" id="NamedSignal">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.NamedSignal">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">NamedSignal</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Named signal with label-based access.</span>
+
+<span class="sd">    This class modifies the `numpy.ndarray` class and allows signals to</span>
+<span class="sd">    be accessed using the signal name in addition to indices and slices.</span>
+
+<span class="sd">    Signals can be either a 2D array, index by signal and time, or a 3D</span>
+<span class="sd">    array, indexed by signal, trace, and time.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    signal_labels : list of str</span>
+<span class="sd">        Label names for each of the signal elements in the signal.</span>
+<span class="sd">    trace_labels : list of str, optional</span>
+<span class="sd">        Label names for each of the traces in the signal (if multi-trace).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; sys = ct.rss(</span>
+<span class="sd">    ...     states=['p1', 'p2', 'p3'], inputs=['u1', 'u2'], outputs=['y'])</span>
+<span class="sd">    &gt;&gt;&gt; resp = ct.step_response(sys)</span>
+<span class="sd">    &gt;&gt;&gt; resp.states['p1', 'u1']  # Step response from u1 to p1</span>
+<span class="sd">    NamedSignal(...)</span>
+
+<span class="sd">    """</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">input_array</span><span class="p">,</span> <span class="n">signal_labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">trace_labels</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="c1"># See https://numpy.org/doc/stable/user/basics.subclassing.html</span>
+        <span class="n">obj</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">input_array</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>     <span class="c1"># Cast to our class type</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">signal_labels</span> <span class="o">=</span> <span class="n">signal_labels</span>           <span class="c1"># Save signal labels</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">trace_labels</span> <span class="o">=</span> <span class="n">trace_labels</span>             <span class="c1"># Save trace labels</span>
+        <span class="n">obj</span><span class="o">.</span><span class="n">data_shape</span> <span class="o">=</span> <span class="n">input_array</span><span class="o">.</span><span class="n">shape</span>          <span class="c1"># Save data shape</span>
+        <span class="k">return</span> <span class="n">obj</span>                                  <span class="c1"># Return new object</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__array_finalize__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">obj</span><span class="p">):</span>
+        <span class="c1"># See https://numpy.org/doc/stable/user/basics.subclassing.html</span>
+        <span class="k">if</span> <span class="n">obj</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">signal_labels</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">'signal_labels'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">trace_labels</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">'trace_labels'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data_shape</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span> <span class="s1">'data_shape'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_parse_key</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">labels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">labels</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">signal_labels</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="n">key</span> <span class="o">=</span> <span class="n">labels</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">item</span> <span class="o">:=</span> <span class="n">key</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_shape</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="c1"># This is the only signal =&gt; use it</span>
+                    <span class="k">return</span> <span class="p">()</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+                <span class="n">keylist</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">key</span><span class="p">:</span>        <span class="c1"># use for loop to save item for error</span>
+                    <span class="n">keylist</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_parse_key</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">labels</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">key</span> <span class="o">!=</span> <span class="n">keylist</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_shape</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">ControlIndexError</span>
+                <span class="n">key</span> <span class="o">=</span> <span class="n">keylist</span>
+            <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">keylist</span> <span class="o">=</span> <span class="p">[]</span>
+                <span class="n">keylist</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_parse_key</span><span class="p">(</span>
+                        <span class="n">item</span> <span class="o">:=</span> <span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">signal_labels</span><span class="p">,</span>
+                        <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="n">keylist</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+                        <span class="bp">self</span><span class="o">.</span><span class="n">_parse_key</span><span class="p">(</span>
+                            <span class="n">item</span> <span class="o">:=</span> <span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">trace_labels</span><span class="p">,</span>
+                            <span class="n">level</span><span class="o">=</span><span class="n">level</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">level</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">key</span><span class="p">[:</span><span class="nb">len</span><span class="p">(</span><span class="n">keylist</span><span class="p">)]</span> <span class="o">!=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">keylist</span><span class="p">)</span> \
+                   <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">keylist</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data_shape</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">ControlIndexError</span>
+                <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">key</span><span class="p">)):</span>
+                    <span class="n">keylist</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">key</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>      <span class="c1"># pass on remaining elements</span>
+                <span class="n">key</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">keylist</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown signal name '</span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">ControlIndexError</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">ControlIndexError</span><span class="p">(</span>
+                <span class="s2">"signal name(s) not valid for squeezed data"</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">key</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">key</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_parse_key</span><span class="p">(</span><span class="n">key</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="s2">"NamedSignal(</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="nb">repr</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>             <span class="c1"># NamedSignal -&gt; array</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">signal_labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">",</span><span class="se">\n</span><span class="s2">signal_labels=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">signal_labels</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">trace_labels</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">",</span><span class="se">\n</span><span class="s2">trace_labels=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">trace_labels</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="s2">")"</span>
+        <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="InputOutputSystem">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">InputOutputSystem</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""Base class for input/output systems.</span>
+
+<span class="sd">    The `InputOutputSystem` class allows (possibly nonlinear) input/output</span>
+<span class="sd">    systems to be represented in Python.  It is used as a parent class for</span>
+<span class="sd">    a set of subclasses that are used to implement specific structures and</span>
+<span class="sd">    operations for different types of input/output dynamical systems.</span>
+
+<span class="sd">    The timebase for the system, `dt`, is used to specify whether the system</span>
+<span class="sd">    is operating in continuous or discrete time. It can have the following</span>
+<span class="sd">    values:</span>
+
+<span class="sd">      * `dt` = None: No timebase specified</span>
+<span class="sd">      * `dt` = 0: Continuous time system</span>
+<span class="sd">      * `dt` &gt; 0: Discrete time system with sampling time dt</span>
+<span class="sd">      * `dt` = True: Discrete time system with unspecified sampling time</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    inputs : int, list of str, or None</span>
+<span class="sd">        Description of the system inputs.  This can be given as an integer</span>
+<span class="sd">        count or a list of strings that name the individual signals.  If an</span>
+<span class="sd">        integer count is specified, the names of the signal will be of the</span>
+<span class="sd">        form 's[i]' (where 's' is given by the `input_prefix` parameter and</span>
+<span class="sd">        has default value 'u').  If this parameter is not given or given as</span>
+<span class="sd">        None, the relevant quantity will be determined when possible</span>
+<span class="sd">        based on other information provided to functions using the system.</span>
+<span class="sd">    outputs : int, list of str, or None</span>
+<span class="sd">        Description of the system outputs.  Same format as `inputs`, with</span>
+<span class="sd">        the prefix given by `output_prefix` (defaults to 'y').</span>
+<span class="sd">    states : int, list of str, or None</span>
+<span class="sd">        Description of the system states.  Same format as `inputs`, with</span>
+<span class="sd">        the prefix given by `state_prefix` (defaults to 'x').</span>
+<span class="sd">    dt : None, True or float, optional</span>
+<span class="sd">        System timebase. 0 (default) indicates continuous time, True</span>
+<span class="sd">        indicates discrete time with unspecified sampling time, positive</span>
+<span class="sd">        number is discrete time with specified sampling time, None indicates</span>
+<span class="sd">        unspecified timebase (either continuous or discrete time).</span>
+<span class="sd">    name : string, optional</span>
+<span class="sd">        System name (used for specifying signals). If unspecified, a generic</span>
+<span class="sd">        name 'sys[id]' is generated with a unique integer id.</span>
+<span class="sd">    params : dict, optional</span>
+<span class="sd">        Parameter values for the system.  Passed to the evaluation functions</span>
+<span class="sd">        for the system as default values, overriding internal defaults.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ninputs, noutputs, nstates : int</span>
+<span class="sd">        Number of input, output, and state variables.</span>
+<span class="sd">    input_index, output_index, state_index : dict</span>
+<span class="sd">        Dictionary of signal names for the inputs, outputs, and states and</span>
+<span class="sd">        the index of the corresponding array.</span>
+<span class="sd">    input_labels, output_labels, state_labels : list of str</span>
+<span class="sd">        List of signal names for inputs, outputs, and states.</span>
+<span class="sd">    shape : tuple</span>
+<span class="sd">        2-tuple of I/O system dimension, (noutputs, ninputs).</span>
+
+<span class="sd">    Other Parameters</span>
+<span class="sd">    ----------------</span>
+<span class="sd">    input_prefix : string, optional</span>
+<span class="sd">        Set the prefix for input signals.  Default = 'u'.</span>
+<span class="sd">    output_prefix : string, optional</span>
+<span class="sd">        Set the prefix for output signals.  Default = 'y'.</span>
+<span class="sd">    state_prefix : string, optional</span>
+<span class="sd">        Set the prefix for state signals.  Default = 'x'.</span>
+<span class="sd">    repr_format : str</span>
+<span class="sd">        String representation format.  See `control.iosys_repr`.</span>
+
+<span class="sd">    """</span>
+    <span class="c1"># Allow ndarray * IOSystem to give IOSystem._rmul_() priority</span>
+    <span class="c1"># https://docs.scipy.org/doc/numpy/reference/arrays.classes.html</span>
+    <span class="n">__array_priority__</span> <span class="o">=</span> <span class="mi">20</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+            <span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">states</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+            <span class="n">input_prefix</span><span class="o">=</span><span class="s1">'u'</span><span class="p">,</span> <span class="n">output_prefix</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">state_prefix</span><span class="o">=</span><span class="s1">'x'</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+
+        <span class="c1"># system name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name_or_default</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+        <span class="c1"># Parse and store the number of inputs and outputs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_inputs</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">input_prefix</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_outputs</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">output_prefix</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">set_states</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">state_prefix</span><span class="p">)</span>
+
+        <span class="c1"># Process timebase: if not given use default, but allow None as value</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">=</span> <span class="n">_process_dt_keyword</span><span class="p">(</span><span class="n">kwargs</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_repr_format</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'repr_format'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+
+        <span class="c1"># Make sure there were no other keywords</span>
+        <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"unrecognized keywords: "</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span>
+
+    <span class="c1"># Keep track of the keywords that we recognize</span>
+    <span class="n">_kwargs_list</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="s1">'name'</span><span class="p">,</span> <span class="s1">'inputs'</span><span class="p">,</span> <span class="s1">'outputs'</span><span class="p">,</span> <span class="s1">'states'</span><span class="p">,</span> <span class="s1">'input_prefix'</span><span class="p">,</span>
+        <span class="s1">'output_prefix'</span><span class="p">,</span> <span class="s1">'state_prefix'</span><span class="p">,</span> <span class="s1">'dt'</span><span class="p">]</span>
+
+    <span class="c1">#</span>
+    <span class="c1"># Functions to manipulate the system name</span>
+    <span class="c1">#</span>
+    <span class="n">_idCounter</span> <span class="o">=</span> <span class="mi">0</span>              <span class="c1"># Counter for creating generic system name</span>
+
+    <span class="c1"># Return system name</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_name_or_default</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">prefix_suffix_name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="s2">"sys[</span><span class="si">{}</span><span class="s2">]"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">InputOutputSystem</span><span class="o">.</span><span class="n">_idCounter</span><span class="p">)</span>
+            <span class="n">InputOutputSystem</span><span class="o">.</span><span class="n">_idCounter</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="k">elif</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">".*\..*"</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid system name '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' ('.' not allowed)"</span><span class="p">)</span>
+
+        <span class="n">prefix</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">prefix_suffix_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">config</span><span class="o">.</span><span class="n">defaults</span><span class="p">[</span>
+            <span class="s1">'iosys.'</span> <span class="o">+</span> <span class="n">prefix_suffix_name</span> <span class="o">+</span> <span class="s1">'_system_name_prefix'</span><span class="p">]</span>
+        <span class="n">suffix</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">prefix_suffix_name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">config</span><span class="o">.</span><span class="n">defaults</span><span class="p">[</span>
+            <span class="s1">'iosys.'</span> <span class="o">+</span> <span class="n">prefix_suffix_name</span> <span class="o">+</span> <span class="s1">'_system_name_suffix'</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">prefix</span> <span class="o">+</span> <span class="n">name</span> <span class="o">+</span> <span class="n">suffix</span>
+
+    <span class="c1"># Check if system name is generic</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_generic_name_check</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^sys\[\d*\]$'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+
+    <span class="c1">#</span>
+    <span class="c1"># Class attributes</span>
+    <span class="c1">#</span>
+    <span class="c1"># These attributes are defined as class attributes so that they are</span>
+    <span class="c1"># documented properly.  They are "overwritten" in __init__.</span>
+    <span class="c1">#</span>
+
+    <span class="c1">#: Number of system inputs.</span>
+    <span class="c1">#:</span>
+    <span class="c1">#: :meta hide-value:</span>
+    <span class="n">ninputs</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1">#: Number of system outputs.</span>
+    <span class="c1">#:</span>
+    <span class="c1">#: :meta hide-value:</span>
+    <span class="n">noutputs</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1">#: Number of system states.</span>
+    <span class="c1">#:</span>
+    <span class="c1">#: :meta hide-value:</span>
+    <span class="n">nstates</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1">#: System timebase.</span>
+    <span class="c1">#:</span>
+    <span class="c1">#: :meta hide-value:</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1">#</span>
+    <span class="c1"># System representation</span>
+    <span class="c1">#</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""String representation of an input/output object"""</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">&gt;: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Inputs (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ninputs</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">input_labels</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">Outputs (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">noutputs</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">output_labels</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nstates</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">States (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">nstates</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">state_labels</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dt_repr</span><span class="p">(</span><span class="n">separator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">" "</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">iosys_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">repr_format</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_info_</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">html</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: "</span> <span class="o">+</span> \
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">input_labels</span><span class="p">)</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_labels</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">out</span> <span class="o">+=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_dt_repr</span><span class="p">(</span><span class="n">separator</span><span class="o">=</span><span class="s2">", "</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"&gt;"</span>
+
+        <span class="k">if</span> <span class="n">html</span><span class="p">:</span>
+            <span class="c1"># Replace symbols that might be interpreted by HTML processing</span>
+            <span class="c1"># TODO: replace -&gt; with right arrow (later)</span>
+            <span class="n">escape_chars</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="s1">'$'</span><span class="p">:</span> <span class="sa">r</span><span class="s1">'\$'</span><span class="p">,</span>
+                <span class="s1">'&lt;'</span><span class="p">:</span> <span class="s1">'&amp;lt;'</span><span class="p">,</span>
+                <span class="s1">'&gt;'</span><span class="p">:</span> <span class="s1">'&amp;gt;'</span><span class="p">,</span>
+            <span class="p">}</span>
+            <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">([</span><span class="n">c</span> <span class="k">if</span> <span class="n">c</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">escape_chars</span> <span class="k">else</span>
+                            <span class="n">escape_chars</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">out</span><span class="p">])</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">out</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_eval_</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Defaults to _repr_info_; override in subclasses</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_repr_info_</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_latex_</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Defaults to using __repr__; override in subclasses</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_html_</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1"># Defaults to using __repr__; override in subclasses</span>
+        <span class="k">return</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_repr_markdown_</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_repr_html_</span><span class="p">()</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">repr_format</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""String representation format.</span>
+
+<span class="sd">        Format used in creating the representation for the system:</span>
+
+<span class="sd">          * 'info' : &lt;IOSystemType sysname: [inputs] -&gt; [outputs]&gt;</span>
+<span class="sd">          * 'eval' : system specific, loadable representation</span>
+<span class="sd">          * 'latex' : HTML/LaTeX representation of the object</span>
+
+<span class="sd">        The default representation for an input/output is set to 'eval'.</span>
+<span class="sd">        This value can be changed for an individual system by setting the</span>
+<span class="sd">        `repr_format` parameter when the system is created or by setting</span>
+<span class="sd">        the `repr_format` property after system creation.  Set</span>
+<span class="sd">        `config.defaults['iosys.repr_format']` to change for all I/O systems</span>
+<span class="sd">        or use the `repr_format` parameter/attribute for a single system.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_repr_format</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_repr_format</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> \
+            <span class="k">else</span> <span class="n">config</span><span class="o">.</span><span class="n">defaults</span><span class="p">[</span><span class="s1">'iosys.repr_format'</span><span class="p">]</span>
+
+    <span class="nd">@repr_format</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">repr_format</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_repr_format</span> <span class="o">=</span> <span class="n">value</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_label_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">show_count</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">show_count</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">_get_param</span><span class="p">(</span>
+            <span class="s1">'iosys'</span><span class="p">,</span> <span class="s1">'repr_show_count'</span><span class="p">,</span> <span class="n">show_count</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+        <span class="n">out</span><span class="p">,</span> <span class="n">count</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">0</span>
+
+        <span class="c1"># Include the system name if not generic</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">_generic_name_check</span><span class="p">():</span>
+            <span class="n">name_spec</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"name='</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">'"</span>
+            <span class="n">count</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">name_spec</span><span class="p">)</span>
+            <span class="n">out</span> <span class="o">+=</span> <span class="n">name_spec</span>
+
+        <span class="c1"># Include the state, output, and input names if not generic</span>
+        <span class="k">for</span> <span class="n">sig_name</span><span class="p">,</span> <span class="n">sig_default</span><span class="p">,</span> <span class="n">sig_labels</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span>
+                <span class="p">[</span><span class="s1">'states'</span><span class="p">,</span> <span class="s1">'outputs'</span><span class="p">,</span> <span class="s1">'inputs'</span><span class="p">],</span>
+                <span class="p">[</span><span class="s1">'x'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">,</span> <span class="s1">'u'</span><span class="p">],</span>        <span class="c1"># TODO: replace with defaults</span>
+                <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">state_labels</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_labels</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_labels</span><span class="p">]):</span>
+            <span class="k">if</span> <span class="n">sig_name</span> <span class="o">==</span> <span class="s1">'states'</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">nstates</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">continue</span>
+
+            <span class="c1"># Check if the signal labels are generic</span>
+            <span class="k">if</span> <span class="nb">any</span><span class="p">([</span><span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">'^'</span> <span class="o">+</span> <span class="n">sig_default</span> <span class="o">+</span> <span class="sa">r</span><span class="s1">'\[\d*\]$'</span><span class="p">,</span> <span class="n">label</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+                    <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">sig_labels</span><span class="p">]):</span>
+                <span class="n">spec</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sig_name</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">sig_labels</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">elif</span> <span class="n">show_count</span><span class="p">:</span>
+                <span class="n">spec</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">sig_name</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">sig_labels</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">spec</span> <span class="o">=</span> <span class="s2">""</span>
+
+            <span class="c1"># Append the specification string to the output, with wrapping</span>
+            <span class="k">if</span> <span class="n">count</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>       <span class="c1"># no system name =&gt; suppress comma</span>
+            <span class="k">elif</span> <span class="n">count</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">72</span><span class="p">:</span>
+                <span class="c1"># TODO: check to make sure a single line is enough (minor)</span>
+                <span class="n">out</span> <span class="o">+=</span> <span class="s2">",</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="n">count</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+            <span class="k">elif</span> <span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="n">out</span> <span class="o">+=</span> <span class="s2">", "</span>
+                <span class="n">count</span> <span class="o">+=</span> <span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span>
+            <span class="n">out</span> <span class="o">+=</span> <span class="n">spec</span>
+
+        <span class="k">return</span> <span class="n">out</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_dt_repr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">separator</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">""</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">defaults</span><span class="p">[</span><span class="s1">'control.default_dt'</span><span class="p">]</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"</span><span class="si">{separator}</span><span class="s2">dt</span><span class="si">{space}</span><span class="s2">=</span><span class="si">{space}{dt}</span><span class="s2">"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+                <span class="n">separator</span><span class="o">=</span><span class="n">separator</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="n">space</span><span class="p">,</span>
+                <span class="n">dt</span><span class="o">=</span><span class="s1">'None'</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">""</span>
+
+    <span class="c1"># Find a list of signals by name, index, or pattern</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_find_signals</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name_list</span><span class="p">,</span> <span class="n">sigdict</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name_list</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)):</span>
+            <span class="n">name_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">name_list</span><span class="p">]</span>
+
+        <span class="n">index_list</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">name_list</span><span class="p">:</span>
+            <span class="c1"># Look for signal ranges (slice-like or base name)</span>
+            <span class="n">ms</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">'([\w$]+)\[([\d]*):([\d]*)\]$'</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>  <span class="c1"># slice</span>
+            <span class="n">mb</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">'([\w$]+)$'</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>                     <span class="c1"># base</span>
+            <span class="k">if</span> <span class="n">ms</span><span class="p">:</span>
+                <span class="n">base</span> <span class="o">=</span> <span class="n">ms</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+                <span class="n">start</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">ms</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">==</span> <span class="s1">''</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">ms</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+                <span class="n">stop</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">ms</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="s1">''</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="n">ms</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+                <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">sigdict</span><span class="p">:</span>
+                    <span class="c1"># Find variables that match</span>
+                    <span class="n">msig</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s1">'([\w$]+)\[([\d]+)\]$'</span><span class="p">,</span> <span class="n">var</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">msig</span> <span class="ow">and</span> <span class="n">msig</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">base</span> <span class="ow">and</span> \
+                       <span class="p">(</span><span class="n">start</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">msig</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">&gt;=</span> <span class="n">start</span><span class="p">)</span> <span class="ow">and</span> \
+                       <span class="p">(</span><span class="n">stop</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">int</span><span class="p">(</span><span class="n">msig</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span> <span class="o">&lt;</span> <span class="n">stop</span><span class="p">):</span>
+                            <span class="n">index_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sigdict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var</span><span class="p">))</span>
+            <span class="k">elif</span> <span class="n">mb</span> <span class="ow">and</span> <span class="n">sigdict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="c1"># Try to use name as a base name</span>
+                <span class="k">for</span> <span class="n">var</span> <span class="ow">in</span> <span class="n">sigdict</span><span class="p">:</span>
+                    <span class="n">msig</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">name</span> <span class="o">+</span> <span class="sa">r</span><span class="s1">'\[([\d]+)\]$'</span><span class="p">,</span> <span class="n">var</span><span class="p">)</span>
+                    <span class="k">if</span> <span class="n">msig</span><span class="p">:</span>
+                        <span class="n">index_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sigdict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">var</span><span class="p">))</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">index_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">sigdict</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">index_list</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">or</span> \
+            <span class="nb">any</span><span class="p">([</span><span class="n">idx</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">for</span> <span class="n">idx</span> <span class="ow">in</span> <span class="n">index_list</span><span class="p">])</span> <span class="k">else</span> <span class="n">index_list</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_copy_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sys</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">prefix_suffix_name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""copy the signal and system name of sys. Name is given as a keyword</span>
+<span class="sd">        in case a specific name (e.g. append 'linearized') is desired. """</span>
+        <span class="c1"># Figure out the system name and assign it</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">_extended_system_name</span><span class="p">(</span>
+            <span class="n">sys</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">prefix</span><span class="p">,</span> <span class="n">suffix</span><span class="p">,</span> <span class="n">prefix_suffix_name</span><span class="p">)</span>
+
+        <span class="c1"># Name the inputs, outputs, and states</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">input_index</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">input_index</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">output_index</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">output_index</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nstates</span> <span class="ow">and</span> <span class="n">sys</span><span class="o">.</span><span class="n">nstates</span><span class="p">:</span>
+            <span class="c1"># only copy state names for state space systems</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">state_index</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">state_index</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<div class="viewcode-block" id="InputOutputSystem.copy">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.copy">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copy</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">use_prefix_suffix</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Make a copy of an input/output system.</span>
+
+<span class="sd">        A copy of the system is made, with a new name.  The `name` keyword</span>
+<span class="sd">        can be used to specify a specific name for the system.  If no name</span>
+<span class="sd">        is given and `use_prefix_suffix` is True, the name is constructed</span>
+<span class="sd">        by prepending `config.defaults['iosys.duplicate_system_name_prefix']`</span>
+<span class="sd">        and appending `config.defaults['iosys.duplicate_system_name_suffix']`.</span>
+<span class="sd">        Otherwise, a generic system name of the form 'sys[&lt;id&gt;]' is used,</span>
+<span class="sd">        where '&lt;id&gt;' is based on an internal counter.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str, optional</span>
+<span class="sd">            Name of the newly created system.</span>
+
+<span class="sd">        use_prefix_suffix : bool, optional</span>
+<span class="sd">            If True and `name` is None, set the name of the new system</span>
+<span class="sd">            to the name of the original system with prefix</span>
+<span class="sd">            `config.defaults['duplicate_system_name_prefix']` and</span>
+<span class="sd">            suffix `config.defaults['duplicate_system_name_suffix']`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        `InputOutputSystem`</span>
+
+<span class="sd">        """</span>
+        <span class="c1"># Create a copy of the system</span>
+        <span class="n">newsys</span> <span class="o">=</span> <span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+        <span class="c1"># Update the system name</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">use_prefix_suffix</span><span class="p">:</span>
+            <span class="c1"># Get the default prefix and suffix to use</span>
+            <span class="n">newsys</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name_or_default</span><span class="p">(</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">prefix_suffix_name</span><span class="o">=</span><span class="s1">'duplicate'</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">newsys</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_name_or_default</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">newsys</span></div>
+
+
+<div class="viewcode-block" id="InputOutputSystem.set_inputs">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.set_inputs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'u'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Set the number/names of the system inputs.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        inputs : int, list of str, or None</span>
+<span class="sd">            Description of the system inputs.  This can be given as an integer</span>
+<span class="sd">            count or as a list of strings that name the individual signals.</span>
+<span class="sd">            If an integer count is specified, the names of the signal will be</span>
+<span class="sd">            of the form 'u[i]' (where the prefix 'u' can be changed using the</span>
+<span class="sd">            optional prefix parameter).</span>
+<span class="sd">        prefix : string, optional</span>
+<span class="sd">            If `inputs` is an integer, create the names of the states using</span>
+<span class="sd">            the given prefix (default = 'u').  The names of the input will be</span>
+<span class="sd">            of the form 'prefix[i]'.</span>
+
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ninputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_index</span> <span class="o">=</span> \
+            <span class="n">_process_signal_list</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InputOutputSystem.find_input">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.find_input">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_input</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Find the index for an input given its name (None if not found).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str</span>
+<span class="sd">            Signal name for the desired input.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            Index of the named input.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InputOutputSystem.find_inputs">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.find_inputs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_inputs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name_list</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return list of indices matching input spec (None if not found).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name_list : str or list of str</span>
+<span class="sd">            List of signal specifications for the desired inputs.  A</span>
+<span class="sd">            signal can be described by its name or by a slice-like</span>
+<span class="sd">            description of the form 'start:end` where 'start' and</span>
+<span class="sd">            'end' are signal names.  If either is omitted, it is taken</span>
+<span class="sd">            as the first or last signal, respectively.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of int</span>
+<span class="sd">            List of indices for the specified inputs.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_signals</span><span class="p">(</span><span class="n">name_list</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">input_index</span><span class="p">)</span></div>
+
+
+    <span class="c1"># Property for getting and setting list of input signals</span>
+    <span class="n">input_labels</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="bp">self</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">input_index</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>     <span class="c1"># getter</span>
+        <span class="n">set_inputs</span><span class="p">,</span>                                     <span class="c1"># setter</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s2">"List of labels for the input signals."</span><span class="p">)</span>
+
+<div class="viewcode-block" id="InputOutputSystem.set_outputs">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.set_outputs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">outputs</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'y'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Set the number/names of the system outputs.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        outputs : int, list of str, or None</span>
+<span class="sd">            Description of the system outputs.  This can be given as an</span>
+<span class="sd">            integer count or as a list of strings that name the individual</span>
+<span class="sd">            signals.  If an integer count is specified, the names of the</span>
+<span class="sd">            signal will be of the form 'y[i]' (where the prefix 'y' can be</span>
+<span class="sd">            changed using the optional prefix parameter).</span>
+<span class="sd">        prefix : string, optional</span>
+<span class="sd">            If `outputs` is an integer, create the names of the states using</span>
+<span class="sd">            the given prefix (default = 'y').  The names of the input will be</span>
+<span class="sd">            of the form 'prefix[i]'.</span>
+
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">noutputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_index</span> <span class="o">=</span> \
+            <span class="n">_process_signal_list</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InputOutputSystem.find_output">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.find_output">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_output</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Find the index for a output given its name (None if not found).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str</span>
+<span class="sd">            Signal name for the desired output.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            Index of the named output.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InputOutputSystem.find_outputs">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.find_outputs">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_outputs</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name_list</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return list of indices matching output spec (None if not found).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name_list : str or list of str</span>
+<span class="sd">            List of signal specifications for the desired outputs.  A</span>
+<span class="sd">            signal can be described by its name or by a slice-like</span>
+<span class="sd">            description of the form 'start:end` where 'start' and</span>
+<span class="sd">            'end' are signal names.  If either is omitted, it is taken</span>
+<span class="sd">            as the first or last signal, respectively.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of int</span>
+<span class="sd">            List of indices for the specified outputs.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_signals</span><span class="p">(</span><span class="n">name_list</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">output_index</span><span class="p">)</span></div>
+
+
+    <span class="c1"># Property for getting and setting list of output signals</span>
+    <span class="n">output_labels</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="bp">self</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">output_index</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>     <span class="c1"># getter</span>
+        <span class="n">set_outputs</span><span class="p">,</span>                                     <span class="c1"># setter</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s2">"List of labels for the output signals."</span><span class="p">)</span>
+
+<div class="viewcode-block" id="InputOutputSystem.set_states">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.set_states">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_states</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'x'</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Set the number/names of the system states.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        states : int, list of str, or None</span>
+<span class="sd">            Description of the system states.  This can be given as an integer</span>
+<span class="sd">            count or as a list of strings that name the individual signals.</span>
+<span class="sd">            If an integer count is specified, the names of the signal will be</span>
+<span class="sd">            of the form 'x[i]' (where the prefix 'x' can be changed using the</span>
+<span class="sd">            optional prefix parameter).</span>
+<span class="sd">        prefix : string, optional</span>
+<span class="sd">            If `states` is an integer, create the names of the states using</span>
+<span class="sd">            the given prefix (default = 'x').  The names of the input will be</span>
+<span class="sd">            of the form 'prefix[i]'.</span>
+
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">nstates</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">state_index</span> <span class="o">=</span> \
+            <span class="n">_process_signal_list</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="n">prefix</span><span class="p">,</span> <span class="n">allow_dot</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InputOutputSystem.find_state">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.find_state">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Find the index for a state given its name (None if not found).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str</span>
+<span class="sd">            Signal name for the desired state.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        int</span>
+<span class="sd">            Index of the named state.</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">state_index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="InputOutputSystem.find_states">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.find_states">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find_states</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name_list</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return list of indices matching state spec (None if not found).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name_list : str or list of str</span>
+<span class="sd">            List of signal specifications for the desired states.  A</span>
+<span class="sd">            signal can be described by its name or by a slice-like</span>
+<span class="sd">            description of the form 'start:end` where 'start' and</span>
+<span class="sd">            'end' are signal names.  If either is omitted, it is taken</span>
+<span class="sd">            as the first or last signal, respectively.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        list of int</span>
+<span class="sd">            List of indices for the specified states..</span>
+
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_find_signals</span><span class="p">(</span><span class="n">name_list</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">state_index</span><span class="p">)</span></div>
+
+
+    <span class="c1"># Property for getting and setting list of state signals</span>
+    <span class="n">state_labels</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span>
+        <span class="k">lambda</span> <span class="bp">self</span><span class="p">:</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">state_index</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span>     <span class="c1"># getter</span>
+        <span class="n">set_states</span><span class="p">,</span>                                     <span class="c1"># setter</span>
+        <span class="n">doc</span><span class="o">=</span><span class="s2">"List of labels for the state signals."</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">shape</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""2-tuple of I/O system dimension, (noutputs, ninputs)."""</span>
+        <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">noutputs</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ninputs</span><span class="p">)</span>
+
+    <span class="c1"># TODO: add dict as a means to selective change names?  [GH #1019]</span>
+<div class="viewcode-block" id="InputOutputSystem.update_names">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.update_names">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_names</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""update_names([name, inputs, outputs, states])</span>
+
+<span class="sd">        Update signal and system names for an I/O system.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str, optional</span>
+<span class="sd">            New system name.</span>
+<span class="sd">        inputs : list of str, int, or None, optional</span>
+<span class="sd">            List of strings that name the individual input signals.  If</span>
+<span class="sd">            given as an integer or None, signal names default to the form</span>
+<span class="sd">            'u[i]'.  See `InputOutputSystem` for more information.</span>
+<span class="sd">        outputs : list of str, int, or None, optional</span>
+<span class="sd">            Description of output signals; defaults to 'y[i]'.</span>
+<span class="sd">        states : int, list of str, int, or None, optional</span>
+<span class="sd">            Description of system states; defaults to 'x[i]'.</span>
+<span class="sd">        input_prefix : string, optional</span>
+<span class="sd">            Set the prefix for input signals.  Default = 'u'.</span>
+<span class="sd">        output_prefix : string, optional</span>
+<span class="sd">            Set the prefix for output signals.  Default = 'y'.</span>
+<span class="sd">        state_prefix : string, optional</span>
+<span class="sd">            Set the prefix for state signals.  Default = 'x'.</span>
+
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'name'</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s1">'inputs'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="n">ninputs</span><span class="p">,</span> <span class="n">input_index</span> <span class="o">=</span> <span class="n">_process_signal_list</span><span class="p">(</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'inputs'</span><span class="p">),</span> <span class="n">prefix</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'input_prefix'</span><span class="p">,</span> <span class="s1">'u'</span><span class="p">))</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ninputs</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">ninputs</span> <span class="o">!=</span> <span class="n">ninputs</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"number of inputs does not match system size"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">input_index</span> <span class="o">=</span> <span class="n">input_index</span>
+        <span class="k">if</span> <span class="s1">'outputs'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="n">noutputs</span><span class="p">,</span> <span class="n">output_index</span> <span class="o">=</span> <span class="n">_process_signal_list</span><span class="p">(</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'outputs'</span><span class="p">),</span> <span class="n">prefix</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'output_prefix'</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">))</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">noutputs</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">noutputs</span> <span class="o">!=</span> <span class="n">noutputs</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"number of outputs does not match system size"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">output_index</span> <span class="o">=</span> <span class="n">output_index</span>
+        <span class="k">if</span> <span class="s1">'states'</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="n">nstates</span><span class="p">,</span> <span class="n">state_index</span> <span class="o">=</span> <span class="n">_process_signal_list</span><span class="p">(</span>
+                <span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'states'</span><span class="p">),</span> <span class="n">prefix</span><span class="o">=</span><span class="n">kwargs</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'state_prefix'</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">))</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">nstates</span> <span class="o">!=</span> <span class="n">nstates</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"number of states does not match system size"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">state_index</span> <span class="o">=</span> <span class="n">state_index</span>
+
+        <span class="c1"># Make sure we processed all of the arguments</span>
+        <span class="k">if</span> <span class="n">kwargs</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"unrecognized keywords: "</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">kwargs</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="InputOutputSystem.isctime">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.isctime">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isctime</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Check to see if a system is a continuous-time system.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        strict : bool, optional</span>
+<span class="sd">            If strict is True, make sure that timebase is not None.  Default</span>
+<span class="sd">            is False.</span>
+
+<span class="sd">        """</span>
+        <span class="c1"># If no timebase is given, answer depends on strict flag</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">strict</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">==</span> <span class="mi">0</span></div>
+
+
+<div class="viewcode-block" id="InputOutputSystem.isdtime">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.isdtime">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">isdtime</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Check to see if a system is a discrete-time system.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        strict : bool, optional</span>
+<span class="sd">            If strict is True, make sure that timebase is not None.  Default</span>
+<span class="sd">            is False.</span>
+<span class="sd">        """</span>
+
+        <span class="c1"># If no timebase is given, answer depends on strict flag</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">strict</span> <span class="k">else</span> <span class="kc">False</span>
+
+        <span class="c1"># Look for dt &gt; 0 (also works if dt = True)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dt</span> <span class="o">&gt;</span> <span class="mi">0</span></div>
+
+
+<div class="viewcode-block" id="InputOutputSystem.issiso">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.InputOutputSystem.issiso">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">issiso</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Check to see if a system is single input, single output."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ninputs</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">noutputs</span> <span class="o">==</span> <span class="mi">1</span></div>
+</div>
+
+
+
+<span class="c1"># Test to see if a system is SISO</span>
+<div class="viewcode-block" id="issiso">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.issiso">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">issiso</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Check to see if a system is single input, single output.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sys : I/O or LTI system</span>
+<span class="sd">        System to be checked.</span>
+<span class="sd">    strict : bool (default = False)</span>
+<span class="sd">        If strict is True, do not treat scalars as SISO.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">strict</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">True</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">InputOutputSystem</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Object is not an I/O or LTI system"</span><span class="p">)</span>
+
+    <span class="c1"># Done with the tricky stuff...</span>
+    <span class="k">return</span> <span class="n">sys</span><span class="o">.</span><span class="n">issiso</span><span class="p">()</span></div>
+
+
+<span class="c1"># Return the timebase (with conversion if unspecified)</span>
+<div class="viewcode-block" id="timebase">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.timebase">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">timebase</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return the timebase for a system.</span>
+
+<span class="sd">    dt = timebase(sys)</span>
+
+<span class="sd">    returns the timebase for a system 'sys'.  If the strict option is</span>
+<span class="sd">    set to True, `dt` = True will be returned as 1.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sys : `InputOutputSystem` or float</span>
+<span class="sd">        System whose timebase is to be determined.</span>
+<span class="sd">    strict : bool, optional</span>
+<span class="sd">        Whether to implement strict checking.  If set to True (default),</span>
+<span class="sd">        a float will always be returned (`dt` = True will be returned as 1).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dt : timebase</span>
+<span class="sd">        Timebase for the system (0 = continuous time, None = unspecified).</span>
+
+<span class="sd">    """</span>
+    <span class="c1"># System needs to be either a constant or an I/O or LTI system</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">)):</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">InputOutputSystem</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Timebase not defined"</span><span class="p">)</span>
+
+    <span class="c1"># Return the sample time, with conversion to float if strict is false</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">dt</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">elif</span> <span class="n">strict</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">dt</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">sys</span><span class="o">.</span><span class="n">dt</span></div>
+
+
+<div class="viewcode-block" id="common_timebase">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.common_timebase">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">common_timebase</span><span class="p">(</span><span class="n">dt1</span><span class="p">,</span> <span class="n">dt2</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Find the common timebase when interconnecting systems.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    dt1, dt2 : `InputOutputSystem` or float</span>
+<span class="sd">        Number or system with a 'dt' attribute (e.g. `TransferFunction`</span>
+<span class="sd">        or `StateSpace` system).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dt : number</span>
+<span class="sd">        The common timebase of dt1 and dt2, as specified in</span>
+<span class="sd">        :ref:`conventions-ref`.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        When no compatible time base can be found.</span>
+
+<span class="sd">    """</span>
+    <span class="c1"># explanation:</span>
+    <span class="c1"># if either dt is None, they are compatible with anything</span>
+    <span class="c1"># if either dt is True (discrete with unspecified time base),</span>
+    <span class="c1">#   use the timebase of the other, if it is also discrete</span>
+    <span class="c1"># otherwise both dt's must be equal</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">dt1</span><span class="p">,</span> <span class="s1">'dt'</span><span class="p">):</span>
+        <span class="n">dt1</span> <span class="o">=</span> <span class="n">dt1</span><span class="o">.</span><span class="n">dt</span>
+    <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">dt2</span><span class="p">,</span> <span class="s1">'dt'</span><span class="p">):</span>
+        <span class="n">dt2</span> <span class="o">=</span> <span class="n">dt2</span><span class="o">.</span><span class="n">dt</span>
+
+    <span class="k">if</span> <span class="n">dt1</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">dt2</span>
+    <span class="k">elif</span> <span class="n">dt2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">dt1</span>
+    <span class="k">elif</span> <span class="n">dt1</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">dt2</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dt2</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Systems have incompatible timebases"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">dt2</span> <span class="ow">is</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">dt1</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dt1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Systems have incompatible timebases"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">np</span><span class="o">.</span><span class="n">isclose</span><span class="p">(</span><span class="n">dt1</span><span class="p">,</span> <span class="n">dt2</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">dt1</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Systems have incompatible timebases"</span><span class="p">)</span></div>
+
+
+<span class="c1"># Check to see if a system is a discrete-time system</span>
+<div class="viewcode-block" id="isdtime">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.isdtime">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isdtime</span><span class="p">(</span><span class="n">sys</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Check to see if a system is a discrete-time system.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sys : I/O system, optional</span>
+<span class="sd">        System to be checked.</span>
+<span class="sd">    dt : None or number, optional</span>
+<span class="sd">        Timebase to be checked.</span>
+<span class="sd">    strict : bool, default=False</span>
+<span class="sd">        If strict is True, make sure that timebase is not None.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># See if we were passed a timebase instead of a system</span>
+    <span class="k">if</span> <span class="n">sys</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">dt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">strict</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dt</span> <span class="o">&gt;</span> <span class="mi">0</span>
+    <span class="k">elif</span> <span class="n">dt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"passing both system and timebase not allowed"</span><span class="p">)</span>
+
+    <span class="c1"># Check timebase of the system</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">)):</span>
+        <span class="c1"># Constants OK as long as strict checking is off</span>
+        <span class="k">return</span> <span class="kc">True</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">strict</span> <span class="k">else</span> <span class="kc">False</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">sys</span><span class="o">.</span><span class="n">isdtime</span><span class="p">(</span><span class="n">strict</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># Check to see if a system is a continuous-time system</span>
+<div class="viewcode-block" id="isctime">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.isctime">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">isctime</span><span class="p">(</span><span class="n">sys</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dt</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Check to see if a system is a continuous-time system.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sys : I/O system, optional</span>
+<span class="sd">        System to be checked.</span>
+<span class="sd">    dt : None or number, optional</span>
+<span class="sd">        Timebase to be checked.</span>
+<span class="sd">    strict : bool (default = False)</span>
+<span class="sd">        If strict is True, make sure that timebase is not None.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># See if we were passed a timebase instead of a system</span>
+    <span class="k">if</span> <span class="n">sys</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">dt</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">True</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">strict</span> <span class="k">else</span> <span class="kc">False</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">dt</span> <span class="o">==</span> <span class="mi">0</span>
+    <span class="k">elif</span> <span class="n">dt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"passing both system and timebase not allowed"</span><span class="p">)</span>
+
+    <span class="c1"># Check timebase of the system</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">complex</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">number</span><span class="p">)):</span>
+        <span class="c1"># Constants OK as long as strict checking is off</span>
+        <span class="k">return</span> <span class="kc">True</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">strict</span> <span class="k">else</span> <span class="kc">False</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">sys</span><span class="o">.</span><span class="n">isctime</span><span class="p">(</span><span class="n">strict</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="iosys_repr">
+<a class="viewcode-back" href="../../api/control.iosys.html#control.iosys.iosys_repr">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">iosys_repr</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Return representation of an I/O system.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    sys : `InputOutputSystem`</span>
+<span class="sd">        System for which the representation is generated.</span>
+<span class="sd">    format : str</span>
+<span class="sd">        Format to use in creating the representation:</span>
+
+<span class="sd">          * 'info' : &lt;IOSystemType sysname: [inputs] -&gt; [outputs]&gt;</span>
+<span class="sd">          * 'eval' : system specific, loadable representation</span>
+<span class="sd">          * 'latex' : HTML/LaTeX representation of the object</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    str</span>
+<span class="sd">        String representing the input/output system.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    By default, the representation for an input/output is set to 'eval'.</span>
+<span class="sd">    Set `config.defaults['iosys.repr_format']` to change for all I/O systems</span>
+<span class="sd">    or use the `repr_format` parameter for a single system.</span>
+
+<span class="sd">    Jupyter will automatically use the 'latex' representation for I/O</span>
+<span class="sd">    systems, when available.</span>
+
+<span class="sd">    """</span>
+    <span class="nb">format</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">defaults</span><span class="p">[</span><span class="s1">'iosys.repr_format'</span><span class="p">]</span> <span class="k">if</span> <span class="nb">format</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">format</span>
+    <span class="k">match</span> <span class="nb">format</span><span class="p">:</span>
+        <span class="k">case</span> <span class="s1">'info'</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">sys</span><span class="o">.</span><span class="n">_repr_info_</span><span class="p">()</span>
+        <span class="k">case</span> <span class="s1">'eval'</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">sys</span><span class="o">.</span><span class="n">_repr_eval_</span><span class="p">()</span>
+        <span class="k">case</span> <span class="s1">'latex'</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">sys</span><span class="o">.</span><span class="n">_repr_html_</span><span class="p">()</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"format '</span><span class="si">{</span><span class="nb">format</span><span class="si">}</span><span class="s2">' unknown"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># Utility function to parse iosys keywords</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_process_iosys_keywords</span><span class="p">(</span>
+        <span class="n">keywords</span><span class="o">=</span><span class="p">{},</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{},</span> <span class="n">static</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Process iosys specification.</span>
+
+<span class="sd">    This function processes the standard keywords used in initializing an</span>
+<span class="sd">    I/O system.  It first looks in the `keywords` dictionary to see if a</span>
+<span class="sd">    value is specified.  If not, the `defaults` dictionary is used.  The</span>
+<span class="sd">    `defaults` dictionary can also be set to an `InputOutputSystem` object,</span>
+<span class="sd">    which is useful for copy constructors that change system/signal names.</span>
+
+<span class="sd">    If `end` is True, then generate an error if there are any remaining</span>
+<span class="sd">    keywords.</span>
+
+<span class="sd">    """</span>
+    <span class="c1"># If default is a system, redefine as a dictionary</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">defaults</span><span class="p">,</span> <span class="n">InputOutputSystem</span><span class="p">):</span>
+        <span class="n">sys</span> <span class="o">=</span> <span class="n">defaults</span>
+        <span class="n">defaults</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s1">'name'</span><span class="p">:</span> <span class="n">sys</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s1">'inputs'</span><span class="p">:</span> <span class="n">sys</span><span class="o">.</span><span class="n">input_labels</span><span class="p">,</span>
+            <span class="s1">'outputs'</span><span class="p">:</span> <span class="n">sys</span><span class="o">.</span><span class="n">output_labels</span><span class="p">,</span> <span class="s1">'dt'</span><span class="p">:</span> <span class="n">sys</span><span class="o">.</span><span class="n">dt</span><span class="p">}</span>
+
+        <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">nstates</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">defaults</span><span class="p">[</span><span class="s1">'states'</span><span class="p">]</span> <span class="o">=</span> <span class="n">sys</span><span class="o">.</span><span class="n">state_labels</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">sys</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="c1"># Sort out singular versus plural signal names</span>
+    <span class="k">for</span> <span class="n">singular</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'input'</span><span class="p">,</span> <span class="s1">'output'</span><span class="p">,</span> <span class="s1">'state'</span><span class="p">]:</span>
+        <span class="n">kw</span> <span class="o">=</span> <span class="n">singular</span> <span class="o">+</span> <span class="s1">'s'</span>
+        <span class="k">if</span> <span class="n">singular</span> <span class="ow">in</span> <span class="n">keywords</span> <span class="ow">and</span> <span class="n">kw</span> <span class="ow">in</span> <span class="n">keywords</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"conflicting keywords '</span><span class="si">{</span><span class="n">singular</span><span class="si">}</span><span class="s2">' and '</span><span class="si">{</span><span class="n">kw</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">singular</span> <span class="ow">in</span> <span class="n">keywords</span><span class="p">:</span>
+            <span class="n">keywords</span><span class="p">[</span><span class="n">kw</span><span class="p">]</span> <span class="o">=</span> <span class="n">keywords</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">singular</span><span class="p">)</span>
+
+    <span class="c1"># Utility function to get keyword with defaults, processing</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pop_with_default</span><span class="p">(</span><span class="n">kw</span><span class="p">,</span> <span class="n">defval</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">return_list</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+        <span class="n">val</span> <span class="o">=</span> <span class="n">keywords</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">kw</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">val</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="n">defaults</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">kw</span><span class="p">,</span> <span class="n">defval</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">return_list</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">val</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+            <span class="n">val</span> <span class="o">=</span> <span class="p">[</span><span class="n">val</span><span class="p">]</span>         <span class="c1"># make sure to return a list</span>
+        <span class="k">return</span> <span class="n">val</span>
+
+    <span class="c1"># Process system and signal names</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">pop_with_default</span><span class="p">(</span><span class="s1">'name'</span><span class="p">,</span> <span class="n">return_list</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">pop_with_default</span><span class="p">(</span><span class="s1">'inputs'</span><span class="p">)</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">pop_with_default</span><span class="p">(</span><span class="s1">'outputs'</span><span class="p">)</span>
+    <span class="n">states</span> <span class="o">=</span> <span class="n">pop_with_default</span><span class="p">(</span><span class="s1">'states'</span><span class="p">)</span>
+
+    <span class="c1"># If we were given a system, make sure sizes match list lengths</span>
+    <span class="k">if</span> <span class="n">sys</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">inputs</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sys</span><span class="o">.</span><span class="n">ninputs</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">inputs</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"wrong number of input labels given"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sys</span><span class="o">.</span><span class="n">noutputs</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">outputs</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"wrong number of output labels given"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">sys</span><span class="o">.</span><span class="n">nstates</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> \
+           <span class="nb">isinstance</span><span class="p">(</span><span class="n">states</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="n">sys</span><span class="o">.</span><span class="n">nstates</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">states</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"wrong number of state labels given"</span><span class="p">)</span>
+
+    <span class="c1"># Process timebase: if not given use default, but allow None as value</span>
+    <span class="n">dt</span> <span class="o">=</span> <span class="n">_process_dt_keyword</span><span class="p">(</span><span class="n">keywords</span><span class="p">,</span> <span class="n">defaults</span><span class="p">,</span> <span class="n">static</span><span class="o">=</span><span class="n">static</span><span class="p">)</span>
+
+    <span class="c1"># If desired, make sure we processed all keywords</span>
+    <span class="k">if</span> <span class="n">end</span> <span class="ow">and</span> <span class="n">keywords</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"unrecognized keywords: "</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">keywords</span><span class="p">))</span>
+
+    <span class="c1"># Return the processed keywords</span>
+    <span class="k">return</span> <span class="n">name</span><span class="p">,</span> <span class="n">inputs</span><span class="p">,</span> <span class="n">outputs</span><span class="p">,</span> <span class="n">states</span><span class="p">,</span> <span class="n">dt</span>
+
+<span class="c1">#</span>
+<span class="c1"># Parse 'dt' for I/O system</span>
+<span class="c1">#</span>
+<span class="c1"># The 'dt' keyword is used to set the timebase for a system.  Its</span>
+<span class="c1"># processing is a bit unusual: if it is not specified at all, then the</span>
+<span class="c1"># value is pulled from config.defaults['control.default_dt'].  But</span>
+<span class="c1"># since 'None' is an allowed value, we can't just use the default if</span>
+<span class="c1"># dt is None.  Instead, we have to look to see if it was listed as a</span>
+<span class="c1"># variable keyword.</span>
+<span class="c1">#</span>
+<span class="c1"># In addition, if a system is static and dt is not specified, we set dt =</span>
+<span class="c1"># None to allow static systems to be combined with either discrete-time or</span>
+<span class="c1"># continuous-time systems.</span>
+<span class="c1">#</span>
+<span class="c1"># TODO: update all 'dt' processing to call this function, so that</span>
+<span class="c1"># everything is done consistently.</span>
+<span class="c1">#</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_process_dt_keyword</span><span class="p">(</span><span class="n">keywords</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{},</span> <span class="n">static</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">static</span> <span class="ow">and</span> <span class="s1">'dt'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">keywords</span> <span class="ow">and</span> <span class="s1">'dt'</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">defaults</span><span class="p">:</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">elif</span> <span class="s1">'dt'</span> <span class="ow">in</span> <span class="n">keywords</span><span class="p">:</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="n">keywords</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'dt'</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="s1">'dt'</span> <span class="ow">in</span> <span class="n">defaults</span><span class="p">:</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="n">defaults</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'dt'</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">dt</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">defaults</span><span class="p">[</span><span class="s1">'control.default_dt'</span><span class="p">]</span>
+
+    <span class="c1"># Make sure that the value for dt is valid</span>
+    <span class="k">if</span> <span class="n">dt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">or</span> \
+       <span class="nb">isinstance</span><span class="p">(</span><span class="n">dt</span><span class="p">,</span> <span class="p">(</span><span class="nb">bool</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">and</span> <span class="n">dt</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid timebase, dt = </span><span class="si">{</span><span class="n">dt</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">dt</span>
+
+
+<span class="c1"># Utility function to parse a list of signals</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_process_signal_list</span><span class="p">(</span><span class="n">signals</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s1">'s'</span><span class="p">,</span> <span class="n">allow_dot</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">signals</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># No information provided; try and make it up later</span>
+        <span class="k">return</span> <span class="kc">None</span><span class="p">,</span> <span class="p">{}</span>
+
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">signals</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)):</span>
+        <span class="c1"># Number of signals given; make up the names</span>
+        <span class="k">return</span> <span class="n">signals</span><span class="p">,</span> <span class="p">{</span><span class="s1">'</span><span class="si">%s</span><span class="s1">[</span><span class="si">%d</span><span class="s1">]'</span> <span class="o">%</span> <span class="p">(</span><span class="n">prefix</span><span class="p">,</span> <span class="n">i</span><span class="p">):</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">signals</span><span class="p">)}</span>
+
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">signals</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="c1"># Single string given =&gt; single signal with given name</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">allow_dot</span> <span class="ow">and</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">".*\..*"</span><span class="p">,</span> <span class="n">signals</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"invalid signal name '</span><span class="si">{</span><span class="n">signals</span><span class="si">}</span><span class="s2">' ('.' not allowed)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="mi">1</span><span class="p">,</span> <span class="p">{</span><span class="n">signals</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+
+    <span class="k">elif</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">signals</span><span class="p">):</span>
+        <span class="c1"># Use the list of strings as the signal names</span>
+        <span class="k">for</span> <span class="n">signal</span> <span class="ow">in</span> <span class="n">signals</span><span class="p">:</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">allow_dot</span> <span class="ow">and</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="sa">r</span><span class="s2">".*\..*"</span><span class="p">,</span> <span class="n">signal</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"invalid signal name '</span><span class="si">{</span><span class="n">signal</span><span class="si">}</span><span class="s2">' ('.' not allowed)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">signals</span><span class="p">),</span> <span class="p">{</span><span class="n">signals</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">signals</span><span class="p">))}</span>
+
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Can't parse signal list </span><span class="si">%s</span><span class="s2">"</span> <span class="o">%</span> <span class="nb">str</span><span class="p">(</span><span class="n">signals</span><span class="p">))</span>
+
+
+<span class="c1">#</span>
+<span class="c1"># Utility functions to process signal indices</span>
+<span class="c1">#</span>
+<span class="c1"># Signal indices can be specified in one of four ways:</span>
+<span class="c1">#</span>
+<span class="c1"># 1. As a positive integer 'm', in which case we return a list</span>
+<span class="c1">#    corresponding to the first 'm' elements of a range of a given length</span>
+<span class="c1">#</span>
+<span class="c1"># 2. As a negative integer '-m', in which case we return a list</span>
+<span class="c1">#    corresponding to the last 'm' elements of a range of a given length</span>
+<span class="c1">#</span>
+<span class="c1"># 3. As a slice, in which case we return the a list corresponding to the</span>
+<span class="c1">#    indices specified by the slice of a range of a given length</span>
+<span class="c1">#</span>
+<span class="c1"># 4. As a list of ints or strings specifying specific indices.  Strings are</span>
+<span class="c1">#    compared to a list of labels to determine the index.</span>
+<span class="c1">#</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_process_indices</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">labels</span><span class="p">,</span> <span class="n">length</span><span class="p">):</span>
+    <span class="c1"># Default is to return indices up to a certain length</span>
+    <span class="n">arg</span> <span class="o">=</span> <span class="n">length</span> <span class="k">if</span> <span class="n">arg</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">arg</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="c1"># Return the start or end of the list of possible indices</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">arg</span><span class="p">))</span> <span class="k">if</span> <span class="n">arg</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">length</span><span class="p">))[</span><span class="n">arg</span><span class="p">:]</span>
+
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="nb">slice</span><span class="p">):</span>
+        <span class="c1"># Return the indices referenced by the slice</span>
+        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">length</span><span class="p">))[</span><span class="n">arg</span><span class="p">]</span>
+
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">arg</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="c1"># Make sure the length is OK</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">arg</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">length</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_indices list is too long; max length = </span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+        <span class="c1"># Return the list, replacing strings with corresponding indices</span>
+        <span class="n">arg</span><span class="o">=</span><span class="n">arg</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">idx</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">arg</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="n">arg</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">labels</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">arg</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">arg</span>
+
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid argument for </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_indices"</span><span class="p">)</span>
+
+<span class="c1">#</span>
+<span class="c1"># Process control and disturbance indices</span>
+<span class="c1">#</span>
+<span class="c1"># For systems with inputs and disturbances, the control_indices and</span>
+<span class="c1"># disturbance_indices keywords are used to specify which is which.  If only</span>
+<span class="c1"># one is given, the other is assumed to be the remaining indices in the</span>
+<span class="c1"># system input.  If neither is given, the disturbance inputs are assumed to</span>
+<span class="c1"># be the same as the control inputs.</span>
+<span class="c1">#</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_process_control_disturbance_indices</span><span class="p">(</span>
+        <span class="n">sys</span><span class="p">,</span> <span class="n">control_indices</span><span class="p">,</span> <span class="n">disturbance_indices</span><span class="p">):</span>
+
+    <span class="k">if</span> <span class="n">control_indices</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">disturbance_indices</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Disturbances enter in the same place as the controls</span>
+        <span class="n">dist_idx</span> <span class="o">=</span> <span class="n">ctrl_idx</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">ninputs</span><span class="p">))</span>
+
+    <span class="k">elif</span> <span class="n">control_indices</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># Process the control indices</span>
+        <span class="n">ctrl_idx</span> <span class="o">=</span> <span class="n">_process_indices</span><span class="p">(</span>
+            <span class="n">control_indices</span><span class="p">,</span> <span class="s1">'control'</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">input_labels</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">ninputs</span><span class="p">)</span>
+
+        <span class="c1"># Disturbance indices are the complement of control indices</span>
+        <span class="n">dist_idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">ninputs</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ctrl_idx</span><span class="p">]</span>
+
+    <span class="k">else</span><span class="p">:</span>  <span class="c1"># disturbance_indices is not None</span>
+        <span class="c1"># If passed an integer, count from the end of the input vector</span>
+        <span class="n">arg</span> <span class="o">=</span> <span class="o">-</span><span class="n">disturbance_indices</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">disturbance_indices</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> \
+            <span class="k">else</span> <span class="n">disturbance_indices</span>
+
+        <span class="n">dist_idx</span> <span class="o">=</span> <span class="n">_process_indices</span><span class="p">(</span>
+            <span class="n">arg</span><span class="p">,</span> <span class="s1">'disturbance'</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">input_labels</span><span class="p">,</span> <span class="n">sys</span><span class="o">.</span><span class="n">ninputs</span><span class="p">)</span>
+
+        <span class="c1"># Set control indices to complement disturbance indices</span>
+        <span class="n">ctrl_idx</span> <span class="o">=</span> <span class="p">[</span><span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">ninputs</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">dist_idx</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">ctrl_idx</span><span class="p">,</span> <span class="n">dist_idx</span>
+
+
+<span class="c1"># Process labels</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_process_labels</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">default</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">labels</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">i</span><span class="o">=</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">default</span><span class="p">))]</span>
+
+    <span class="k">if</span> <span class="n">labels</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">labels</span> <span class="o">=</span> <span class="n">default</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">default</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"incorrect length of </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_labels: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">labels</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+                <span class="sa">f</span><span class="s2">" instead of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">default</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">_labels should be a string or a list"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">labels</span>
+
+<span class="c1">#</span>
+<span class="c1"># Utility function for parsing input/output specifications</span>
+<span class="c1">#</span>
+<span class="c1"># This function can be used to convert various forms of signal</span>
+<span class="c1"># specifications used in the interconnect() function and the</span>
+<span class="c1"># InterconnectedSystem class into a list of signals.  Signal specifications</span>
+<span class="c1"># are of one of the following forms (where 'n' is the number of signals in</span>
+<span class="c1"># the named dictionary):</span>
+<span class="c1">#</span>
+<span class="c1">#   i                    system_index = i, signal_list = [0, ..., n]</span>
+<span class="c1">#   (i,)                 system_index = i, signal_list = [0, ..., n]</span>
+<span class="c1">#   (i, j)               system_index = i, signal_list = [j]</span>
+<span class="c1">#   (i, [j1, ..., jn])   system_index = i, signal_list = [j1, ..., jn]</span>
+<span class="c1">#   'sys'                system_index = i, signal_list = [0, ..., n]</span>
+<span class="c1">#   'sys.sig'            signal 'sig' in subsys 'sys'</span>
+<span class="c1">#   ('sys', 'sig')       signal 'sig' in subsys 'sys'</span>
+<span class="c1">#   'sys.sig[...]'       signals 'sig[...]' (slice) in subsys 'sys'</span>
+<span class="c1">#   ('sys', j)           signal_index j in subsys 'sys'</span>
+<span class="c1">#   ('sys', 'sig[...]')  signals 'sig[...]' (slice) in subsys 'sys'</span>
+<span class="c1">#</span>
+<span class="c1"># This function returns the subsystem index, a list of indices for the</span>
+<span class="c1"># system signals, and the gain to use for that set of signals.</span>
+<span class="c1">#</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_parse_spec</span><span class="p">(</span><span class="n">syslist</span><span class="p">,</span> <span class="n">spec</span><span class="p">,</span> <span class="n">signame</span><span class="p">,</span> <span class="n">dictname</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Parse a signal specification, returning system and signal index."""</span>
+
+    <span class="c1"># Parse the signal spec into a system, signal, and gain spec</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="n">system_spec</span><span class="p">,</span> <span class="n">signal_spec</span><span class="p">,</span> <span class="n">gain</span> <span class="o">=</span> <span class="n">spec</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="c1"># If we got a dotted string, break up into pieces</span>
+        <span class="n">namelist</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="sa">r</span><span class="s1">'\.'</span><span class="p">,</span> <span class="n">spec</span><span class="p">)</span>
+        <span class="n">system_spec</span><span class="p">,</span> <span class="n">gain</span> <span class="o">=</span> <span class="n">namelist</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="kc">None</span>
+        <span class="n">signal_spec</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">namelist</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">namelist</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">namelist</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="c1"># TODO: expand to allow nested signal names</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"couldn't parse signal reference '</span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">:</span>
+        <span class="n">system_spec</span> <span class="o">=</span> <span class="n">spec</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">signal_spec</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="k">else</span> <span class="n">spec</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="n">gain</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="k">else</span> <span class="n">spec</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unrecognized signal spec format '</span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+
+    <span class="c1"># Determine the gain</span>
+    <span class="n">check_sign</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">spec</span><span class="p">:</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">spec</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'-'</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">check_sign</span><span class="p">(</span><span class="n">system_spec</span><span class="p">)</span> <span class="ow">and</span> <span class="n">gain</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> \
+       <span class="p">(</span><span class="n">check_sign</span><span class="p">(</span><span class="n">signal_spec</span><span class="p">)</span> <span class="ow">and</span> <span class="n">gain</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span> <span class="ow">or</span> \
+       <span class="p">(</span><span class="n">check_sign</span><span class="p">(</span><span class="n">system_spec</span><span class="p">)</span> <span class="ow">and</span> <span class="n">check_sign</span><span class="p">(</span><span class="n">signal_spec</span><span class="p">)):</span>
+        <span class="c1"># Gain is specified multiple times</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gain specified multiple times '</span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">check_sign</span><span class="p">(</span><span class="n">system_spec</span><span class="p">):</span>
+        <span class="n">gain</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="n">system_spec</span> <span class="o">=</span> <span class="n">system_spec</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="k">elif</span> <span class="n">check_sign</span><span class="p">(</span><span class="n">signal_spec</span><span class="p">):</span>
+        <span class="n">gain</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span>
+        <span class="n">signal_spec</span> <span class="o">=</span> <span class="n">signal_spec</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="k">elif</span> <span class="n">gain</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">gain</span> <span class="o">=</span> <span class="mi">1</span>
+
+    <span class="c1"># Figure out the subsystem index</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">system_spec</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="n">system_index</span> <span class="o">=</span> <span class="n">system_spec</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">system_spec</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">syslist_index</span> <span class="o">=</span> <span class="p">{</span><span class="n">sys</span><span class="o">.</span><span class="n">name</span><span class="p">:</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">sys</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">syslist</span><span class="p">)}</span>
+        <span class="n">system_index</span> <span class="o">=</span> <span class="n">syslist_index</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">system_spec</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">system_index</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"couldn't find system '</span><span class="si">{</span><span class="n">system_spec</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown system spec '</span><span class="si">{</span><span class="n">system_spec</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+
+    <span class="c1"># Make sure the system index is valid</span>
+    <span class="k">if</span> <span class="n">system_index</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">system_index</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">syslist</span><span class="p">):</span>
+        <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"system index '</span><span class="si">{</span><span class="n">system_index</span><span class="si">}</span><span class="s2">' is out of range"</span><span class="p">)</span>
+
+    <span class="c1"># Figure out the name of the dictionary to use for signal names</span>
+    <span class="n">dictname</span> <span class="o">=</span> <span class="n">signame</span> <span class="o">+</span> <span class="s1">'_index'</span> <span class="k">if</span> <span class="n">dictname</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">dictname</span>
+    <span class="n">signal_dict</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">syslist</span><span class="p">[</span><span class="n">system_index</span><span class="p">],</span> <span class="n">dictname</span><span class="p">)</span>
+    <span class="n">nsignals</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">signal_dict</span><span class="p">)</span>
+
+    <span class="c1"># Figure out the signal indices</span>
+    <span class="k">if</span> <span class="n">signal_spec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># No indices given =&gt; use the entire range of signals</span>
+        <span class="n">signal_indices</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="n">nsignals</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">signal_spec</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="c1"># Single index given</span>
+        <span class="n">signal_indices</span> <span class="o">=</span> <span class="p">[</span><span class="n">signal_spec</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">signal_spec</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> \
+         <span class="nb">all</span><span class="p">([</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">index</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">signal_spec</span><span class="p">]):</span>
+        <span class="c1"># Simple list of integer indices</span>
+        <span class="n">signal_indices</span> <span class="o">=</span> <span class="n">signal_spec</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">signal_indices</span> <span class="o">=</span> <span class="n">syslist</span><span class="p">[</span><span class="n">system_index</span><span class="p">]</span><span class="o">.</span><span class="n">_find_signals</span><span class="p">(</span>
+            <span class="n">signal_spec</span><span class="p">,</span> <span class="n">signal_dict</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">signal_indices</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"couldn't find </span><span class="si">{</span><span class="n">signame</span><span class="si">}</span><span class="s2"> signal '</span><span class="si">{</span><span class="n">spec</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
+
+    <span class="c1"># Make sure the signal indices are valid</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="n">signal_indices</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">index</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">index</span> <span class="o">&gt;=</span> <span class="n">nsignals</span><span class="p">:</span>
+            <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"signal index '</span><span class="si">{</span><span class="n">index</span><span class="si">}</span><span class="s2">' is out of range"</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">system_index</span><span class="p">,</span> <span class="n">signal_indices</span><span class="p">,</span> <span class="n">gain</span>
+
+
+<span class="c1">#</span>
+<span class="c1"># Utility function for processing subsystem indices</span>
+<span class="c1">#</span>
+<span class="c1"># This function processes an index specification (int, list, or slice) and</span>
+<span class="c1"># returns a index specification that can be used to create a subsystem</span>
+<span class="c1">#</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_process_subsys_index</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">sys_labels</span><span class="p">,</span> <span class="n">slice_to_list</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="nb">slice</span><span class="p">,</span> <span class="nb">list</span><span class="p">,</span> <span class="nb">int</span><span class="p">)):</span>
+        <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"system indices must be integers, slices, or lists"</span><span class="p">)</span>
+
+    <span class="c1"># Convert singleton lists to integers for proper slicing (below)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="p">(</span><span class="nb">list</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">))</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">idx</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="c1"># Convert int to slice so that numpy doesn't drop dimension</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="nb">int</span><span class="p">):</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="n">idx</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+
+    <span class="c1"># Get label names (taking care of possibility that we were passed a list)</span>
+    <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">sys_labels</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">idx</span><span class="p">]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> \
+        <span class="k">else</span> <span class="n">sys_labels</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">slice_to_list</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">idx</span><span class="p">,</span> <span class="nb">slice</span><span class="p">):</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">sys_labels</span><span class="p">))[</span><span class="n">idx</span><span class="p">]</span>
+
+    <span class="k">return</span> <span class="n">idx</span><span class="p">,</span> <span class="n">labels</span>
+
+
+<span class="c1"># Create an extended system name</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_extended_system_name</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">prefix</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">suffix</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">prefix_suffix_name</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">prefix</span> <span class="o">==</span> <span class="s2">""</span> <span class="ow">and</span> <span class="n">prefix_suffix_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">prefix</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">defaults</span><span class="p">[</span>
+            <span class="s1">'iosys.'</span> <span class="o">+</span> <span class="n">prefix_suffix_name</span> <span class="o">+</span> <span class="s1">'_system_name_prefix'</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">suffix</span> <span class="o">==</span> <span class="s2">""</span> <span class="ow">and</span> <span class="n">prefix_suffix_name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">suffix</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">defaults</span><span class="p">[</span>
+            <span class="s1">'iosys.'</span> <span class="o">+</span> <span class="n">prefix_suffix_name</span> <span class="o">+</span> <span class="s1">'_system_name_suffix'</span><span class="p">]</span>
+    <span class="k">return</span> <span class="n">prefix</span> <span class="o">+</span> <span class="n">name</span> <span class="o">+</span> <span class="n">suffix</span>
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=b36d651a"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

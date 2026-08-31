@@ -1,0 +1,9 @@
+<map id="Eigen::SelfAdjointView&lt; MatrixType_, UpLo &gt;" name="Eigen::SelfAdjointView&lt; MatrixType_, UpLo &gt;">
+<area shape="rect" id="Node000001" title="Expression of a selfadjoint matrix from a triangular part of a dense matrix." alt="" coords="566,67,722,109"/>
+<area shape="rect" id="Node000002" href="$class_eigen_1_1_triangular_base.html" title=" " alt="" coords="255,5,456,64"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="472,53,568,74,563,74,472,59"/>
+<area shape="rect" id="Node000003" href="$struct_eigen_1_1_eigen_base.html" title=" " alt="" coords="5,13,206,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="221,32,257,34,252,35,222,37"/>
+<area shape="rect" id="Node000004" href="$struct_eigen_1_1internal_1_1traits.html" title=" " alt="" coords="285,88,426,131"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="442,100,563,94,569,94,442,106"/>
+</map>

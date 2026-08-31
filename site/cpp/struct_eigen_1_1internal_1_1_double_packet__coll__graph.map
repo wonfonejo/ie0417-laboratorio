@@ -1,0 +1,9 @@
+<map id="Eigen::internal::DoublePacket&lt; Packet &gt;" name="Eigen::internal::DoublePacket&lt; Packet &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="545,39,739,81"/>
+<area shape="rect" id="Node000002" href="$union_eigen_1_1internal_1_1_packet.html" title=" " alt="" coords="294,47,447,73"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="462,57,547,60,542,60,463,63"/>
+<area shape="rect" id="Node000003" href="$struct_eigen_1_1internal_1_1eigen__packet__wrapper.html" title=" " alt="" coords="5,5,214,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="229,39,296,50,290,51,229,45"/>
+<area shape="rect" id="Node000004" href="$struct_eigen_1_1internal_1_1eigen__packet__wrapper.html" title=" " alt="" coords="5,72,214,115"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="229,78,269,73,296,72,290,73,270,79,230,84"/>
+</map>

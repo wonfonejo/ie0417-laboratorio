@@ -1,0 +1,1641 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="control.passivity module" href="control.passivity.html"><link rel="prev" title="control.nlsys module" href="control.nlsys.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>control.optimal module - python-control commit a7754794 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">python-control commit a7754794 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">python-control commit a7754794 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Descripción general</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">control</a><input aria-label="Toggle navigation of control" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="control.html">control package</a><input aria-label="Toggle navigation of control package" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.flatsys.html">control.flatsys package</a><input aria-label="Toggle navigation of control.flatsys package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.basis.html">control.flatsys.basis module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bezier.html">control.flatsys.bezier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bspline.html">control.flatsys.bspline module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html">control.flatsys.flatsys module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.linflat.html">control.flatsys.linflat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.poly.html">control.flatsys.poly module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.systraj.html">control.flatsys.systraj module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.matlab.html">control.matlab package</a><input aria-label="Toggle navigation of control.matlab package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html">control.matlab.timeresp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html">control.matlab.wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.bdalg.html">control.bdalg module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.canonical.html">control.canonical module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.config.html">control.config module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html">control.ctrlplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlutil.html">control.ctrlutil module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.delay.html">control.delay module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html">control.descfcn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.dtime.html">control.dtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.exception.html">control.exception module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html">control.frdata module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.freqplot.html">control.freqplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.grid.html">control.grid module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html">control.iosys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html">control.lti module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.margins.html">control.margins module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.mateqn.html">control.mateqn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.modelsimp.html">control.modelsimp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nichols.html">control.nichols module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html">control.nlsys module</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">control.optimal module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.passivity.html">control.passivity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.phaseplot.html">control.phaseplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html">control.pzmap module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.rlocus.html">control.rlocus module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.robust.html">control.robust module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sisotool.html">control.sisotool module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statefbk.html">control.statefbk module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html">control.statesp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.stochsys.html">control.stochsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sysnorm.html">control.sysnorm module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeplot.html">control.timeplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html">control.timeresp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html">control.xferfcn module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/control.optimal.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-control.optimal">
+<span id="control-optimal-module"></span><h1>control.optimal module<a class="headerlink" href="#module-control.optimal" title="Link to this heading">¶</a></h1>
+<p>Optimization-based control module.</p>
+<p>This module provides support for optimization-based controllers for
+nonlinear systems with state and input constraints.  An optimal
+control problem can be solved using the <cite>solve_optimal_trajectory</cite>
+function or set up using the <cite>OptimalControlProblem</cite> class and then
+solved using the <cite>~OptimalControlProblem.compute_trajectory</cite> method.
+Utility functions are available to define common cost functions and
+input/state constraints.  Optimal estimation problems can be solved
+using the <cite>solve_optimal_estimate</cite> function or by using the
+<cite>OptimalEstimationProblem</cite> class and the
+<cite>~OptimalEstimationProblem.compute_estimate</cite> method..</p>
+<p>The docstring examples assume the following import commands:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">control.optimal</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">opt</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="control.optimal.OptimalControlProblem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">OptimalControlProblem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">integral_cost</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trajectory_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_guess</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trajectory_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_kwargs_check</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#OptimalControlProblem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.OptimalControlProblem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Description of a finite horizon, optimal control problem.</p>
+<p>The <cite>OptimalControlProblem</cite> class holds all of the information required
+to specify an optimal control problem: the system dynamics, cost
+function, and constraints.  As much as possible, the information used
+to specify an optimal control problem matches the notation and
+terminology of <cite>scipy.optimize</cite> module, with the hope that
+this makes it easier to remember how to describe a problem.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the optimal input will be computed.</p>
+</dd>
+<dt><strong>timepts</strong><span class="classifier">1D array_like</span></dt><dd><p>List of times at which the optimal input should be computed.</p>
+</dd>
+<dt><strong>integral_cost</strong><span class="classifier">callable</span></dt><dd><p>Function that returns the integral cost given the current state
+and input.  Called as integral_cost(x, u).</p>
+</dd>
+<dt><strong>trajectory_constraints</strong><span class="classifier">list of constraints, optional</span></dt><dd><p>List of constraints that should hold at each point in the time
+vector.  Each element of the list should be an object of type
+<cite>scipy.optimize.LinearConstraint</cite> with arguments <code class="docutils literal notranslate"><span class="pre">(A,</span> <span class="pre">lb,</span>
+<span class="pre">ub)</span></code> or <cite>scipy.optimize.NonlinearConstraint</cite> with arguments
+<code class="docutils literal notranslate"><span class="pre">(fun,</span> <span class="pre">lb,</span> <span class="pre">ub)</span></code>.  The constraints will be applied at each time point
+along the trajectory.</p>
+</dd>
+<dt><strong>terminal_cost</strong><span class="classifier">callable, optional</span></dt><dd><p>Function that returns the terminal cost given the final state
+and input.  Called as terminal_cost(x, u).</p>
+</dd>
+<dt><strong>trajectory_method</strong><span class="classifier">string, optional</span></dt><dd><p>Method to use for carrying out the optimization. Currently supported
+methods are ‘shooting’ and ‘collocation’ (continuous time only). The
+default value is ‘shooting’ for discrete-time systems and
+‘collocation’ for continuous-time systems.</p>
+</dd>
+<dt><strong>initial_guess</strong><span class="classifier">(tuple of) 1D or 2D array_like</span></dt><dd><p>Initial states and/or inputs to use as a guess for the optimal
+trajectory.  For shooting methods, an array of inputs for each time
+point should be specified.  For collocation methods, the initial
+guess is either the input vector or a tuple consisting guesses for
+the state and the input.  Guess should either be a 2D vector of
+shape (ninputs, ntimepts) or a 1D input of shape (ninputs,) that
+will be broadcast by extension of the time axis.</p>
+</dd>
+<dt><strong>log</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, turn on logging messages (using Python logging module).
+Use <cite>logging.basicConfig</cite> to enable logging output
+(e.g., to a file).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>constraint: list of SciPy constraint objects</strong></dt><dd><p>List of <cite>scipy.optimize.LinearConstraint</cite> or
+<cite>scipy.optimize.NonlinearConstraint</cite> objects.</p>
+</dd>
+<dt><strong>constraint_lb, constrain_ub, eqconst_value</strong><span class="classifier">list of float</span></dt><dd><p>List of constraint bounds.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>basis</strong><span class="classifier"><cite>BasisFamily</cite>, optional</span></dt><dd><p>Use the given set of basis functions for the inputs instead of
+setting the value of the input at each point in the timepts vector.</p>
+</dd>
+<dt><strong>terminal_constraints</strong><span class="classifier">list of constraints, optional</span></dt><dd><p>List of constraints that should hold at the terminal point in time,
+in the same form as <cite>trajectory_constraints</cite>.</p>
+</dd>
+<dt><strong>solve_ivp_method</strong><span class="classifier">str, optional</span></dt><dd><p>Set the method used by <cite>scipy.integrate.solve_ivp</cite>.</p>
+</dd>
+<dt><strong>solve_ivp_kwargs</strong><span class="classifier">str, optional</span></dt><dd><p>Pass additional keywords to <cite>scipy.integrate.solve_ivp</cite>.</p>
+</dd>
+<dt><strong>minimize_method</strong><span class="classifier">str, optional</span></dt><dd><p>Set the method used by <cite>scipy.optimize.minimize</cite>.</p>
+</dd>
+<dt><strong>minimize_options</strong><span class="classifier">str, optional</span></dt><dd><p>Set the options keyword used by <cite>scipy.optimize.minimize</cite>.</p>
+</dd>
+<dt><strong>minimize_kwargs</strong><span class="classifier">str, optional</span></dt><dd><p>Pass additional keywords to <cite>scipy.optimize.minimize</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>To describe an optimal control problem we need an input/output system,
+a set of time points over a a fixed horizon, a cost function, and
+(optionally) a set of constraints on the state and/or input, either
+along the trajectory and at the terminal time.  This class sets up an
+optimization over the inputs at each point in time, using the integral
+and terminal costs as well as the trajectory and terminal constraints.
+The <cite>compute_trajectory</cite> method sets up an optimization problem that
+can be solved using <cite>scipy.optimize.minimize</cite>.</p>
+<p>The <cite>_cost_function</cite> method takes the information computes the cost of
+the trajectory generated by the proposed input.  It does this by calling
+a user-defined function for the integral_cost given the current states
+and inputs at each point along the trajectory and then adding the value
+of a user-defined terminal cost at the final point in the trajectory.</p>
+<p>The <cite>_constraint_function</cite> method evaluates the constraint functions
+along the trajectory generated by the proposed input.  As in the case
+of the cost function, the constraints are evaluated at the state and
+input along each time point on the trajectory.  This information is
+compared against the constraint upper and lower bounds.  The constraint
+function is processed in the class initializer, so that it only needs
+to be computed once.</p>
+<p>If <cite>basis</cite> is specified, then the optimization is done over coefficients
+of the basis elements.  Otherwise, the optimization is performed over the
+values of the input at the specified times (using linear interpolation
+for continuous systems).</p>
+<p>The default values for <cite>minimize_method</cite>, <cite>minimize_options</cite>,
+<cite>minimize_kwargs</cite>, <cite>solve_ivp_method</cite>, and <cite>solve_ivp_options</cite> can
+be set using <cite>config.defaults[‘optimal.&lt;keyword&gt;’]</cite>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="control.optimal.OptimalControlProblem.compute_mpc">
+<span class="sig-name descname"><span class="pre">compute_mpc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#OptimalControlProblem.compute_mpc"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.OptimalControlProblem.compute_mpc" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the optimal input at state x.</p>
+<p>This function calls the <a class="reference internal" href="#control.optimal.OptimalControlProblem.compute_trajectory" title="control.optimal.OptimalControlProblem.compute_trajectory"><code class="xref py py-meth docutils literal notranslate"><span class="pre">compute_trajectory()</span></code></a> method and returns
+the input at the first time point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">array_like or number, optional</span></dt><dd><p>Initial state for the system.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If True and if the system has a single output, return
+the system output as a 1D array rather than a 2D array.  If
+False, return the system output as a 2D array even if
+the system is SISO.  Default value set by
+<cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>input</strong><span class="classifier">array</span></dt><dd><p>Optimal input for the system at the current time, as a 1D array
+(even in the SISO case).  Set to None if the optimization failed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.optimal.OptimalControlProblem.compute_trajectory">
+<span class="sig-name descname"><span class="pre">compute_trajectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_guess</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_summary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#OptimalControlProblem.compute_trajectory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.OptimalControlProblem.compute_trajectory" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the optimal trajectory starting at state x.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">array_like or number, optional</span></dt><dd><p>Initial state for the system.</p>
+</dd>
+<dt><strong>initial_guess</strong><span class="classifier">(tuple of) 1D or 2D array_like</span></dt><dd><p>Initial states and/or inputs to use as a guess for the optimal
+trajectory.  For shooting methods, an array of inputs for each
+time point should be specified.  For collocation methods, the
+initial guess is either the input vector or a tuple consisting
+guesses for the state and the input.  Guess should either be a
+2D vector of shape (ninputs, ntimepts) or a 1D input of shape
+(ninputs,) that will be broadcast by extension of the time axis.</p>
+</dd>
+<dt><strong>return_states</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), return the values of the state at each time.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If True and if the system has a single output, return
+the system output as a 1D array rather than a 2D array.  If
+False, return the system output as a 2D array even if
+the system is SISO.  Default value set by
+<cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+<dt><strong>transpose</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, assume that 2D input arrays are transposed from the
+standard format.  Used to convert MATLAB-style inputs to our
+format.</p>
+</dd>
+<dt><strong>print_summary</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), print a short summary of the computation.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>res</strong><span class="classifier"><cite>OptimalControlResult</cite></span></dt><dd><p>Bundle object with the results of the optimal control problem.</p>
+</dd>
+<dt><strong>res.success</strong><span class="classifier">bool</span></dt><dd><p>Boolean flag indicating whether the optimization was successful.</p>
+</dd>
+<dt><strong>res.time</strong><span class="classifier">array</span></dt><dd><p>Time values of the input.</p>
+</dd>
+<dt><strong>res.inputs</strong><span class="classifier">array</span></dt><dd><p>Optimal inputs for the system.  If the system is SISO and
+squeeze is not True, the array is 1D (indexed by time).
+If the system is not SISO or squeeze is False, the array
+is 2D (indexed by the output number and time).</p>
+</dd>
+<dt><strong>res.states</strong><span class="classifier">array</span></dt><dd><p>Time evolution of the state vector.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.optimal.OptimalControlProblem.create_mpc_iosystem">
+<span class="sig-name descname"><span class="pre">create_mpc_iosystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#OptimalControlProblem.create_mpc_iosystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.OptimalControlProblem.create_mpc_iosystem" title="Link to this definition">¶</a></dt>
+<dd><p>Create an I/O system implementing an MPC controller.</p>
+<p>For a discrete-time system, creates an input/output system taking
+the current state x and returning the control u to apply at the
+current time step.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name for the system controller.  Defaults to a generic system
+name of the form ‘sys[i]’.</p>
+</dd>
+<dt><strong>inputs</strong><span class="classifier">list of str, optional</span></dt><dd><p>Labels for the controller inputs.  Defaults to the system state
+labels.</p>
+</dd>
+<dt><strong>outputs</strong><span class="classifier">list of str, optional</span></dt><dd><p>Labels for the controller outputs.  Defaults to the system input
+labels.</p>
+</dd>
+<dt><strong>states</strong><span class="classifier">list of str, optional</span></dt><dd><p>Labels for the internal controller states, which consist either
+of the input values over the horizon of the controller or the
+coefficients of the basis functions.  Defaults to strings of
+the form ‘x[i]’.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><cite>NonlinearIOSystem</cite></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Only works for discrete-time systems.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="control.optimal.OptimalControlResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">OptimalControlResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ocp</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">res</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_summary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#OptimalControlResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.OptimalControlResult" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">OptimizeResult</span></code></p>
+<p>Result from solving an optimal control problem.</p>
+<p>This class is a subclass of <cite>scipy.optimize.OptimizeResult</cite> with
+additional attributes associated with solving optimal control problems.
+It is used as the return type for optimal control problems.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>ocp</strong><span class="classifier">OptimalControlProblem</span></dt><dd><p>Optimal control problem that generated this solution.</p>
+</dd>
+<dt><strong>res</strong><span class="classifier">scipy.minimize.OptimizeResult</span></dt><dd><p>Result of optimization.</p>
+</dd>
+<dt><strong>print_summary</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), print a short summary of the computation.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If True and if the system has a single output, return the system
+output as a 1D array rather than a 2D array.  If False, return the
+system output as a 2D array even if the system is SISO.  Default
+value set by <cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>inputs</strong><span class="classifier">ndarray</span></dt><dd><p>The optimal inputs associated with the optimal control problem.</p>
+</dd>
+<dt><strong>states</strong><span class="classifier">ndarray</span></dt><dd><p>If <cite>return_states</cite> was set to true, stores the state trajectory
+associated with the optimal input.</p>
+</dd>
+<dt><strong>success</strong><span class="classifier">bool</span></dt><dd><p>Whether or not the optimizer exited successful.</p>
+</dd>
+<dt><strong>cost</strong><span class="classifier">float</span></dt><dd><p>Final cost of the return solution.</p>
+</dd>
+<dt><strong>system_simulations, cost_evaluations, constraint_evaluations,     eqconst_evaluations</strong><span class="classifier">int</span></dt><dd><p>Number of system simulations and evaluations of the cost function,
+(inequality) constraint function, and equality constraint function
+performed during the optimization.</p>
+</dd>
+<dt><strong>cost_process_time, constraint_process_time, eqconst_process_time</strong><span class="classifier">float</span></dt><dd><p>If logging was enabled, the amount of time spent evaluating the cost
+and constraint functions.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="control.optimal.OptimalEstimationProblem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">OptimalEstimationProblem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">integral_cost</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trajectory_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">disturbance_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#OptimalEstimationProblem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.OptimalEstimationProblem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Description of a finite horizon, optimal estimation problem.</p>
+<p>The <cite>OptimalEstimationProblem</cite> class holds all of the information
+required to specify an optimal estimation problem: the system dynamics,
+cost function (negative of the log likelihood), and constraints.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the optimal input will be computed.</p>
+</dd>
+<dt><strong>timepts</strong><span class="classifier">1D array</span></dt><dd><p>Set up time points at which the inputs and outputs are given.</p>
+</dd>
+<dt><strong>integral_cost</strong><span class="classifier">callable</span></dt><dd><p>Function that returns the integral cost given the estimated state,
+system inputs, and output error.  Called as integral_cost(xhat, u,
+v, w) where xhat is the estimated state, u is the applied input to
+the system, v is the estimated disturbance input, and w is the
+difference between the measured and the estimated output.</p>
+</dd>
+<dt><strong>trajectory_constraints</strong><span class="classifier">list of constraints, optional</span></dt><dd><p>List of constraints that should hold at each point in the time
+vector.  Each element of the list should be an object of type
+<cite>scipy.optimize.LinearConstraint</cite> with arguments <code class="docutils literal notranslate"><span class="pre">(A,</span> <span class="pre">lb,</span>
+<span class="pre">ub)</span></code> or <cite>scipy.optimize.NonlinearConstraint</cite> with arguments
+<code class="docutils literal notranslate"><span class="pre">(fun,</span> <span class="pre">lb,</span> <span class="pre">ub)</span></code>.  The constraints will be applied at each time point
+along the trajectory.</p>
+</dd>
+<dt><strong>terminal_cost</strong><span class="classifier">callable, optional</span></dt><dd><p>Function that returns the terminal cost given the initial estimated
+state and expected value.  Called as terminal_cost(xhat, x0).</p>
+</dd>
+<dt><strong>control_indices</strong><span class="classifier">int, slice, or list of int or string, optional</span></dt><dd><p>Specify the indices in the system input vector that correspond to
+the control inputs.  These inputs will be used as known control
+inputs for the estimator.  If value is an integer <cite>m</cite>, the first
+<cite>m</cite> system inputs are used.  Otherwise, the value should be a slice
+or a list of indices.  The list of indices can be specified as
+either integer offsets or as system input signal names.  If not
+specified, defaults to the complement of the disturbance indices
+(see also notes below).</p>
+</dd>
+<dt><strong>disturbance_indices</strong><span class="classifier">int, list of int, or slice, optional</span></dt><dd><p>Specify the indices in the system input vector that correspond to
+the process disturbances.  If value is an integer <cite>m</cite>, the last <cite>m</cite>
+system inputs are used.  Otherwise, the value should be a slice or
+a list of indices, as described for <cite>control_indices</cite>.  If not
+specified, defaults to the complement of the control indices (see
+also notes below).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>constraint: list of SciPy constraint objects</strong></dt><dd><p>List of <cite>scipy.optimize.LinearConstraint</cite> or
+<cite>scipy.optimize.NonlinearConstraint</cite> objects.</p>
+</dd>
+<dt><strong>constraint_lb, constrain_ub, eqconst_value</strong><span class="classifier">list of float</span></dt><dd><p>List of constraint bounds.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>terminal_constraints</strong><span class="classifier">list of constraints, optional</span></dt><dd><p>List of constraints that should hold at the terminal point in time,
+in the same form as <cite>trajectory_constraints</cite>.</p>
+</dd>
+<dt><strong>solve_ivp_method</strong><span class="classifier">str, optional</span></dt><dd><p>Set the method used by <cite>scipy.integrate.solve_ivp</cite>.</p>
+</dd>
+<dt><strong>solve_ivp_kwargs</strong><span class="classifier">str, optional</span></dt><dd><p>Pass additional keywords to <cite>scipy.integrate.solve_ivp</cite>.</p>
+</dd>
+<dt><strong>minimize_method</strong><span class="classifier">str, optional</span></dt><dd><p>Set the method used by <cite>scipy.optimize.minimize</cite>.</p>
+</dd>
+<dt><strong>minimize_options</strong><span class="classifier">str, optional</span></dt><dd><p>Set the options keyword used by <cite>scipy.optimize.minimize</cite>.</p>
+</dd>
+<dt><strong>minimize_kwargs</strong><span class="classifier">str, optional</span></dt><dd><p>Pass additional keywords to <cite>scipy.optimize.minimize</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>To describe an optimal estimation problem we need an input/output
+system, a set of time points, applied inputs and measured outputs, a
+cost function, and (optionally) a set of constraints on the state
+and/or inputs along the trajectory (and at the terminal time).  This
+class sets up an optimization over the state and disturbances at
+each point in time, using the integral and terminal costs as well as
+the trajectory constraints.  The <cite>compute_estimate</cite> method solves
+the underling optimization problem using <cite>scipy.optimize.minimize</cite>.</p>
+<p>The control input and disturbance indices can be specified using the
+<cite>control_indices</cite> and <cite>disturbance_indices</cite> keywords.  If only one is
+given, the other is assumed to be the remaining indices in the system
+input.  If neither is given, the disturbance inputs are assumed to be
+the same as the control inputs.</p>
+<p>The “cost” (e.g. negative of the log likelihood) of the estimated
+trajectory is computed using the estimated state, the disturbances and
+noise, and the measured output.  This is done by calling a user-defined
+function for the integral_cost along the trajectory and then adding the
+value of a user-defined terminal cost at the initial point in the
+trajectory.</p>
+<p>The constraint functions are evaluated at each point on the trajectory
+generated by the proposed estimate and disturbances.  As in the case of
+the cost function, the constraints are evaluated at the estimated
+state, inputs, and measured outputs along each point on the trajectory.
+This information is compared against the constraint upper and lower
+bounds.  The constraint function is processed in the class initializer,
+so that it only needs to be computed once.</p>
+<p>The default values for <cite>minimize_method</cite>, <cite>minimize_options</cite>,
+<cite>minimize_kwargs</cite>, <cite>solve_ivp_method</cite>, and <cite>solve_ivp_options</cite>
+can be set using <cite>config.defaults[‘optimal.&lt;keyword&gt;’]</cite>.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="control.optimal.OptimalEstimationProblem.compute_estimate">
+<span class="sig-name descname"><span class="pre">compute_estimate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_guess</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_summary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#OptimalEstimationProblem.compute_estimate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.OptimalEstimationProblem.compute_estimate" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the optimal input at state x.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>outputs (or Y)</strong><span class="classifier">2D array</span></dt><dd><p>Measured outputs at each time point.</p>
+</dd>
+<dt><strong>inputs (or U)</strong><span class="classifier">2D array</span></dt><dd><p>Applied inputs at each time point.</p>
+</dd>
+<dt><strong>initial_state (or X0)</strong><span class="classifier">1D array</span></dt><dd><p>Expected initial value of the state.</p>
+</dd>
+<dt><strong>initial_guess</strong><span class="classifier">2-tuple of 2D arrays</span></dt><dd><p>A 2-tuple consisting of the estimated states and disturbance
+values to use as a guess for the optimal estimated trajectory.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If True and if the system has a single disturbance input and
+single measured output, return the system input and output as a
+1D array rather than a 2D array.  If False, return the system
+output as a 2D array even if the system is SISO.  Default value
+set by <cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+<dt><strong>print_summary</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), print a short summary of the computation.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>res</strong><span class="classifier"><cite>OptimalEstimationResult</cite></span></dt><dd><p>Bundle object with the results of the optimal estimation problem.</p>
+</dd>
+<dt><strong>res.success</strong><span class="classifier">bool</span></dt><dd><p>Boolean flag indicating whether the optimization was successful.</p>
+</dd>
+<dt><strong>res.time</strong><span class="classifier">array</span></dt><dd><p>Time values of the input (same as self.timepts).</p>
+</dd>
+<dt><strong>res.inputs</strong><span class="classifier">array</span></dt><dd><p>Estimated disturbance inputs for the system trajectory.</p>
+</dd>
+<dt><strong>res.states</strong><span class="classifier">array</span></dt><dd><p>Time evolution of the estimated state vector.</p>
+</dd>
+<dt><strong>res.outputs</strong><span class="classifier">array</span></dt><dd><p>Estimated measurement noise for the system trajectory.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.optimal.OptimalEstimationProblem.create_mhe_iosystem">
+<span class="sig-name descname"><span class="pre">create_mhe_iosystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">estimate_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurement_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">control_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#OptimalEstimationProblem.create_mhe_iosystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.OptimalEstimationProblem.create_mhe_iosystem" title="Link to this definition">¶</a></dt>
+<dd><p>Create an I/O system implementing an MPC controller.</p>
+<p>This function creates an input/output system that implements a
+moving horizon estimator for a an optimal estimation problem.  The
+I/O system takes the system measurements and applied inputs as as
+inputs and outputs the estimated state.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>estimate_labels</strong><span class="classifier">str or list of str, optional</span></dt><dd><p>Set the name of the signals to use for the estimated state
+(estimator outputs).  If a single string is specified, it
+should be a format string using the variable <cite>i</cite> as an index.
+Otherwise, a list of strings matching the size of the estimated
+state should be used.  Default is “xhat[{i}]”.  These settings
+can also be overridden using the <cite>outputs</cite> keyword.</p>
+</dd>
+<dt><strong>measurement_labels, control_labels</strong><span class="classifier">str or list of str, optional</span></dt><dd><p>Set the names of the measurement and control signal names
+(estimator inputs).  If a single string is specified, it should
+be a format string using the variable <cite>i</cite> as an index.
+Otherwise, a list of strings matching the size of the system
+inputs and outputs should be used.  Default is the signal names
+for the system outputs and control inputs. These settings can
+also be overridden using the <cite>inputs</cite> keyword.</p>
+</dd>
+<dt><strong>**kwargs, optional</strong></dt><dd><p>Additional keyword arguments to set system, input, and output
+signal names; see <cite>InputOutputSystem</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>estim</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>An I/O system taking the measured output and applied input for
+the model system and returning the estimated state of the
+system, as determined by solving the optimal estimation problem.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The labels for the input signals for the system are determined
+based on the signal names for the system model used in the optimal
+estimation problem.  The system name and signal names can be
+overridden using the <cite>name</cite>, <cite>input</cite>, and <cite>output</cite> keywords, as
+described in <cite>InputOutputSystem</cite>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="control.optimal.OptimalEstimationResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">OptimalEstimationResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">oep</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">res</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_summary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#OptimalEstimationResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.OptimalEstimationResult" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">OptimizeResult</span></code></p>
+<p>Result from solving an optimal estimation problem.</p>
+<p>This class is a subclass of <cite>scipy.optimize.OptimizeResult</cite> with
+additional attributes associated with solving optimal estimation
+problems.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>oep</strong><span class="classifier">OptimalEstimationProblem</span></dt><dd><p>Optimal estimation problem that generated this solution.</p>
+</dd>
+<dt><strong>res</strong><span class="classifier">scipy.minimize.OptimizeResult</span></dt><dd><p>Result of optimization.</p>
+</dd>
+<dt><strong>print_summary</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), print a short summary of the computation.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If True and if the system has a single output, return the system
+output as a 1D array rather than a 2D array.  If False, return the
+system output as a 2D array even if the system is SISO.  Default
+value set by <cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>states</strong><span class="classifier">ndarray</span></dt><dd><p>Estimated state trajectory.</p>
+</dd>
+<dt><strong>inputs</strong><span class="classifier">ndarray</span></dt><dd><p>The disturbances associated with the estimated state trajectory.</p>
+</dd>
+<dt><strong>outputs</strong></dt><dd><p>The error between measured outputs and estimated outputs.</p>
+</dd>
+<dt><strong>success</strong><span class="classifier">bool</span></dt><dd><p>Whether or not the optimizer exited successful.</p>
+</dd>
+<dt><strong>problem</strong><span class="classifier">OptimalControlProblem</span></dt><dd><p>Optimal control problem that generated this solution.</p>
+</dd>
+<dt><strong>cost</strong><span class="classifier">float</span></dt><dd><p>Final cost of the return solution.</p>
+</dd>
+<dt><strong>system_simulations, {cost, constraint, eqconst}_evaluations</strong><span class="classifier">int</span></dt><dd><p>Number of system simulations and evaluations of the cost function,
+(inequality) constraint function, and equality constraint function
+performed during the optimization.</p>
+</dd>
+<dt><strong>cost_process_time, constraint_process_time, eqconst_process_time</strong><span class="classifier">float</span></dt><dd><p>If logging was enabled, the amount of time spent evaluating the cost
+and constraint functions.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.create_mpc_iosystem">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">create_mpc_iosystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">integral_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trajectory_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#create_mpc_iosystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.create_mpc_iosystem" title="Link to this definition">¶</a></dt>
+<dd><p>Create a model predictive I/O control system.</p>
+<p>This function creates an input/output system that implements a model
+predictive control for a system given the time points, cost function and
+constraints that define the finite-horizon optimization that should be
+carried out at each state.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the optimal input will be computed.</p>
+</dd>
+<dt><strong>timepts</strong><span class="classifier">1D array_like</span></dt><dd><p>List of times at which the optimal input should be computed.</p>
+</dd>
+<dt><strong>integral_cost (or cost)</strong><span class="classifier">callable</span></dt><dd><p>Function that returns the integral cost given the current state
+and input.  Called as <code class="docutils literal notranslate"><span class="pre">integral_cost(x,</span> <span class="pre">u)</span></code>.</p>
+</dd>
+<dt><strong>trajectory_constraints (or constraints)</strong><span class="classifier">list of tuples, optional</span></dt><dd><p>List of constraints that should hold at each point in the time
+vector.  See <cite>solve_optimal_trajectory</cite> for more details.</p>
+</dd>
+<dt><strong>terminal_cost</strong><span class="classifier">callable, optional</span></dt><dd><p>Function that returns the terminal cost given the final state
+and input.  Called as terminal_cost(x, u).</p>
+</dd>
+<dt><strong>terminal_constraints</strong><span class="classifier">list of tuples, optional</span></dt><dd><p>List of constraints that should hold at the end of the trajectory.
+Same format as <cite>constraints</cite>.</p>
+</dd>
+<dt><strong>**kwargs</strong></dt><dd><p>Additional parameters, passed to <cite>scipy.optimize.minimize</cite> and
+<cite>~control.NonlinearIOSystem</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>ctrl</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>An I/O system taking the current state of the model system and
+returning the current input to be applied that minimizes the cost
+function while satisfying the constraints.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inputs, outputs, states</strong><span class="classifier">int or list of str, optional</span></dt><dd><p>Set the names of the inputs, outputs, and states, as described in
+<cite>InputOutputSystem</cite>.</p>
+</dd>
+<dt><strong>log</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, turn on logging messages (using Python logging module).
+Use <cite>logging.basicConfig</cite> to enable logging output
+(e.g., to a file).</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name (used for specifying signals). If unspecified, a generic
+name ‘sys[id]’ is generated with a unique integer id.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Additional keyword parameters can be used to fine-tune the behavior of
+the underlying optimization and integration functions.  See
+<cite>OptimalControlProblem</cite> for more information.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.disturbance_range_constraint">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">disturbance_range_constraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ub</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#disturbance_range_constraint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.disturbance_range_constraint" title="Link to this definition">¶</a></dt>
+<dd><p>Create constraint for bounded disturbances.</p>
+<p>This function computes a constraint that puts a bound on the size of
+input disturbances.  The output of this function can be passed as a
+trajectory constraint for optimal estimation problems.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the constraint is being defined.</p>
+</dd>
+<dt><strong>lb</strong><span class="classifier">1D array</span></dt><dd><p>Lower bound for each of the disturbance.</p>
+</dd>
+<dt><strong>ub</strong><span class="classifier">1D array</span></dt><dd><p>Upper bound for each of the disturbance.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>constraint</strong><span class="classifier">tuple</span></dt><dd><p>A tuple consisting of the constraint type and parameter values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.gaussian_likelihood_cost">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">gaussian_likelihood_cost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Rv</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Rw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#gaussian_likelihood_cost"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.gaussian_likelihood_cost" title="Link to this definition">¶</a></dt>
+<dd><p>Create cost function for Gaussian likelihoods.</p>
+<p>Returns a quadratic cost function that can be used for an optimal
+estimation problem.  The cost function is of the form</p>
+<blockquote>
+<div><p>cost = v^T R_v^{-1} v + w^T R_w^{-1} w</p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the cost function is being defined.</p>
+</dd>
+<dt><strong>Rv</strong><span class="classifier">2D array_like</span></dt><dd><p>Covariance matrix for input (or state) disturbances.</p>
+</dd>
+<dt><strong>Rw</strong><span class="classifier">2D array_like</span></dt><dd><p>Covariance matrix for sensor noise.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>cost_fun</strong><span class="classifier">callable</span></dt><dd><p>Function that can be used to evaluate the cost for a given
+disturbance and sensor noise.  The call signature of the function
+is cost_fun(v, w).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.input_poly_constraint">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">input_poly_constraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#input_poly_constraint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.input_poly_constraint" title="Link to this definition">¶</a></dt>
+<dd><p>Create input constraint from polytope.</p>
+<p>Creates a linear constraint on the system input of the form A u &lt;= b that
+can be used as an optimal control constraint (trajectory or terminal).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the constraint is being defined.</p>
+</dd>
+<dt><strong>A</strong><span class="classifier">2D array</span></dt><dd><p>Constraint matrix.</p>
+</dd>
+<dt><strong>b</strong><span class="classifier">1D array</span></dt><dd><p>Upper bound for the constraint.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>constraint</strong><span class="classifier">tuple</span></dt><dd><p>A tuple consisting of the constraint type and parameter values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.input_range_constraint">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">input_range_constraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ub</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#input_range_constraint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.input_range_constraint" title="Link to this definition">¶</a></dt>
+<dd><p>Create input constraint from polytope.</p>
+<p>Creates a linear constraint on the system input that bounds the range of
+the individual states to be between <cite>lb</cite> and <cite>ub</cite>.  The upper and lower
+bounds can be set of ‘inf’ and ‘-inf’ to indicate there is no constraint
+or to the same value to describe an equality constraint.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the constraint is being defined.</p>
+</dd>
+<dt><strong>lb</strong><span class="classifier">1D array</span></dt><dd><p>Lower bound for each of the inputs.</p>
+</dd>
+<dt><strong>ub</strong><span class="classifier">1D array</span></dt><dd><p>Upper bound for each of the inputs.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>constraint</strong><span class="classifier">tuple</span></dt><dd><p>A tuple consisting of the constraint type and parameter values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.output_poly_constraint">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">output_poly_constraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#output_poly_constraint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.output_poly_constraint" title="Link to this definition">¶</a></dt>
+<dd><p>Create output constraint from polytope.</p>
+<p>Creates a linear constraint on the system output of the form A y &lt;= b that
+can be used as an optimal control constraint (trajectory or terminal).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the constraint is being defined.</p>
+</dd>
+<dt><strong>A</strong><span class="classifier">2D array</span></dt><dd><p>Constraint matrix.</p>
+</dd>
+<dt><strong>b</strong><span class="classifier">1D array</span></dt><dd><p>Upper bound for the constraint.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>constraint</strong><span class="classifier">tuple</span></dt><dd><p>A tuple consisting of the constraint type and parameter values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.output_range_constraint">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">output_range_constraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ub</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#output_range_constraint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.output_range_constraint" title="Link to this definition">¶</a></dt>
+<dd><p>Create output constraint from range.</p>
+<p>Creates a linear constraint on the system output that bounds the range of
+the individual states to be between <cite>lb</cite> and <cite>ub</cite>.  The upper and lower
+bounds can be set of ‘inf’ and ‘-inf’ to indicate there is no constraint
+or to the same value to describe an equality constraint.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the constraint is being defined.</p>
+</dd>
+<dt><strong>lb</strong><span class="classifier">1D array</span></dt><dd><p>Lower bound for each of the outputs.</p>
+</dd>
+<dt><strong>ub</strong><span class="classifier">1D array</span></dt><dd><p>Upper bound for each of the outputs.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>constraint</strong><span class="classifier">tuple</span></dt><dd><p>A tuple consisting of the constraint type and parameter values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.quadratic_cost">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">quadratic_cost</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">R</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#quadratic_cost"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.quadratic_cost" title="Link to this definition">¶</a></dt>
+<dd><p>Create quadratic cost function.</p>
+<p>Returns a quadratic cost function that can be used for an optimal control
+problem.  The cost function is of the form</p>
+<blockquote>
+<div><p>cost = (x - x0)^T Q (x - x0) + (u - u0)^T R (u - u0)</p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the cost function is being defined.</p>
+</dd>
+<dt><strong>Q</strong><span class="classifier">2D array_like</span></dt><dd><p>Weighting matrix for state cost.  Dimensions must match system state.</p>
+</dd>
+<dt><strong>R</strong><span class="classifier">2D array_like</span></dt><dd><p>Weighting matrix for input cost.  Dimensions must match system input.</p>
+</dd>
+<dt><strong>x0</strong><span class="classifier">1D array</span></dt><dd><p>Nominal value of the system state (for which cost should be zero).</p>
+</dd>
+<dt><strong>u0</strong><span class="classifier">1D array</span></dt><dd><p>Nominal value of the system input (for which cost should be zero).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>cost_fun</strong><span class="classifier">callable</span></dt><dd><p>Function that can be used to evaluate the cost at a given state and
+input.  The call signature of the function is cost_fun(x, u).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.solve_ocp">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">solve_ocp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">integral_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trajectory_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_guess</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_summary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#control.optimal.solve_ocp" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the solution to an optimal control problem.</p>
+<p>The optimal trajectory (states and inputs) is computed so as to
+approximately minimize a cost function of the following form (for
+continuous-time systems):</p>
+<blockquote>
+<div><p>J(x(.), u(.)) = int_0^T L(x(t), u(t)) dt + V(x(T)),</p>
+</div></blockquote>
+<p>where T is the time horizon.</p>
+<p>Discrete time systems use a similar formulation, with the integral
+replaced by a sum:</p>
+<blockquote>
+<div><p>J(x[.], u[.]) = sum_0^{N-1} L(x_k, u_k) + V(x_N),</p>
+</div></blockquote>
+<p>where N is the time horizon (corresponding to timepts[-1]).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the optimal input will be computed.</p>
+</dd>
+<dt><strong>timepts</strong><span class="classifier">1D array_like</span></dt><dd><p>List of times at which the optimal input should be computed.</p>
+</dd>
+<dt><strong>initial_state (or X0)</strong><span class="classifier">array_like or number, optional</span></dt><dd><p>Initial condition (default = 0).</p>
+</dd>
+<dt><strong>integral_cost (or cost)</strong><span class="classifier">callable</span></dt><dd><p>Function that returns the integral cost (L) given the current state
+and input.  Called as <code class="docutils literal notranslate"><span class="pre">integral_cost(x,</span> <span class="pre">u)</span></code>.</p>
+</dd>
+<dt><strong>trajectory_constraints (or constraints)</strong><span class="classifier">list of tuples, optional</span></dt><dd><p>List of constraints that should hold at each point in the time
+vector.  Each element of the list should consist of a tuple with
+first element given by <cite>scipy.optimize.LinearConstraint</cite> or
+<cite>scipy.optimize.NonlinearConstraint</cite> and the remaining elements of
+the tuple are the arguments that would be passed to those functions.
+The following tuples are supported:</p>
+<ul class="simple">
+<li><p>(LinearConstraint, A, lb, ub): The matrix A is multiplied by
+stacked vector of the state and input at each point on the
+trajectory for comparison against the upper and lower bounds.</p></li>
+<li><p>(NonlinearConstraint, fun, lb, ub): a user-specific constraint
+function <code class="docutils literal notranslate"><span class="pre">fun(x,</span> <span class="pre">u)</span></code> is called at each point along the trajectory
+and compared against the upper and lower bounds.</p></li>
+</ul>
+<p>The constraints are applied at each time point along the trajectory.</p>
+</dd>
+<dt><strong>terminal_cost</strong><span class="classifier">callable, optional</span></dt><dd><p>Function that returns the terminal cost (V) given the final state
+and input.  Called as terminal_cost(x, u).  (For compatibility with
+the form of the cost function, u is passed even though it is often
+not part of the terminal cost.)</p>
+</dd>
+<dt><strong>terminal_constraints</strong><span class="classifier">list of tuples, optional</span></dt><dd><p>List of constraints that should hold at the end of the trajectory.
+Same format as <cite>constraints</cite>.</p>
+</dd>
+<dt><strong>initial_guess</strong><span class="classifier">1D or 2D array_like</span></dt><dd><p>Initial inputs to use as a guess for the optimal input.  The inputs
+should either be a 2D vector of shape (ninputs, len(timepts)) or a
+1D input of shape (ninputs,) that will be broadcast by extension of
+the time axis.</p>
+</dd>
+<dt><strong>basis</strong><span class="classifier"><cite>BasisFamily</cite>, optional</span></dt><dd><p>Use the given set of basis functions for the inputs instead of
+setting the value of the input at each point in the timepts vector.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>res</strong><span class="classifier"><cite>OptimalControlResult</cite></span></dt><dd><p>Bundle object with the results of the optimal control problem.</p>
+</dd>
+<dt><strong>res.success</strong><span class="classifier">bool</span></dt><dd><p>Boolean flag indicating whether the optimization was successful.</p>
+</dd>
+<dt><strong>res.time</strong><span class="classifier">array</span></dt><dd><p>Time values of the input.</p>
+</dd>
+<dt><strong>res.inputs</strong><span class="classifier">array</span></dt><dd><p>Optimal inputs for the system.  If the system is SISO and squeeze is
+not True, the array is 1D (indexed by time).  If the system is not
+SISO or squeeze is False, the array is 2D (indexed by the output
+number and time).</p>
+</dd>
+<dt><strong>res.states</strong><span class="classifier">array</span></dt><dd><p>Time evolution of the state vector.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>log</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, turn on logging messages (using Python logging module).</p>
+</dd>
+<dt><strong>minimize_method</strong><span class="classifier">str, optional</span></dt><dd><p>Set the method used by <cite>scipy.optimize.minimize</cite>.</p>
+</dd>
+<dt><strong>print_summary</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), print a short summary of the computation.</p>
+</dd>
+<dt><strong>return_states</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), return the values of the state at each time.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If True and if the system has a single output, return the system
+output as a 1D array rather than a 2D array.  If False, return the
+system output as a 2D array even if the system is SISO.  Default
+value set by <cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+<dt><strong>trajectory_method</strong><span class="classifier">string, optional</span></dt><dd><p>Method to use for carrying out the optimization. Currently supported
+methods are ‘shooting’ and ‘collocation’ (continuous time only). The
+default value is ‘shooting’ for discrete-time systems and
+‘collocation’ for continuous-time systems.</p>
+</dd>
+<dt><strong>transpose</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, assume that 2D input arrays are transposed from the standard
+format.  Used to convert MATLAB-style inputs to our format.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>For discrete-time systems, the final value of the timepts vector
+specifies the final time t_N, and the trajectory cost is computed from
+time t_0 to t_{N-1}.  Note that the input u_N does not affect the state
+x_N and so it should always be returned as 0.  Further, if neither a
+terminal cost nor a terminal constraint is given, then the input at
+time point t_{N-1} does not affect the cost function and hence u_{N-1}
+will also be returned as zero.  If you want the trajectory cost to
+include state costs at time t_{N}, then you can set <cite>terminal_cost</cite> to
+be the same function as <cite>cost</cite>.</p>
+<p>Additional keyword parameters can be used to fine-tune the behavior of
+the underlying optimization and integration functions.  See
+<cite>OptimalControlProblem</cite> for more information.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.solve_oep">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">solve_oep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">integral_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trajectory_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_guess</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_summary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#control.optimal.solve_oep" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the solution to a finite horizon estimation problem.</p>
+<p>This function computes the maximum likelihood estimate of a system
+state given the input and output over a fixed horizon.  The likelihood
+is evaluated according to a cost function whose value is minimized
+to compute the maximum likelihood estimate.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the optimal input will be computed.</p>
+</dd>
+<dt><strong>timepts</strong><span class="classifier">1D array_like</span></dt><dd><p>List of times at which the optimal input should be computed.</p>
+</dd>
+<dt><strong>outputs (or Y)</strong><span class="classifier">2D array_like</span></dt><dd><p>Values of the outputs at each time point.</p>
+</dd>
+<dt><strong>inputs (or U)</strong><span class="classifier">2D array_like</span></dt><dd><p>Values of the inputs at each time point.</p>
+</dd>
+<dt><strong>integral_cost (or cost)</strong><span class="classifier">callable</span></dt><dd><p>Function that returns the cost given the current state
+and input.  Called as <code class="docutils literal notranslate"><span class="pre">cost(y,</span> <span class="pre">u,</span> <span class="pre">x0)</span></code>.</p>
+</dd>
+<dt><strong>initial_state (or X0)</strong><span class="classifier">1D array_like, optional</span></dt><dd><p>Mean value of the initial condition (defaults to 0).</p>
+</dd>
+<dt><strong>trajectory_constraints</strong><span class="classifier">list of tuples, optional</span></dt><dd><p>List of constraints that should hold at each point in the time
+vector.  See <cite>solve_optimal_trajectory</cite> for more information.</p>
+</dd>
+<dt><strong>control_indices</strong><span class="classifier">int, slice, or list of int or string, optional</span></dt><dd><p>Specify the indices in the system input vector that correspond to
+the control inputs.  For more information on possible values, see
+<cite>OptimalEstimationProblem</cite>.</p>
+</dd>
+<dt><strong>disturbance_indices</strong><span class="classifier">int, list of int, or slice, optional</span></dt><dd><p>Specify the indices in the system input vector that correspond to
+the input disturbances.  For more information on possible values, see
+<cite>OptimalEstimationProblem</cite>.</p>
+</dd>
+<dt><strong>initial_guess</strong><span class="classifier">2D array_like, optional</span></dt><dd><p>Initial guess for the state estimate at each time point.</p>
+</dd>
+<dt><strong>print_summary</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), print a short summary of the computation.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If True and if the system has a single output, return the system
+output as a 1D array rather than a 2D array.  If False, return the
+system output as a 2D array even if the system is SISO.  Default
+value set by <cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>res</strong><span class="classifier"><cite>TimeResponseData</cite></span></dt><dd><p>Bundle object with the estimated state and noise values.</p>
+</dd>
+<dt><strong>res.success</strong><span class="classifier">bool</span></dt><dd><p>Boolean flag indicating whether the optimization was successful.</p>
+</dd>
+<dt><strong>res.time</strong><span class="classifier">array</span></dt><dd><p>Time values of the input.</p>
+</dd>
+<dt><strong>res.inputs</strong><span class="classifier">array</span></dt><dd><p>Disturbance values corresponding to the estimated state.  If the
+system is SISO and squeeze is not True, the array is 1D (indexed by
+time).  If the system is not SISO or squeeze is False, the array is
+2D (indexed by the output number and time).</p>
+</dd>
+<dt><strong>res.states</strong><span class="classifier">array</span></dt><dd><p>Estimated state vector over the given time points.</p>
+</dd>
+<dt><strong>res.outputs</strong><span class="classifier">array</span></dt><dd><p>Noise values corresponding to the estimated state.  If the system
+is SISO and squeeze is not True, the array is 1D (indexed by time).
+If the system is not SISO or squeeze is False, the array is 2D
+(indexed by the output number and time).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Additional keyword parameters can be used to fine-tune the behavior of
+the underlying optimization and integration functions.  See
+<cite>OptimalControlProblem</cite> for more information.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.solve_optimal_estimate">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">solve_optimal_estimate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">integral_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trajectory_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_guess</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_summary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#solve_optimal_estimate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.solve_optimal_estimate" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the solution to a finite horizon estimation problem.</p>
+<p>This function computes the maximum likelihood estimate of a system
+state given the input and output over a fixed horizon.  The likelihood
+is evaluated according to a cost function whose value is minimized
+to compute the maximum likelihood estimate.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the optimal input will be computed.</p>
+</dd>
+<dt><strong>timepts</strong><span class="classifier">1D array_like</span></dt><dd><p>List of times at which the optimal input should be computed.</p>
+</dd>
+<dt><strong>outputs (or Y)</strong><span class="classifier">2D array_like</span></dt><dd><p>Values of the outputs at each time point.</p>
+</dd>
+<dt><strong>inputs (or U)</strong><span class="classifier">2D array_like</span></dt><dd><p>Values of the inputs at each time point.</p>
+</dd>
+<dt><strong>integral_cost (or cost)</strong><span class="classifier">callable</span></dt><dd><p>Function that returns the cost given the current state
+and input.  Called as <code class="docutils literal notranslate"><span class="pre">cost(y,</span> <span class="pre">u,</span> <span class="pre">x0)</span></code>.</p>
+</dd>
+<dt><strong>initial_state (or X0)</strong><span class="classifier">1D array_like, optional</span></dt><dd><p>Mean value of the initial condition (defaults to 0).</p>
+</dd>
+<dt><strong>trajectory_constraints</strong><span class="classifier">list of tuples, optional</span></dt><dd><p>List of constraints that should hold at each point in the time
+vector.  See <cite>solve_optimal_trajectory</cite> for more information.</p>
+</dd>
+<dt><strong>control_indices</strong><span class="classifier">int, slice, or list of int or string, optional</span></dt><dd><p>Specify the indices in the system input vector that correspond to
+the control inputs.  For more information on possible values, see
+<cite>OptimalEstimationProblem</cite>.</p>
+</dd>
+<dt><strong>disturbance_indices</strong><span class="classifier">int, list of int, or slice, optional</span></dt><dd><p>Specify the indices in the system input vector that correspond to
+the input disturbances.  For more information on possible values, see
+<cite>OptimalEstimationProblem</cite>.</p>
+</dd>
+<dt><strong>initial_guess</strong><span class="classifier">2D array_like, optional</span></dt><dd><p>Initial guess for the state estimate at each time point.</p>
+</dd>
+<dt><strong>print_summary</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), print a short summary of the computation.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If True and if the system has a single output, return the system
+output as a 1D array rather than a 2D array.  If False, return the
+system output as a 2D array even if the system is SISO.  Default
+value set by <cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>res</strong><span class="classifier"><cite>TimeResponseData</cite></span></dt><dd><p>Bundle object with the estimated state and noise values.</p>
+</dd>
+<dt><strong>res.success</strong><span class="classifier">bool</span></dt><dd><p>Boolean flag indicating whether the optimization was successful.</p>
+</dd>
+<dt><strong>res.time</strong><span class="classifier">array</span></dt><dd><p>Time values of the input.</p>
+</dd>
+<dt><strong>res.inputs</strong><span class="classifier">array</span></dt><dd><p>Disturbance values corresponding to the estimated state.  If the
+system is SISO and squeeze is not True, the array is 1D (indexed by
+time).  If the system is not SISO or squeeze is False, the array is
+2D (indexed by the output number and time).</p>
+</dd>
+<dt><strong>res.states</strong><span class="classifier">array</span></dt><dd><p>Estimated state vector over the given time points.</p>
+</dd>
+<dt><strong>res.outputs</strong><span class="classifier">array</span></dt><dd><p>Noise values corresponding to the estimated state.  If the system
+is SISO and squeeze is not True, the array is 1D (indexed by time).
+If the system is not SISO or squeeze is False, the array is 2D
+(indexed by the output number and time).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Additional keyword parameters can be used to fine-tune the behavior of
+the underlying optimization and integration functions.  See
+<cite>OptimalControlProblem</cite> for more information.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.solve_optimal_trajectory">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">solve_optimal_trajectory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">integral_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trajectory_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal_cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">terminal_constraints</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_guess</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">basis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_summary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#solve_optimal_trajectory"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.solve_optimal_trajectory" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the solution to an optimal control problem.</p>
+<p>The optimal trajectory (states and inputs) is computed so as to
+approximately minimize a cost function of the following form (for
+continuous-time systems):</p>
+<blockquote>
+<div><p>J(x(.), u(.)) = int_0^T L(x(t), u(t)) dt + V(x(T)),</p>
+</div></blockquote>
+<p>where T is the time horizon.</p>
+<p>Discrete time systems use a similar formulation, with the integral
+replaced by a sum:</p>
+<blockquote>
+<div><p>J(x[.], u[.]) = sum_0^{N-1} L(x_k, u_k) + V(x_N),</p>
+</div></blockquote>
+<p>where N is the time horizon (corresponding to timepts[-1]).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the optimal input will be computed.</p>
+</dd>
+<dt><strong>timepts</strong><span class="classifier">1D array_like</span></dt><dd><p>List of times at which the optimal input should be computed.</p>
+</dd>
+<dt><strong>initial_state (or X0)</strong><span class="classifier">array_like or number, optional</span></dt><dd><p>Initial condition (default = 0).</p>
+</dd>
+<dt><strong>integral_cost (or cost)</strong><span class="classifier">callable</span></dt><dd><p>Function that returns the integral cost (L) given the current state
+and input.  Called as <code class="docutils literal notranslate"><span class="pre">integral_cost(x,</span> <span class="pre">u)</span></code>.</p>
+</dd>
+<dt><strong>trajectory_constraints (or constraints)</strong><span class="classifier">list of tuples, optional</span></dt><dd><p>List of constraints that should hold at each point in the time
+vector.  Each element of the list should consist of a tuple with
+first element given by <cite>scipy.optimize.LinearConstraint</cite> or
+<cite>scipy.optimize.NonlinearConstraint</cite> and the remaining elements of
+the tuple are the arguments that would be passed to those functions.
+The following tuples are supported:</p>
+<ul class="simple">
+<li><p>(LinearConstraint, A, lb, ub): The matrix A is multiplied by
+stacked vector of the state and input at each point on the
+trajectory for comparison against the upper and lower bounds.</p></li>
+<li><p>(NonlinearConstraint, fun, lb, ub): a user-specific constraint
+function <code class="docutils literal notranslate"><span class="pre">fun(x,</span> <span class="pre">u)</span></code> is called at each point along the trajectory
+and compared against the upper and lower bounds.</p></li>
+</ul>
+<p>The constraints are applied at each time point along the trajectory.</p>
+</dd>
+<dt><strong>terminal_cost</strong><span class="classifier">callable, optional</span></dt><dd><p>Function that returns the terminal cost (V) given the final state
+and input.  Called as terminal_cost(x, u).  (For compatibility with
+the form of the cost function, u is passed even though it is often
+not part of the terminal cost.)</p>
+</dd>
+<dt><strong>terminal_constraints</strong><span class="classifier">list of tuples, optional</span></dt><dd><p>List of constraints that should hold at the end of the trajectory.
+Same format as <cite>constraints</cite>.</p>
+</dd>
+<dt><strong>initial_guess</strong><span class="classifier">1D or 2D array_like</span></dt><dd><p>Initial inputs to use as a guess for the optimal input.  The inputs
+should either be a 2D vector of shape (ninputs, len(timepts)) or a
+1D input of shape (ninputs,) that will be broadcast by extension of
+the time axis.</p>
+</dd>
+<dt><strong>basis</strong><span class="classifier"><cite>BasisFamily</cite>, optional</span></dt><dd><p>Use the given set of basis functions for the inputs instead of
+setting the value of the input at each point in the timepts vector.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>res</strong><span class="classifier"><cite>OptimalControlResult</cite></span></dt><dd><p>Bundle object with the results of the optimal control problem.</p>
+</dd>
+<dt><strong>res.success</strong><span class="classifier">bool</span></dt><dd><p>Boolean flag indicating whether the optimization was successful.</p>
+</dd>
+<dt><strong>res.time</strong><span class="classifier">array</span></dt><dd><p>Time values of the input.</p>
+</dd>
+<dt><strong>res.inputs</strong><span class="classifier">array</span></dt><dd><p>Optimal inputs for the system.  If the system is SISO and squeeze is
+not True, the array is 1D (indexed by time).  If the system is not
+SISO or squeeze is False, the array is 2D (indexed by the output
+number and time).</p>
+</dd>
+<dt><strong>res.states</strong><span class="classifier">array</span></dt><dd><p>Time evolution of the state vector.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>log</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, turn on logging messages (using Python logging module).</p>
+</dd>
+<dt><strong>minimize_method</strong><span class="classifier">str, optional</span></dt><dd><p>Set the method used by <cite>scipy.optimize.minimize</cite>.</p>
+</dd>
+<dt><strong>print_summary</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), print a short summary of the computation.</p>
+</dd>
+<dt><strong>return_states</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), return the values of the state at each time.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If True and if the system has a single output, return the system
+output as a 1D array rather than a 2D array.  If False, return the
+system output as a 2D array even if the system is SISO.  Default
+value set by <cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+<dt><strong>trajectory_method</strong><span class="classifier">string, optional</span></dt><dd><p>Method to use for carrying out the optimization. Currently supported
+methods are ‘shooting’ and ‘collocation’ (continuous time only). The
+default value is ‘shooting’ for discrete-time systems and
+‘collocation’ for continuous-time systems.</p>
+</dd>
+<dt><strong>transpose</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, assume that 2D input arrays are transposed from the standard
+format.  Used to convert MATLAB-style inputs to our format.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>For discrete-time systems, the final value of the timepts vector
+specifies the final time t_N, and the trajectory cost is computed from
+time t_0 to t_{N-1}.  Note that the input u_N does not affect the state
+x_N and so it should always be returned as 0.  Further, if neither a
+terminal cost nor a terminal constraint is given, then the input at
+time point t_{N-1} does not affect the cost function and hence u_{N-1}
+will also be returned as zero.  If you want the trajectory cost to
+include state costs at time t_{N}, then you can set <cite>terminal_cost</cite> to
+be the same function as <cite>cost</cite>.</p>
+<p>Additional keyword parameters can be used to fine-tune the behavior of
+the underlying optimization and integration functions.  See
+<cite>OptimalControlProblem</cite> for more information.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.state_poly_constraint">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">state_poly_constraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#state_poly_constraint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.state_poly_constraint" title="Link to this definition">¶</a></dt>
+<dd><p>Create state constraint from polytope.</p>
+<p>Creates a linear constraint on the system state of the form A x &lt;= b that
+can be used as an optimal control constraint (trajectory or terminal).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the constraint is being defined.</p>
+</dd>
+<dt><strong>A</strong><span class="classifier">2D array</span></dt><dd><p>Constraint matrix.</p>
+</dd>
+<dt><strong>b</strong><span class="classifier">1D array</span></dt><dd><p>Upper bound for the constraint.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>constraint</strong><span class="classifier">tuple</span></dt><dd><p>A tuple consisting of the constraint type and parameter values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.optimal.state_range_constraint">
+<span class="sig-prename descclassname"><span class="pre">control.optimal.</span></span><span class="sig-name descname"><span class="pre">state_range_constraint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ub</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/optimal.html#state_range_constraint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.optimal.state_range_constraint" title="Link to this definition">¶</a></dt>
+<dd><p>Create state constraint from range.</p>
+<p>Creates a linear constraint on the system state that bounds the range of
+the individual states to be between <cite>lb</cite> and <cite>ub</cite>.  The upper and lower
+bounds can be set of ‘inf’ and ‘-inf’ to indicate there is no constraint
+or to the same value to describe an equality constraint.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>I/O system for which the constraint is being defined.</p>
+</dd>
+<dt><strong>lb</strong><span class="classifier">1D array</span></dt><dd><p>Lower bound for each of the states.</p>
+</dd>
+<dt><strong>ub</strong><span class="classifier">1D array</span></dt><dd><p>Upper bound for each of the states.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>constraint</strong><span class="classifier">tuple</span></dt><dd><p>A tuple consisting of the constraint type and parameter values.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="control.passivity.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">control.passivity module</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="control.nlsys.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">control.nlsys module</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">control.optimal module</a><ul>
+<li><a class="reference internal" href="#control.optimal.OptimalControlProblem"><code class="docutils literal notranslate"><span class="pre">OptimalControlProblem</span></code></a><ul>
+<li><a class="reference internal" href="#control.optimal.OptimalControlProblem.compute_mpc"><code class="docutils literal notranslate"><span class="pre">OptimalControlProblem.compute_mpc()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.OptimalControlProblem.compute_trajectory"><code class="docutils literal notranslate"><span class="pre">OptimalControlProblem.compute_trajectory()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.OptimalControlProblem.create_mpc_iosystem"><code class="docutils literal notranslate"><span class="pre">OptimalControlProblem.create_mpc_iosystem()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.optimal.OptimalControlResult"><code class="docutils literal notranslate"><span class="pre">OptimalControlResult</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.OptimalEstimationProblem"><code class="docutils literal notranslate"><span class="pre">OptimalEstimationProblem</span></code></a><ul>
+<li><a class="reference internal" href="#control.optimal.OptimalEstimationProblem.compute_estimate"><code class="docutils literal notranslate"><span class="pre">OptimalEstimationProblem.compute_estimate()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.OptimalEstimationProblem.create_mhe_iosystem"><code class="docutils literal notranslate"><span class="pre">OptimalEstimationProblem.create_mhe_iosystem()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.optimal.OptimalEstimationResult"><code class="docutils literal notranslate"><span class="pre">OptimalEstimationResult</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.create_mpc_iosystem"><code class="docutils literal notranslate"><span class="pre">create_mpc_iosystem()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.disturbance_range_constraint"><code class="docutils literal notranslate"><span class="pre">disturbance_range_constraint()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.gaussian_likelihood_cost"><code class="docutils literal notranslate"><span class="pre">gaussian_likelihood_cost()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.input_poly_constraint"><code class="docutils literal notranslate"><span class="pre">input_poly_constraint()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.input_range_constraint"><code class="docutils literal notranslate"><span class="pre">input_range_constraint()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.output_poly_constraint"><code class="docutils literal notranslate"><span class="pre">output_poly_constraint()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.output_range_constraint"><code class="docutils literal notranslate"><span class="pre">output_range_constraint()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.quadratic_cost"><code class="docutils literal notranslate"><span class="pre">quadratic_cost()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.solve_ocp"><code class="docutils literal notranslate"><span class="pre">solve_ocp()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.solve_oep"><code class="docutils literal notranslate"><span class="pre">solve_oep()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.solve_optimal_estimate"><code class="docutils literal notranslate"><span class="pre">solve_optimal_estimate()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.solve_optimal_trajectory"><code class="docutils literal notranslate"><span class="pre">solve_optimal_trajectory()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.state_poly_constraint"><code class="docutils literal notranslate"><span class="pre">state_poly_constraint()</span></code></a></li>
+<li><a class="reference internal" href="#control.optimal.state_range_constraint"><code class="docutils literal notranslate"><span class="pre">state_range_constraint()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=b36d651a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

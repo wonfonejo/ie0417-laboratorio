@@ -1,0 +1,6 @@
+var struct_eigen_1_1internal_1_1traits_3_01_map_3_01_transpositions_3_01_size_at_compile_time_00_01_1edefcca445ddf893206c593720243c5 =
+[
+    [ "IndicesType", "struct_eigen_1_1internal_1_1traits_3_01_map_3_01_transpositions_3_01_size_at_compile_time_00_01_1edefcca445ddf893206c593720243c5.html#adfe29d1e491a93d1ecb267a294aac9d5", null ],
+    [ "StorageIndex", "struct_eigen_1_1internal_1_1traits_3_01_map_3_01_transpositions_3_01_size_at_compile_time_00_01_1edefcca445ddf893206c593720243c5.html#a747a9d8c1e65ca4e84617a7535380a5e", null ],
+    [ "StorageKind", "struct_eigen_1_1internal_1_1traits_3_01_map_3_01_transpositions_3_01_size_at_compile_time_00_01_1edefcca445ddf893206c593720243c5.html#ac1dd89fa07e4669f14337185052f2ab9", null ]
+];

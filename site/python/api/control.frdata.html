@@ -1,0 +1,804 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="control.freqplot module" href="control.freqplot.html"><link rel="prev" title="control.exception module" href="control.exception.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>control.frdata module - python-control commit a7754794 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">python-control commit a7754794 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">python-control commit a7754794 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Descripción general</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">control</a><input aria-label="Toggle navigation of control" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="control.html">control package</a><input aria-label="Toggle navigation of control package" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.flatsys.html">control.flatsys package</a><input aria-label="Toggle navigation of control.flatsys package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.basis.html">control.flatsys.basis module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bezier.html">control.flatsys.bezier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bspline.html">control.flatsys.bspline module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html">control.flatsys.flatsys module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.linflat.html">control.flatsys.linflat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.poly.html">control.flatsys.poly module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.systraj.html">control.flatsys.systraj module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.matlab.html">control.matlab package</a><input aria-label="Toggle navigation of control.matlab package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html">control.matlab.timeresp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html">control.matlab.wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.bdalg.html">control.bdalg module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.canonical.html">control.canonical module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.config.html">control.config module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html">control.ctrlplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlutil.html">control.ctrlutil module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.delay.html">control.delay module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html">control.descfcn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.dtime.html">control.dtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.exception.html">control.exception module</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">control.frdata module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.freqplot.html">control.freqplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.grid.html">control.grid module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html">control.iosys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html">control.lti module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.margins.html">control.margins module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.mateqn.html">control.mateqn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.modelsimp.html">control.modelsimp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nichols.html">control.nichols module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html">control.nlsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html">control.optimal module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.passivity.html">control.passivity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.phaseplot.html">control.phaseplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html">control.pzmap module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.rlocus.html">control.rlocus module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.robust.html">control.robust module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sisotool.html">control.sisotool module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statefbk.html">control.statefbk module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html">control.statesp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.stochsys.html">control.stochsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sysnorm.html">control.sysnorm module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeplot.html">control.timeplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html">control.timeresp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html">control.xferfcn module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/control.frdata.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-control.frdata">
+<span id="control-frdata-module"></span><h1>control.frdata module<a class="headerlink" href="#module-control.frdata" title="Link to this heading">¶</a></h1>
+<p>Frequency response data representation and functions.</p>
+<p>This module contains the <cite>FrequencyResponseData</cite> (FRD) class and also
+functions that operate on FRD data.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.frdata.FRD">
+<span class="sig-prename descclassname"><span class="pre">control.frdata.</span></span><span class="sig-name descname"><span class="pre">FRD</span></span><a class="headerlink" href="#control.frdata.FRD" title="Link to this definition">¶</a></dt>
+<dd><p>alias of <a class="reference internal" href="#control.frdata.FrequencyResponseData" title="control.frdata.FrequencyResponseData"><code class="xref py py-class docutils literal notranslate"><span class="pre">FrequencyResponseData</span></code></a></p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.frdata.</span></span><span class="sig-name descname"><span class="pre">FrequencyResponseData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">smooth</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/frdata.html#FrequencyResponseData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.frdata.FrequencyResponseData" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="control.lti.html#control.lti.LTI" title="control.lti.LTI"><code class="xref py py-class docutils literal notranslate"><span class="pre">LTI</span></code></a></p>
+<p>Input/output model defined by frequency response data (FRD).</p>
+<p>The FrequencyResponseData (FRD) class is used to represent systems in
+frequency response data form.  It can be created manually using the
+class constructor, using the <cite>frd</cite> factory function, or
+via the <cite>frequency_response</cite> function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>frdata</strong><span class="classifier">1D or 3D complex array_like</span></dt><dd><p>The frequency response at each frequency point.  If 1D, the system is
+assumed to be SISO.  If 3D, the system is MIMO, with the first
+dimension corresponding to the output index of the FRD, the second
+dimension corresponding to the input index, and the 3rd dimension
+corresponding to the frequency points in <cite>omega</cite>.  When accessed as an
+attribute, <cite>frdata</cite> is always stored as a 3D array.</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">iterable of real frequencies</span></dt><dd><p>List of monotonically increasing frequency points for the response.</p>
+</dd>
+<dt><strong>smooth</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, create an interpolation function that allows the frequency
+response to be computed at any frequency within the range of
+frequencies give in <cite>omega</cite>.  If False (default), frequency response
+can only be obtained at the frequencies specified in <cite>omega</cite>.</p>
+</dd>
+<dt><strong>dt</strong><span class="classifier">None, True or float, optional</span></dt><dd><p>System timebase. 0 (default) indicates continuous time, True
+indicates discrete time with unspecified sampling time, positive
+number is discrete time with specified sampling time, None
+indicates unspecified timebase (either continuous or discrete time).</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool</span></dt><dd><p>By default, if a system is single-input, single-output (SISO) then
+the outputs (and inputs) are returned as a 1D array (indexed by
+frequency) and if a system is multi-input or multi-output, then the
+outputs are returned as a 2D array (indexed by output and
+frequency) or a 3D array (indexed by output, trace, and frequency).
+If <cite>squeeze</cite> = True, access to the output response will remove
+single-dimensional entries from the shape of the inputs and outputs
+even if the system is not SISO. If <cite>squeeze</cite> = False, the output is
+returned as a 3D array (indexed by the output, input, and
+frequency) even if the system is SISO. The default value can be set
+using <cite>config.defaults[‘control.squeeze_frequency_response’]</cite>.</p>
+</dd>
+<dt><strong>sysname</strong><span class="classifier">str or None</span></dt><dd><p>Name of the system that generated the data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference internal" href="#control.frdata.FrequencyResponseData.complex" title="control.frdata.FrequencyResponseData.complex"><code class="xref py py-obj docutils literal notranslate"><span class="pre">complex</span></code></a><span class="classifier">array</span></dt><dd><p>Complex value of the frequency response.</p>
+</dd>
+<dt><a class="reference internal" href="#control.frdata.FrequencyResponseData.magnitude" title="control.frdata.FrequencyResponseData.magnitude"><code class="xref py py-obj docutils literal notranslate"><span class="pre">magnitude</span></code></a><span class="classifier">array</span></dt><dd><p>Magnitude of the frequency response.</p>
+</dd>
+<dt><a class="reference internal" href="#control.frdata.FrequencyResponseData.phase" title="control.frdata.FrequencyResponseData.phase"><code class="xref py py-obj docutils literal notranslate"><span class="pre">phase</span></code></a><span class="classifier">array</span></dt><dd><p>Phase of the frequency response.</p>
+</dd>
+<dt><a class="reference internal" href="#control.frdata.FrequencyResponseData.frequency" title="control.frdata.FrequencyResponseData.frequency"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frequency</span></code></a><span class="classifier">1D array</span></dt><dd><p>Frequencies at which the response is evaluated.</p>
+</dd>
+<dt><strong>ninputs, noutputs</strong><span class="classifier">int</span></dt><dd><p>Number of input and output signals.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code><span class="classifier">tuple</span></dt><dd><p>2-tuple of I/O system dimension, (noutputs, ninputs).</p>
+</dd>
+<dt><strong>input_labels, output_labels</strong><span class="classifier">array of str</span></dt><dd><p>Names for the input and output signals.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">str</span></dt><dd><p>System name.  For data generated using
+<cite>frequency_response</cite>, stores the name of the
+system that created the data.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>plot_type</strong><span class="classifier">str, optional</span></dt><dd><p>Set the type of plot to generate with <cite>~FrequencyResponseData.plot</cite>
+(‘bode’, ‘nichols’).</p>
+</dd>
+<dt><strong>title</strong><span class="classifier">str, optional</span></dt><dd><p>Set the title to use when plotting.</p>
+</dd>
+<dt><strong>plot_magnitude, plot_phase</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to False, don’t plot the magnitude or phase, respectively.</p>
+</dd>
+<dt><strong>return_magphase</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, then a frequency response data object will enumerate
+as a tuple of the form <code class="docutils literal notranslate"><span class="pre">(mag,</span> <span class="pre">phase,</span> <span class="pre">omega)</span></code> where where <cite>mag</cite>
+is the magnitude (absolute value, not dB or log10) of the system
+frequency response, <cite>phase</cite> is the wrapped phase in radians of the
+system frequency response, and <cite>omega</cite> is the (sorted) frequencies
+at which the response was evaluated.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.frdata.frd" title="control.frdata.frd"><code class="xref py py-obj docutils literal notranslate"><span class="pre">frd</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">frequency_response</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">InputOutputSystem</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">TransferFunction</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>The main data members are <cite>omega</cite> and <cite>frdata</cite>, where <cite>omega</cite> is a 1D
+array of frequency points and and <cite>frdata</cite> is a 3D array of frequency
+responses, with the first dimension corresponding to the output index of
+the FRD, the second dimension corresponding to the input index, and the
+3rd dimension corresponding to the frequency points in omega.  For example,</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">frdata</span><span class="p">[</span><span class="mi">2</span><span class="p">,</span><span class="mi">5</span><span class="p">,:]</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.8</span><span class="o">-</span><span class="mf">0.2</span><span class="n">j</span><span class="p">,</span> <span class="mf">0.2</span><span class="o">-</span><span class="mf">0.8</span><span class="n">j</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>means that the frequency response from the 6th input to the 3rd output at
+the frequencies defined in omega is set to the array above, i.e. the rows
+represent the outputs and the columns represent the inputs.</p>
+<p>A frequency response data object is callable and returns the value of the
+transfer function evaluated at a point in the complex plane (must be on
+the imaginary axis).  See <cite>FrequencyResponseData.__call__</cite>
+for a more detailed description.</p>
+<p>Subsystem response corresponding to selected input/output pairs can be
+created by indexing the frequency response data object:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">subsys</span> <span class="o">=</span> <span class="n">sys</span><span class="p">[</span><span class="n">output_spec</span><span class="p">,</span> <span class="n">input_spec</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The input and output specifications can be single integers, lists of
+integers, or slices.  In addition, the strings representing the names
+of the signals can be used and will be replaced with the equivalent
+signal offsets.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/frdata.html#FrequencyResponseData.append"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.frdata.FrequencyResponseData.append" title="Link to this definition">¶</a></dt>
+<dd><p>Append a second model to the present model.</p>
+<p>The second model is converted to FRD if necessary, inputs and
+outputs are appended and their order is preserved.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>other</strong><span class="classifier"><cite>LTI</cite></span></dt><dd><p>System to be appended.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>FrequencyResponseData</cite></span></dt><dd><p>System model with <cite>other</cite> appended to <cite>self</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.complex">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">complex</span></span><a class="headerlink" href="#control.frdata.FrequencyResponseData.complex" title="Link to this definition">¶</a></dt>
+<dd><p>Complex value of the frequency response.</p>
+<p>Value of the frequency response as a complex number, indexed by
+either the output and frequency (if only a single input is given)
+or the output, input, and frequency (for multi-input systems).  See
+<cite>FrequencyResponseData.squeeze</cite> for a description of how this
+can be modified using the <cite>squeeze</cite> keyword.</p>
+<p>Input and output signal names can be used to index the data in
+place of integer offsets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1D, 2D, or 3D array</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/frdata.html#FrequencyResponseData.eval"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.frdata.FrequencyResponseData.eval" title="Link to this definition">¶</a></dt>
+<dd><p>Evaluate a transfer function at a frequency point.</p>
+<p>Note that a “normal” FRD only returns values for which there is an
+entry in the <cite>omega</cite> vector. An interpolating FRD can return
+intermediate values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>omega</strong><span class="classifier">float or 1D array_like</span></dt><dd><p>Frequency(s) for evaluation, in radians per second.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If <cite>squeeze</cite> = True, remove single-dimensional entries from the
+shape of the output even if the system is not SISO. If
+<cite>squeeze</cite> = False, keep all indices (output, input and, if
+<cite>omega</cite> is array_like, frequency) even if the system is
+SISO. The default value can be set using
+<cite>config.defaults[‘control.squeeze_frequency_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>frdata</strong><span class="classifier">complex ndarray</span></dt><dd><p>The frequency response of the system.  If the system is SISO
+and <cite>squeeze</cite> is not True, the shape of the array matches the
+shape of <cite>omega</cite>.  If the system is not SISO or <cite>squeeze</cite> is
+False, the first two dimensions of the array are indices for
+the output and input and the remaining dimensions match <cite>omega</cite>.
+If <cite>squeeze</cite> is True then single-dimensional axes are removed.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.feedback">
+<span class="sig-name descname"><span class="pre">feedback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sign</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/frdata.html#FrequencyResponseData.feedback"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.frdata.FrequencyResponseData.feedback" title="Link to this definition">¶</a></dt>
+<dd><p>Feedback interconnection between two FRD objects.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>other</strong><span class="classifier"><cite>LTI</cite></span></dt><dd><p>System in the feedback path.</p>
+</dd>
+<dt><strong>sign</strong><span class="classifier">float, optional</span></dt><dd><p>Gain to use in feedback path.  Defaults to -1.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.freqresp">
+<span class="sig-name descname"><span class="pre">freqresp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">omega</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/frdata.html#FrequencyResponseData.freqresp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.frdata.FrequencyResponseData.freqresp" title="Link to this definition">¶</a></dt>
+<dd><p>(deprecated) Evaluate transfer function at complex frequencies.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.frequency">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">frequency</span></span><a class="headerlink" href="#control.frdata.FrequencyResponseData.frequency" title="Link to this definition">¶</a></dt>
+<dd><p>Frequencies at which the response is evaluated.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1D array</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.fresp">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fresp</span></span><a class="headerlink" href="#control.frdata.FrequencyResponseData.fresp" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.magnitude">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">magnitude</span></span><a class="headerlink" href="#control.frdata.FrequencyResponseData.magnitude" title="Link to this definition">¶</a></dt>
+<dd><p>Magnitude of the frequency response.</p>
+<p>Magnitude of the frequency response, indexed by either the output
+and frequency (if only a single input is given) or the output,
+input, and frequency (for multi-input systems).  See
+<cite>FrequencyResponseData.squeeze</cite> for a description of how this
+can be modified using the <cite>squeeze</cite> keyword.</p>
+<p>Input and output signal names can be used to index the data in
+place of integer offsets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1D, 2D, or 3D array</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.ninputs">
+<span class="sig-name descname"><span class="pre">ninputs</span></span><a class="headerlink" href="#control.frdata.FrequencyResponseData.ninputs" title="Link to this definition">¶</a></dt>
+<dd><p>Number of system inputs.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.noutputs">
+<span class="sig-name descname"><span class="pre">noutputs</span></span><a class="headerlink" href="#control.frdata.FrequencyResponseData.noutputs" title="Link to this definition">¶</a></dt>
+<dd><p>Number of system outputs.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.phase">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">phase</span></span><a class="headerlink" href="#control.frdata.FrequencyResponseData.phase" title="Link to this definition">¶</a></dt>
+<dd><p>Phase of the frequency response.</p>
+<p>Phase of the frequency response in radians/sec, indexed by either
+the output and frequency (if only a single input is given) or the
+output, input, and frequency (for multi-input systems).  See
+<cite>FrequencyResponseData.squeeze</cite> for a description of how this
+can be modified using the <cite>squeeze</cite> keyword.</p>
+<p>Input and output signal names can be used to index the data in
+place of integer offsets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1D, 2D, or 3D array</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">plot_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/frdata.html#FrequencyResponseData.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.frdata.FrequencyResponseData.plot" title="Link to this definition">¶</a></dt>
+<dd><p>Plot the frequency response using Bode or singular values plot.</p>
+<p>Plot the frequency response using either a standard Bode plot
+(plot_type=’bode’, default) or a singular values plot
+(plot_type=’svplot’).  See <cite>bode_plot</cite> and <cite>singular_values_plot</cite>
+for more detailed descriptions.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.response">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">response</span></span><a class="headerlink" href="#control.frdata.FrequencyResponseData.response" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.squeeze">
+<span class="sig-name descname"><span class="pre">squeeze</span></span><a class="headerlink" href="#control.frdata.FrequencyResponseData.squeeze" title="Link to this definition">¶</a></dt>
+<dd><p>Squeeze processing parameter.</p>
+<p>By default, if a system is single-input, single-output (SISO) then
+the outputs (and inputs) are returned as a 1D array (indexed by
+frequency) and if a system is multi-input or multi-output, then the
+outputs are returned as a 2D array (indexed by output and frequency)
+or a 3D array (indexed by output, trace, and frequency).  If
+<cite>squeeze</cite> = True, access to the output response will remove
+single-dimensional entries from the shape of the inputs and outputs
+even if the system is not SISO. If <cite>squeeze</cite> = False, the output is
+returned as a 3D array (indexed by the output, input, and frequency)
+even if the system is SISO. The default value can be set using
+config.defaults[‘control.squeeze_frequency_response’].</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.frdata.FrequencyResponseData.to_pandas">
+<span class="sig-name descname"><span class="pre">to_pandas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/frdata.html#FrequencyResponseData.to_pandas"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.frdata.FrequencyResponseData.to_pandas" title="Link to this definition">¶</a></dt>
+<dd><p>Convert response data to pandas data frame.</p>
+<p>Creates a pandas data frame for the value of the frequency
+response at each <cite>omega</cite>.  The frequency response values are
+labeled in the form “H_{&lt;out&gt;, &lt;in&gt;}” where “&lt;out&gt;” and “&lt;in&gt;”
+are replaced with the output and input labels for the system.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.frdata.frd">
+<span class="sig-prename descclassname"><span class="pre">control.frdata.</span></span><span class="sig-name descname"><span class="pre">frd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/frdata.html#frd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.frdata.frd" title="Link to this definition">¶</a></dt>
+<dd><p>Construct a frequency response data (FRD) model.</p>
+<p>A frequency response data model stores the (measured) frequency response
+of a system.  This factory function can be called in different ways:</p>
+<p><code class="docutils literal notranslate"><span class="pre">frd(frdata,</span> <span class="pre">omega)</span></code></p>
+<blockquote>
+<div><p>Create an frd model with the given response data, in the form of
+complex response vector, at matching frequencies <cite>omega</cite> [in rad/s].</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">frd(sys,</span> <span class="pre">omega)</span></code></p>
+<blockquote>
+<div><p>Convert an LTI system into an frd model with data at frequencies
+<cite>omega</cite>.</p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>frdata</strong><span class="classifier">array_like or LTI system</span></dt><dd><p>Complex vector with the system response or an LTI system that can
+be used to compute the frequency response at a list of frequencies.</p>
+</dd>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite> or <cite>TransferFunction</cite></span></dt><dd><p>A linear system that will be evaluated for frequency response data.</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array_like</span></dt><dd><p>Vector of frequencies at which the response is evaluated.</p>
+</dd>
+<dt><strong>dt</strong><span class="classifier">float, True, or None</span></dt><dd><p>System timebase.</p>
+</dd>
+<dt><strong>smooth</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, create an interpolation function that allows the
+frequency response to be computed at any frequency within the range
+of frequencies give in <cite>omega</cite>.  If False (default),
+frequency response can only be obtained at the frequencies
+specified in <cite>omega</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>FrequencyResponseData</cite></span></dt><dd><p>New frequency response data system.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inputs, outputs</strong><span class="classifier">str, or list of str, optional</span></dt><dd><p>List of strings that name the individual signals of the transformed
+system.  If not given, the inputs and outputs are the same as the
+original system.</p>
+</dd>
+<dt><strong>input_prefix, output_prefix</strong><span class="classifier">string, optional</span></dt><dd><p>Set the prefix for input and output signals.  Defaults = ‘u’, ‘y’.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>Set the name of the system. If unspecified and the system is
+sampled from an existing system, the new system name is determined
+by adding the prefix and suffix strings in
+<cite>config.defaults[‘iosys.sampled_system_name_prefix’]</cite> and
+<cite>config.defaults[‘iosys.sampled_system_name_suffix’]</cite>, with the
+default being to add the suffix ‘$sampled’.  Otherwise, a generic
+name ‘sys[id]’ is generated with a unique integer id</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.frdata.FrequencyResponseData" title="control.frdata.FrequencyResponseData"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FrequencyResponseData</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">frequency_response</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">ss</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">tf</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="c1"># Create from measurements</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">response</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">omega</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">frd</span><span class="p">(</span><span class="n">response</span><span class="p">,</span> <span class="n">omega</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">omega</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">F</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">frd</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">omega</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="control.freqplot.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">control.freqplot module</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="control.exception.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">control.exception module</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">control.frdata module</a><ul>
+<li><a class="reference internal" href="#control.frdata.FRD"><code class="docutils literal notranslate"><span class="pre">FRD</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData</span></code></a><ul>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.append"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.append()</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.complex"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.complex</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.eval"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.eval()</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.feedback"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.feedback()</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.freqresp"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.freqresp()</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.frequency"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.frequency</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.fresp"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.fresp</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.magnitude"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.magnitude</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.ninputs"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.ninputs</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.noutputs"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.noutputs</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.phase"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.phase</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.plot"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.plot()</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.response"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.response</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.squeeze"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.squeeze</span></code></a></li>
+<li><a class="reference internal" href="#control.frdata.FrequencyResponseData.to_pandas"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.to_pandas()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.frdata.frd"><code class="docutils literal notranslate"><span class="pre">frd()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=b36d651a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

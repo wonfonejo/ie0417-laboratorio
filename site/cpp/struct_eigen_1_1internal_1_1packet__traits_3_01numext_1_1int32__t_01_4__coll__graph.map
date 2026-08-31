@@ -1,0 +1,9 @@
+<map id="Eigen::internal::packet_traits&lt; numext::int32_t &gt;" name="Eigen::internal::packet_traits&lt; numext::int32_t &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="449,5,620,48"/>
+<area shape="rect" id="Node000002" href="$struct_eigen_1_1internal_1_1default__packet__traits.html" title=" " alt="" coords="5,5,157,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,31,450,31,448,36,173,37"/>
+<area shape="poly" id="edge4_Node000001_Node000002" title=" " alt="" coords="172,17,450,17,448,22,173,22"/>
+<area shape="rect" id="Node000003" href="$struct_eigen_1_1internal_1_1rvv__default__packet__traits.html" title=" " alt="" coords="205,76,401,135"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="158,51,221,75,216,76,157,56"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="405,68,467,49,472,48,406,73"/>
+</map>

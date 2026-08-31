@@ -1,0 +1,4 @@
+var struct_eigen_1_1_scalar_binary_op_traits_3_01typename_01_num_traits_3_01std_1_1enable__if__t_3_091d7ef6159baf6224bdde1715a358c19 =
+[
+    [ "ReturnType", "struct_eigen_1_1_scalar_binary_op_traits_3_01typename_01_num_traits_3_01std_1_1enable__if__t_3_091d7ef6159baf6224bdde1715a358c19.html#a3d175478d0c4ce6038dfb1fd2edb6bae", null ]
+];

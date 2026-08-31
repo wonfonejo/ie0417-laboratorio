@@ -1,0 +1,9 @@
+<map id="Eigen::Diagonal&lt; MatrixType, DiagIndex_ &gt;" name="Eigen::Diagonal&lt; MatrixType, DiagIndex_ &gt;">
+<area shape="rect" id="Node000001" title="Expression of a diagonal/subdiagonal/superdiagonal in a matrix." alt="" coords="286,72,479,115"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="25,5,156,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="171,41,262,61,296,71,290,72,261,67,172,46"/>
+<area shape="rect" id="Node000003" href="$struct_eigen_1_1internal_1_1ref__selector.html" title=" " alt="" coords="9,72,172,115"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,91,288,92,283,94,188,96"/>
+<area shape="rect" id="Node000004" href="$class_eigen_1_1internal_1_1variable__if__dynamicindex.html" title=" " alt="" coords="5,139,176,197"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="190,140,299,115,293,116,191,145"/>
+</map>

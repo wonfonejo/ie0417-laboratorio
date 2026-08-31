@@ -1,0 +1,657 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="control.bdalg module" href="control.bdalg.html"><link rel="prev" title="control.matlab.timeresp module" href="control.matlab.timeresp.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>control.matlab.wrappers module - python-control commit a7754794 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">python-control commit a7754794 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">python-control commit a7754794 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Descripción general</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">control</a><input aria-label="Toggle navigation of control" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="control.html">control package</a><input aria-label="Toggle navigation of control package" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.flatsys.html">control.flatsys package</a><input aria-label="Toggle navigation of control.flatsys package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.basis.html">control.flatsys.basis module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bezier.html">control.flatsys.bezier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bspline.html">control.flatsys.bspline module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html">control.flatsys.flatsys module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.linflat.html">control.flatsys.linflat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.poly.html">control.flatsys.poly module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.systraj.html">control.flatsys.systraj module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 current has-children"><a class="reference internal" href="control.matlab.html">control.matlab package</a><input aria-label="Toggle navigation of control.matlab package" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html">control.matlab.timeresp module</a></li>
+<li class="toctree-l4 current current-page"><a class="current reference internal" href="#">control.matlab.wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.bdalg.html">control.bdalg module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.canonical.html">control.canonical module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.config.html">control.config module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html">control.ctrlplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlutil.html">control.ctrlutil module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.delay.html">control.delay module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html">control.descfcn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.dtime.html">control.dtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.exception.html">control.exception module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html">control.frdata module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.freqplot.html">control.freqplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.grid.html">control.grid module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html">control.iosys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html">control.lti module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.margins.html">control.margins module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.mateqn.html">control.mateqn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.modelsimp.html">control.modelsimp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nichols.html">control.nichols module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html">control.nlsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html">control.optimal module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.passivity.html">control.passivity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.phaseplot.html">control.phaseplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html">control.pzmap module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.rlocus.html">control.rlocus module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.robust.html">control.robust module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sisotool.html">control.sisotool module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statefbk.html">control.statefbk module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html">control.statesp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.stochsys.html">control.stochsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sysnorm.html">control.sysnorm module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeplot.html">control.timeplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html">control.timeresp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html">control.xferfcn module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/control.matlab.wrappers.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-control.matlab.wrappers">
+<span id="control-matlab-wrappers-module"></span><h1>control.matlab.wrappers module<a class="headerlink" href="#module-control.matlab.wrappers" title="Link to this heading">¶</a></h1>
+<p>Wrappers for the MATLAB compatibility module.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="control.matlab.wrappers.bode">
+<span class="sig-prename descclassname"><span class="pre">control.matlab.wrappers.</span></span><span class="sig-name descname"><span class="pre">bode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dB</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Hz</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deg</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">...</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/matlab/wrappers.html#bode"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.matlab.wrappers.bode" title="Link to this definition">¶</a></dt>
+<dd><p>Bode plot of the frequency response.</p>
+<p>Plots a bode gain and phase diagram.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sys</strong><span class="classifier">LTI, or list of LTI</span></dt><dd><p>System for which the Bode response is plotted and give. Optionally
+a list of systems can be entered, or several systems can be
+specified (i.e. several parameters). The <cite>sys</cite> arguments may also be
+interspersed with format strings. A frequency argument (array_like)
+may also be added (see Examples).</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array</span></dt><dd><p>Range of frequencies in rad/s.</p>
+</dd>
+<dt><strong>dB</strong><span class="classifier">boolean</span></dt><dd><p>If True, plot result in dB.</p>
+</dd>
+<dt><strong>Hz</strong><span class="classifier">boolean</span></dt><dd><p>If True, plot frequency in Hz (omega must be provided in rad/sec).</p>
+</dd>
+<dt><strong>deg</strong><span class="classifier">boolean</span></dt><dd><p>If True, return phase in degrees (else radians).</p>
+</dd>
+<dt><strong>plot</strong><span class="classifier">boolean</span></dt><dd><p>If True, plot magnitude and phase.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>mag, phase, omega</strong><span class="classifier">array</span></dt><dd><p>Magnitude, phase, and frequencies represented in the Bode plot.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">control.matlab</span><span class="w"> </span><span class="kn">import</span> <span class="n">ss</span><span class="p">,</span> <span class="n">bode</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span> <span class="o">=</span> <span class="n">ss</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">7</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">]],</span> <span class="mi">9</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mag</span><span class="p">,</span> <span class="n">phase</span><span class="p">,</span> <span class="n">omega</span> <span class="o">=</span> <span class="n">bode</span><span class="p">(</span><span class="n">sys</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bode</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span>                  <span class="c1"># one system, freq vector</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bode</span><span class="p">(</span><span class="n">sys1</span><span class="p">,</span> <span class="n">sys2</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="n">sysN</span><span class="p">)</span>   <span class="c1"># several systems</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bode</span><span class="p">(</span><span class="n">sys1</span><span class="p">,</span> <span class="n">sys2</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="n">sysN</span><span class="p">,</span> <span class="n">w</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bode</span><span class="p">(</span><span class="n">sys1</span><span class="p">,</span> <span class="s1">'plotstyle1'</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="n">sysN</span><span class="p">,</span> <span class="s1">'plotstyleN'</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.matlab.wrappers.connect">
+<span class="sig-prename descclassname"><span class="pre">control.matlab.wrappers.</span></span><span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Q</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputv</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputv</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/matlab/wrappers.html#connect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.matlab.wrappers.connect" title="Link to this definition">¶</a></dt>
+<dd><p>Index-based interconnection of an LTI system.</p>
+<p>The system <cite>sys</cite> is a system typically constructed with <cite>append</cite>, with
+multiple inputs and outputs.  The inputs and outputs are connected
+according to the interconnection matrix <cite>Q</cite>, and then the final inputs
+and outputs are trimmed according to the inputs and outputs listed in
+<cite>inputv</cite> and <cite>outputv</cite>.</p>
+<p>NOTE: Inputs and outputs are indexed starting at 1 and negative values
+correspond to a negative feedback interconnection.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>System to be connected.</p>
+</dd>
+<dt><strong>Q</strong><span class="classifier">2D array</span></dt><dd><p>Interconnection matrix. First column gives the input to be connected.
+The second column gives the index of an output that is to be fed into
+that input. Each additional column gives the index of an additional
+input that may be optionally added to that input. Negative values
+mean the feedback is negative. A zero value is ignored. Inputs
+and outputs are indexed starting at 1 to communicate sign information.</p>
+</dd>
+<dt><strong>inputv</strong><span class="classifier">1D array</span></dt><dd><p>List of final external inputs, indexed starting at 1.</p>
+</dd>
+<dt><strong>outputv</strong><span class="classifier">1D array</span></dt><dd><p>List of final external outputs, indexed starting at 1.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>out</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>Connected and trimmed I/O system.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">append</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">feedback</span></code>, <a class="reference internal" href="#control.matlab.wrappers.connect" title="control.matlab.wrappers.connect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">connect</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">negate</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">parallel</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">series</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">rss</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">K</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]]</span>  <span class="c1"># negative feedback interconnection</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">connect</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">K</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span><span class="o">.</span><span class="n">ninputs</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">noutputs</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">nstates</span>
+<span class="go">(1, 2, 7)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.matlab.wrappers.dcgain">
+<span class="sig-prename descclassname"><span class="pre">control.matlab.wrappers.</span></span><span class="sig-name descname"><span class="pre">dcgain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys)</span>&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">dcgain(num</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">den)</span>&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">dcgain(Z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">k)</span>&#160;&#160;&#160;&#160;&#160;&#160; <span class="pre">dcgain(A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/matlab/wrappers.html#dcgain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.matlab.wrappers.dcgain" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the gain of the system in steady state.</p>
+<p>The function takes either 1, 2, 3, or 4 parameters:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>dcgain(sys)</p></li>
+<li><p>dcgain(num, den)</p></li>
+<li><p>dcgain(Z, P, k)</p></li>
+<li><p>dcgain(A, B, C, D)</p></li>
+</ul>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>A, B, C, D</strong><span class="classifier">array_like</span></dt><dd><p>A linear system in state space form.</p>
+</dd>
+<dt><strong>Z, P, k</strong><span class="classifier">array_like, array_like, number</span></dt><dd><p>A linear system in zero, pole, gain form.</p>
+</dd>
+<dt><strong>num, den</strong><span class="classifier">array_like</span></dt><dd><p>A linear system in transfer function form.</p>
+</dd>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite> or <cite>TransferFunction</cite></span></dt><dd><p>A linear system object.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>gain</strong><span class="classifier">ndarray</span></dt><dd><p>The gain of each output versus each input:
+<span class="math notranslate nohighlight">\(y = gain \cdot u\)</span>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This function is only useful for systems with invertible system
+matrix <cite>A</cite>.</p>
+<p>All systems are first converted to state space form. The function then
+computes:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[gain = - C \cdot A^{-1} \cdot B + D\]</div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.matlab.wrappers.ngrid">
+<span class="sig-prename descclassname"><span class="pre">control.matlab.wrappers.</span></span><span class="sig-name descname"><span class="pre">ngrid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/matlab/wrappers.html#ngrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.matlab.wrappers.ngrid" title="Link to this definition">¶</a></dt>
+<dd><p>Plot Nichols chart grid.</p>
+<p>Plots a Nichols chart grid on the current axes, or creates a new chart
+if no plot already exists.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>cl_mags</strong><span class="classifier">array_like (dB), optional</span></dt><dd><p>Array of closed-loop magnitudes defining the iso-gain lines on a
+custom Nichols chart.</p>
+</dd>
+<dt><strong>cl_phases</strong><span class="classifier">array_like (degrees), optional</span></dt><dd><p>Array of closed-loop phases defining the iso-phase lines on a custom
+Nichols chart. Must be in the range -360 &lt; cl_phases &lt; 0</p>
+</dd>
+<dt><strong>line_style</strong><span class="classifier">string, optional</span></dt><dd><p><span class="xref std std-doc">Matplotlib linestyle</span>.</p>
+</dd>
+<dt><strong>ax</strong><span class="classifier"><cite>matplotlib.axes.Axes</cite>, optional</span></dt><dd><p>Axes to add grid to.  If None, use <cite>matplotlib.pyplot.gca</cite>.</p>
+</dd>
+<dt><strong>label_cl_phases</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, closed-loop phase lines will be labeled.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>cl_mag_lines</strong><span class="classifier">list of <cite>matplotlib.line.Line2D</cite></span></dt><dd><p>The constant closed-loop gain contours.</p>
+</dd>
+<dt><strong>cl_phase_lines</strong><span class="classifier">list of <cite>matplotlib.line.Line2D</cite></span></dt><dd><p>The constant closed-loop phase contours.</p>
+</dd>
+<dt><strong>cl_mag_labels</strong><span class="classifier">list of <cite>matplotlib.text.Text</cite></span></dt><dd><p>Magnitude contour labels; each entry corresponds to the respective
+entry in <cite>cl_mag_lines</cite>.</p>
+</dd>
+<dt><strong>cl_phase_labels</strong><span class="classifier">list of <cite>matplotlib.text.Text</cite></span></dt><dd><p>Phase contour labels; each entry corresponds to the respective entry
+in <cite>cl_phase_lines</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.matlab.wrappers.nyquist">
+<span class="sig-prename descclassname"><span class="pre">control.matlab.wrappers.</span></span><span class="sig-name descname"><span class="pre">nyquist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">syslist</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/matlab/wrappers.html#nyquist"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.matlab.wrappers.nyquist" title="Link to this definition">¶</a></dt>
+<dd><p>Nyquist plot of the frequency response.</p>
+<p>Plots a Nyquist plot for the system over a (optional) frequency range.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>syslist</strong><span class="classifier">list of LTI</span></dt><dd><p>List of linear input/output systems (single system is OK).</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array_like</span></dt><dd><p>Set of frequencies to be evaluated, in rad/sec.</p>
+</dd>
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>.</p>
+</dd>
+<dt><strong>plot</strong><span class="classifier">bool</span></dt><dd><p>If False, do not generate a plot.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>real</strong><span class="classifier">ndarray (or list of ndarray if len(syslist) &gt; 1))</span></dt><dd><p>Real part of the frequency response array.</p>
+</dd>
+<dt><strong>imag</strong><span class="classifier">ndarray (or list of ndarray if len(syslist) &gt; 1))</span></dt><dd><p>Imaginary part of the frequency response array.</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">ndarray (or list of ndarray if len(syslist) &gt; 1))</span></dt><dd><p>Frequencies in rad/s.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.matlab.wrappers.pzmap">
+<span class="sig-prename descclassname"><span class="pre">control.matlab.wrappers.</span></span><span class="sig-name descname"><span class="pre">pzmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/matlab/wrappers.html#pzmap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.matlab.wrappers.pzmap" title="Link to this definition">¶</a></dt>
+<dd><p>Plot a pole/zero map for a linear system.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite> or <cite>TransferFunction</cite></span></dt><dd><p>Linear system for which poles and zeros are computed.</p>
+</dd>
+<dt><strong>plot</strong><span class="classifier">bool, optional</span></dt><dd><p>If True a graph is generated with matplotlib,
+otherwise the poles and zeros are only computed and returned.</p>
+</dd>
+<dt><strong>grid</strong><span class="classifier">boolean (default = False)</span></dt><dd><p>If True, plot omega-damping grid.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>poles</strong><span class="classifier">array</span></dt><dd><p>The system’s poles.</p>
+</dd>
+<dt><strong>zeros</strong><span class="classifier">array</span></dt><dd><p>The system’s zeros.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This function is a wrapper for <cite>pole_zero_plot</cite>,
+with legacy return arguments.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.matlab.wrappers.rlocus">
+<span class="sig-prename descclassname"><span class="pre">control.matlab.wrappers.</span></span><span class="sig-name descname"><span class="pre">rlocus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">gains</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xlim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ylim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">...</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/matlab/wrappers.html#rlocus"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.matlab.wrappers.rlocus" title="Link to this definition">¶</a></dt>
+<dd><p>Root locus diagram.</p>
+<p>Calculate the root locus by finding the roots of 1 + k * G(s) where G
+is a linear system with transfer function num(s)/den(s) and each k is
+an element of gains.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sys</strong><span class="classifier">LTI object</span></dt><dd><p>Linear input/output systems (SISO only, for now).</p>
+</dd>
+<dt><strong>gains</strong><span class="classifier">array_like, optional</span></dt><dd><p>Gains to use in computing plot of closed-loop poles.</p>
+</dd>
+<dt><strong>xlim</strong><span class="classifier">tuple or list, optional</span></dt><dd><p>Set limits of x axis (see <cite>matplotlib.axes.Axes.set_xlim</cite>).</p>
+</dd>
+<dt><strong>ylim</strong><span class="classifier">tuple or list, optional</span></dt><dd><p>Set limits of y axis (see <cite>matplotlib.axes.Axes.set_ylim</cite>).</p>
+</dd>
+<dt><strong>plot</strong><span class="classifier">bool</span></dt><dd><p>If False, do not generate a plot.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>roots</strong><span class="classifier">ndarray</span></dt><dd><p>Closed-loop root locations, arranged in which each row corresponds
+to a gain in gains.</p>
+</dd>
+<dt><strong>gains</strong><span class="classifier">ndarray</span></dt><dd><p>Gains used.  Same as gains keyword argument if provided.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>This function is a wrapper for <cite>root_locus_plot</cite>,
+with legacy return arguments.</p>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="control.bdalg.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">control.bdalg module</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="control.matlab.timeresp.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">control.matlab.timeresp module</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">control.matlab.wrappers module</a><ul>
+<li><a class="reference internal" href="#control.matlab.wrappers.bode"><code class="docutils literal notranslate"><span class="pre">bode()</span></code></a></li>
+<li><a class="reference internal" href="#control.matlab.wrappers.connect"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
+<li><a class="reference internal" href="#control.matlab.wrappers.dcgain"><code class="docutils literal notranslate"><span class="pre">dcgain()</span></code></a></li>
+<li><a class="reference internal" href="#control.matlab.wrappers.ngrid"><code class="docutils literal notranslate"><span class="pre">ngrid()</span></code></a></li>
+<li><a class="reference internal" href="#control.matlab.wrappers.nyquist"><code class="docutils literal notranslate"><span class="pre">nyquist()</span></code></a></li>
+<li><a class="reference internal" href="#control.matlab.wrappers.pzmap"><code class="docutils literal notranslate"><span class="pre">pzmap()</span></code></a></li>
+<li><a class="reference internal" href="#control.matlab.wrappers.rlocus"><code class="docutils literal notranslate"><span class="pre">rlocus()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=b36d651a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>
