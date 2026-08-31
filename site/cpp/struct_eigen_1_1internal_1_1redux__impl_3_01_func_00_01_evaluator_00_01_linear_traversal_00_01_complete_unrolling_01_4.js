@@ -1,0 +1,5 @@
+var struct_eigen_1_1internal_1_1redux__impl_3_01_func_00_01_evaluator_00_01_linear_traversal_00_01_complete_unrolling_01_4 =
+[
+    [ "Base", "struct_eigen_1_1internal_1_1redux__impl_3_01_func_00_01_evaluator_00_01_linear_traversal_00_01_complete_unrolling_01_4.html#a3f2e658062d15bd47022954cafc16c64", null ],
+    [ "Scalar", "struct_eigen_1_1internal_1_1redux__impl_3_01_func_00_01_evaluator_00_01_linear_traversal_00_01_complete_unrolling_01_4.html#ac08ce0dbaa93d8042947bfd858bd6c33", null ]
+];

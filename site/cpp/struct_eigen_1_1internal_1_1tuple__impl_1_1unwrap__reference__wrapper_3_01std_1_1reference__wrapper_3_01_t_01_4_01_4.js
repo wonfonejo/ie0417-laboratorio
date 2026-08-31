@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1tuple__impl_1_1unwrap__reference__wrapper_3_01std_1_1reference__wrapper_3_01_t_01_4_01_4 =
+[
+    [ "type", "struct_eigen_1_1internal_1_1tuple__impl_1_1unwrap__reference__wrapper_3_01std_1_1reference__wrapper_3_01_t_01_4_01_4.html#a1b22449842ffdc91649ea45a49b4ce6d", null ]
+];

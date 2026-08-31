@@ -1,0 +1,25 @@
+<map id="Eigen::DenseBase&lt; Derived &gt;" name="Eigen::DenseBase&lt; Derived &gt;">
+<area shape="rect" id="Node000001" title="Base class for all dense matrices, vectors, and arrays." alt="" coords="250,212,449,239"/>
+<area shape="rect" id="Node000003" href="$class_eigen_1_1_array_base.html" title=" " alt="" coords="526,5,693,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="371,198,425,145,496,90,528,74,524,77,498,94,429,149,375,203"/>
+<area shape="rect" id="Node000004" href="$class_eigen_1_1_array_base.html" title=" " alt="" coords="497,104,722,131"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="382,201,434,170,496,140,536,130,531,132,498,145,437,174,384,206"/>
+<area shape="rect" id="Node000005" href="$class_eigen_1_1_matrix_base.html" title=" " alt="" coords="516,155,703,213"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="452,206,518,198,513,200,454,212"/>
+<area shape="rect" id="Node000007" href="$class_eigen_1_1_matrix_base.html" title=" " alt="" coords="529,237,690,296"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="453,239,531,253,526,254,453,244"/>
+<area shape="rect" id="Node000009" href="$class_eigen_1_1_array_base.html" title="Base class for all 1D and 2D array, and related expressions." alt="" coords="514,320,706,347"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="383,245,437,276,498,306,536,319,531,319,496,310,434,281,383,250"/>
+<area shape="rect" id="Node000011" href="$class_eigen_1_1_matrix_base.html" title="Base class for all dense matrices, vectors, and expressions." alt="" coords="542,375,678,417"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="373,248,428,303,462,331,498,356,544,379,538,378,496,361,458,336,424,307,371,253"/>
+<area shape="rect" id="Node000002" href="$class_eigen_1_1_dense_coeffs_base.html" title=" " alt="" coords="5,196,202,255"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="216,223,251,224,247,226,218,228"/>
+<area shape="rect" id="Node000006" href="$class_eigen_1_1_matrix_wrapper.html" title="Expression of an array as a mathematical vector or matrix." alt="" coords="809,163,955,205"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="718,181,811,184,806,184,719,187"/>
+<area shape="rect" id="Node000008" href="$class_eigen_1_1_solve_impl_3_01_decomposition_00_01_rhs_type_00_01_dense_01_4.html" title=" " alt="" coords="770,245,994,288"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="705,264,773,266,767,267,706,269"/>
+<area shape="rect" id="Node000010" href="$class_eigen_1_1_array_wrapper.html" title=" " alt="" coords="811,312,953,355"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="721,331,813,333,808,334,722,336"/>
+<area shape="rect" id="Node000012" href="$class_eigen_1_1_matrix_wrapper.html" title=" " alt="" coords="809,379,955,421"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="694,395,811,399,806,399,694,400"/>
+</map>

@@ -1,0 +1,4 @@
+var struct_eigen_1_1numext_1_1equal__strict__impl_3_01_x_00_01_y_00_01true_00_01false_00_01true_00_01true_01_4 =
+[
+    [ "UnsignedY", "struct_eigen_1_1numext_1_1equal__strict__impl_3_01_x_00_01_y_00_01true_00_01false_00_01true_00_01true_01_4.html#a221b1a8f4c0a1af9665a5559b2941376", null ]
+];

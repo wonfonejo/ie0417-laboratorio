@@ -1,0 +1,8 @@
+<map id="Eigen::internal::packet_traits&lt; const T &gt;" name="Eigen::internal::packet_traits&lt; const T &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,187,157,229"/>
+<area shape="rect" id="Node000002" href="$struct_eigen_1_1internal_1_1default__packet__traits.html" title=" " alt="" coords="5,5,157,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,65,53,97,50,117,53,138,61,163,72,186,66,186,56,165,48,139,45,117,48,95,63,60"/>
+<area shape="rect" id="Node000003" href="$struct_eigen_1_1internal_1_1packet__traits.html" title=" " alt="" coords="63,96,214,139"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="103,58,128,95,122,96,102,64"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="119,150,96,188,92,185,115,153"/>
+</map>

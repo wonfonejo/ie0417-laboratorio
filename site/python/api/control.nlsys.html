@@ -1,0 +1,1580 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="control.optimal module" href="control.optimal.html"><link rel="prev" title="control.nichols module" href="control.nichols.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>control.nlsys module - python-control commit a7754794 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">python-control commit a7754794 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">python-control commit a7754794 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Descripción general</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">control</a><input aria-label="Toggle navigation of control" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="control.html">control package</a><input aria-label="Toggle navigation of control package" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.flatsys.html">control.flatsys package</a><input aria-label="Toggle navigation of control.flatsys package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.basis.html">control.flatsys.basis module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bezier.html">control.flatsys.bezier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bspline.html">control.flatsys.bspline module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html">control.flatsys.flatsys module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.linflat.html">control.flatsys.linflat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.poly.html">control.flatsys.poly module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.systraj.html">control.flatsys.systraj module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.matlab.html">control.matlab package</a><input aria-label="Toggle navigation of control.matlab package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html">control.matlab.timeresp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html">control.matlab.wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.bdalg.html">control.bdalg module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.canonical.html">control.canonical module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.config.html">control.config module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html">control.ctrlplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlutil.html">control.ctrlutil module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.delay.html">control.delay module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html">control.descfcn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.dtime.html">control.dtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.exception.html">control.exception module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html">control.frdata module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.freqplot.html">control.freqplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.grid.html">control.grid module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html">control.iosys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html">control.lti module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.margins.html">control.margins module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.mateqn.html">control.mateqn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.modelsimp.html">control.modelsimp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nichols.html">control.nichols module</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">control.nlsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html">control.optimal module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.passivity.html">control.passivity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.phaseplot.html">control.phaseplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html">control.pzmap module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.rlocus.html">control.rlocus module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.robust.html">control.robust module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sisotool.html">control.sisotool module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statefbk.html">control.statefbk module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html">control.statesp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.stochsys.html">control.stochsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sysnorm.html">control.sysnorm module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeplot.html">control.timeplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html">control.timeresp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html">control.xferfcn module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/control.nlsys.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-control.nlsys">
+<span id="control-nlsys-module"></span><h1>control.nlsys module<a class="headerlink" href="#module-control.nlsys" title="Link to this heading">¶</a></h1>
+<p>This module contains the <cite>NonlinearIOSystem</cite> class that
+represents (possibly nonlinear) input/output systems.  The
+<cite>NonlinearIOSystem</cite> class is a general class that defines any
+continuous- or discrete-time dynamical system.  Input/output systems
+can be simulated and also used to compute operating points and
+linearizations.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="control.nlsys.InterconnectedSystem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.nlsys.</span></span><span class="sig-name descname"><span class="pre">InterconnectedSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">syslist</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connections</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outlist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warn_duplicate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connection_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#InterconnectedSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.InterconnectedSystem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#control.nlsys.NonlinearIOSystem" title="control.nlsys.NonlinearIOSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">NonlinearIOSystem</span></code></a></p>
+<p>Interconnection of a set of input/output systems.</p>
+<p>This class is used to implement a system that is an interconnection of
+input/output systems.  The system consists of a collection of subsystems
+whose inputs and outputs are connected via a connection map.  The overall
+system inputs and outputs are subsets of the subsystem inputs and outputs.</p>
+<p>The <cite>interconnect</cite> factory function should be used to create an
+interconnected I/O system since it performs additional argument
+processing and checking.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>syslist</strong><span class="classifier">list of <cite>NonlinearIOSystem</cite></span></dt><dd><p>List of state space systems to interconnect.</p>
+</dd>
+<dt><strong>connections</strong><span class="classifier">list of connections</span></dt><dd><p>Description of the internal connections between the subsystem.  See
+<cite>interconnect</cite> for details.</p>
+</dd>
+<dt><strong>inplist, outlist</strong><span class="classifier">list of input and output connections</span></dt><dd><p>Description of the inputs and outputs for the overall system.  See
+<cite>interconnect</cite> for details.</p>
+</dd>
+<dt><strong>inputs, outputs, states</strong><span class="classifier">int, list of str or None, optional</span></dt><dd><p>Description of the system inputs, outputs, and states.  See
+<cite>control.nlsys</cite> for more details.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>Parameter values for the systems.  Passed to the evaluation functions
+for the system as default values, overriding internal defaults.</p>
+</dd>
+<dt><strong>connection_type</strong><span class="classifier">str</span></dt><dd><p>Type of connection: ‘explicit’ (or None) for explicitly listed
+set of connections, ‘implicit’ for connections made via signal names.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>ninputs, noutputs, nstates</strong><span class="classifier">int</span></dt><dd><p>Number of input, output and state variables.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code><span class="classifier">tuple</span></dt><dd><p>2-tuple of I/O system dimension, (noutputs, ninputs).</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name.</p>
+</dd>
+<dt><strong>connect_map</strong><span class="classifier">2D array</span></dt><dd><p>Mapping of subsystem outputs to subsystem inputs.</p>
+</dd>
+<dt><strong>input_map</strong><span class="classifier">2D array</span></dt><dd><p>Mapping of system inputs to subsystem inputs.</p>
+</dd>
+<dt><strong>output_map</strong><span class="classifier">2D array</span></dt><dd><p>Mapping of (stacked) subsystem outputs and inputs to system outputs.</p>
+</dd>
+<dt><strong>input_labels, output_labels, state_labels</strong><span class="classifier">list of str</span></dt><dd><p>Names for the input, output, and state variables.</p>
+</dd>
+<dt><strong>input_offset, output_offset, state_offset</strong><span class="classifier">list of int</span></dt><dd><p>Offset to the subsystem inputs, outputs, and states in the overall
+system input, output, and state arrays.</p>
+</dd>
+<dt><strong>syslist_index</strong><span class="classifier">dict</span></dt><dd><p>Index of the subsystem with key given by the name of the subsystem.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.nlsys.interconnect" title="control.nlsys.interconnect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">interconnect</span></code></a>, <a class="reference internal" href="#control.nlsys.NonlinearIOSystem" title="control.nlsys.NonlinearIOSystem"><code class="xref py py-obj docutils literal notranslate"><span class="pre">NonlinearIOSystem</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">LinearICSystem</span></code></dt><dd></dd>
+</dl>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="control.nlsys.InterconnectedSystem.check_unused_signals">
+<span class="sig-name descname"><span class="pre">check_unused_signals</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ignore_inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignore_outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_warning</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#InterconnectedSystem.check_unused_signals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.InterconnectedSystem.check_unused_signals" title="Link to this definition">¶</a></dt>
+<dd><p>Check for unused subsystem inputs and outputs.</p>
+<p>Check to see if there are any unused signals and return a list of
+unused input and output signal descriptions.  If <cite>warning</cite> is
+True and any unused inputs or outputs are found, emit a warning.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>ignore_inputs</strong><span class="classifier">list of input-spec</span></dt><dd><dl class="simple">
+<dt>Subsystem inputs known to be unused.  input-spec can be any of:</dt><dd><p>‘sig’, ‘sys.sig’, (isys, isig), (‘sys’, isig)</p>
+</dd>
+</dl>
+<p>If the ‘sig’ form is used, all subsystem inputs with that
+name are considered ignored.</p>
+</dd>
+<dt><strong>ignore_outputs</strong><span class="classifier">list of output-spec</span></dt><dd><dl class="simple">
+<dt>Subsystem outputs known to be unused.  output-spec can be any of:</dt><dd><p>‘sig’, ‘sys.sig’, (isys, isig), (‘sys’, isig)</p>
+</dd>
+</dl>
+<p>If the ‘sig’ form is used, all subsystem outputs with that
+name are considered ignored.</p>
+</dd>
+<dt><strong>print_warning</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, print a warning listing any unused signals.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>dropped_inputs</strong><span class="classifier">list of tuples</span></dt><dd><p>A list of the dropped input signals, with each element of the
+list in the form of (isys, isig).</p>
+</dd>
+<dt><strong>dropped_outputs</strong><span class="classifier">list of tuples</span></dt><dd><p>A list of the dropped output signals, with each element of the
+list in the form of (osys, osig).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.nlsys.InterconnectedSystem.connection_table">
+<span class="sig-name descname"><span class="pre">connection_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">show_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">column_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#InterconnectedSystem.connection_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.InterconnectedSystem.connection_table" title="Link to this definition">¶</a></dt>
+<dd><p>Table of connections inside an interconnected system.</p>
+<p>Intended primarily for <cite>InterconnectedSystem</cite>’s that have been
+connected implicitly using signal names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>show_names</strong><span class="classifier">bool, optional</span></dt><dd><p>Instead of printing out the system number, print out the name
+of each system. Default is False because system name is not
+usually specified when performing implicit interconnection
+using <cite>interconnect</cite>.</p>
+</dd>
+<dt><strong>column_width</strong><span class="classifier">int, optional</span></dt><dd><p>Character width of printed columns.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">ss</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'u'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'P'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="p">[</span><span class="mf">.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'e'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'u'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'C'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">L</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">interconnect</span><span class="p">([</span><span class="n">C</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'e'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">L</span><span class="o">.</span><span class="n">connection_table</span><span class="p">(</span><span class="n">show_names</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">signal    | source                        | destination</span>
+<span class="go">--------------------------------------------------------------------</span>
+<span class="go">e         | input                         | C</span>
+<span class="go">u         | C                             | P</span>
+<span class="go">y         | P                             | output</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.nlsys.InterconnectedSystem.set_connect_map">
+<span class="sig-name descname"><span class="pre">set_connect_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">connect_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#InterconnectedSystem.set_connect_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.InterconnectedSystem.set_connect_map" title="Link to this definition">¶</a></dt>
+<dd><p>Set the connection map for an interconnected I/O system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>connect_map</strong><span class="classifier">2D array</span></dt><dd><p>Specify the matrix that will be used to multiply the vector of
+subsystem outputs to obtain the vector of subsystem inputs.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.nlsys.InterconnectedSystem.set_input_map">
+<span class="sig-name descname"><span class="pre">set_input_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#InterconnectedSystem.set_input_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.InterconnectedSystem.set_input_map" title="Link to this definition">¶</a></dt>
+<dd><p>Set the input map for an interconnected I/O system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>input_map</strong><span class="classifier">2D array</span></dt><dd><p>Specify the matrix that will be used to multiply the vector of
+system inputs to obtain the vector of subsystem inputs.  These
+values are added to the inputs specified in the connection map.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.nlsys.InterconnectedSystem.set_output_map">
+<span class="sig-name descname"><span class="pre">set_output_map</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output_map</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#InterconnectedSystem.set_output_map"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.InterconnectedSystem.set_output_map" title="Link to this definition">¶</a></dt>
+<dd><p>Set the output map for an interconnected I/O system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>output_map</strong><span class="classifier">2D array</span></dt><dd><p>Specify the matrix that will be used to multiply the vector of
+subsystem outputs concatenated with subsystem inputs to obtain
+the vector of system outputs.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.nlsys.InterconnectedSystem.unused_signals">
+<span class="sig-name descname"><span class="pre">unused_signals</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#InterconnectedSystem.unused_signals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.InterconnectedSystem.unused_signals" title="Link to this definition">¶</a></dt>
+<dd><p>Find unused subsystem inputs and outputs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>unused_inputs</strong><span class="classifier">dict</span></dt><dd><p>A mapping from tuple of indices (isys, isig) to string
+‘{sys}.{sig}’, for all unused subsystem inputs.</p>
+</dd>
+<dt><strong>unused_outputs</strong><span class="classifier">dict</span></dt><dd><p>A mapping from tuple of indices (osys, osig) to string
+‘{sys}.{sig}’, for all unused subsystem outputs.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="control.nlsys.NonlinearIOSystem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.nlsys.</span></span><span class="sig-name descname"><span class="pre">NonlinearIOSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">updfcn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outfcn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#NonlinearIOSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.NonlinearIOSystem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem" title="control.iosys.InputOutputSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">InputOutputSystem</span></code></a></p>
+<p>Nonlinear input/output system model.</p>
+<p>Creates an <cite>InputOutputSystem</cite> for a nonlinear system
+by specifying a state update function and an output function.  The new
+system can be a continuous or discrete-time system. Nonlinear I/O
+systems are usually created with the <cite>nlsys</cite> factory
+function.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>updfcn</strong><span class="classifier">callable</span></dt><dd><p>Function returning the state update function</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">updfcn(t,</span> <span class="pre">x,</span> <span class="pre">u,</span> <span class="pre">params)</span> <span class="pre">-&gt;</span> <span class="pre">array</span></code></p>
+</div></blockquote>
+<p>where <cite>t</cite> is a float representing the current time, <cite>x</cite> is a 1-D
+array with shape (nstates,), <cite>u</cite> is a 1-D array with shape
+(ninputs,), and <cite>params</cite> is a dict containing the values of
+parameters used by the function.</p>
+</dd>
+<dt><strong>outfcn</strong><span class="classifier">callable</span></dt><dd><p>Function returning the output at the given state</p>
+<blockquote>
+<div><p><cite>outfcn(t, x, u, params) -&gt; array</cite></p>
+</div></blockquote>
+<p>where the arguments are the same as for <cite>updfcn</cite>.</p>
+</dd>
+<dt><strong>inputs, outputs, states</strong><span class="classifier">int, list of str or None, optional</span></dt><dd><p>Description of the system inputs, outputs, and states.  See
+<cite>control.nlsys</cite> for more details.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>Parameter values for the systems.  Passed to the evaluation functions
+for the system as default values, overriding internal defaults.</p>
+</dd>
+<dt><strong>dt</strong><span class="classifier">timebase, optional</span></dt><dd><p>The timebase for the system, used to specify whether the system is
+operating in continuous or discrete time.  It can have the
+following values:</p>
+<ul class="simple">
+<li><p><cite>dt</cite> = 0: continuous-time system (default)</p></li>
+<li><p><cite>dt</cite> &gt; 0: discrete-time system with sampling period <cite>dt</cite></p></li>
+<li><p><cite>dt</cite> = True: discrete time with unspecified sampling period</p></li>
+<li><p><cite>dt</cite> = None: no timebase specified</p></li>
+</ul>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>ninputs, noutputs, nstates</strong><span class="classifier">int</span></dt><dd><p>Number of input, output and state variables.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code><span class="classifier">tuple</span></dt><dd><p>2-tuple of I/O system dimension, (noutputs, ninputs).</p>
+</dd>
+<dt><strong>input_labels, output_labels, state_labels</strong><span class="classifier">list of str</span></dt><dd><p>Names for the input, output, and state variables.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.nlsys.nlsys" title="control.nlsys.nlsys"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nlsys</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">InputOutputSystem</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>The <cite>InputOutputSystem</cite> class (and its subclasses) makes use of two
+special methods for implementing much of the work of the class:</p>
+<ul class="simple">
+<li><p>_rhs(t, x, u): compute the right hand side of the differential or
+difference equation for the system.  If not specified, the system
+has no state.</p></li>
+<li><p>_out(t, x, u): compute the output for the current state of the system.
+The default is to return the entire system state.</p></li>
+</ul>
+<dl class="py method">
+<dt class="sig sig-object py" id="control.nlsys.NonlinearIOSystem.dynamics">
+<span class="sig-name descname"><span class="pre">dynamics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#NonlinearIOSystem.dynamics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.NonlinearIOSystem.dynamics" title="Link to this definition">¶</a></dt>
+<dd><p>Dynamics of a differential or difference equation.</p>
+<p>Given time <cite>t</cite>, input <cite>u</cite> and state <cite>x</cite>, returns the value of the
+right hand side of the dynamical system. If the system is a
+continuous-time system, returns the time derivative:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">dx</span><span class="o">/</span><span class="n">dt</span> <span class="o">=</span> <span class="n">updfcn</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">u</span><span class="p">[,</span> <span class="n">params</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>where <cite>updfcn</cite> is the system’s (possibly nonlinear) update function.
+If the system is discrete time, returns the next value of <cite>x</cite>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">x</span><span class="p">[</span><span class="n">t</span><span class="o">+</span><span class="n">dt</span><span class="p">]</span> <span class="o">=</span> <span class="n">updfcn</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">[</span><span class="n">t</span><span class="p">],</span> <span class="n">u</span><span class="p">[</span><span class="n">t</span><span class="p">][,</span> <span class="n">params</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>where <cite>t</cite> is a scalar.</p>
+<p>The inputs <cite>x</cite> and <cite>u</cite> must be of the correct length.  The <cite>params</cite>
+argument is an optional dictionary of parameter values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>t</strong><span class="classifier">float</span></dt><dd><p>Time at which to evaluate.</p>
+</dd>
+<dt><strong>x</strong><span class="classifier">array_like</span></dt><dd><p>Current state.</p>
+</dd>
+<dt><strong>u</strong><span class="classifier">array_like</span></dt><dd><p>Current input.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>System parameter values.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>dx/dt or x[t+dt]</strong><span class="classifier">ndarray</span></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.nlsys.NonlinearIOSystem.feedback">
+<span class="sig-name descname"><span class="pre">feedback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sign</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#NonlinearIOSystem.feedback"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.NonlinearIOSystem.feedback" title="Link to this definition">¶</a></dt>
+<dd><p>Feedback interconnection between two I/O systems.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>other</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>System in the feedback path.</p>
+</dd>
+<dt><strong>sign</strong><span class="classifier">float, optional</span></dt><dd><p>Gain to use in feedback path.  Defaults to -1.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>Parameter values for the overall system.  Passed to the
+evaluation functions for the system as default values,
+overriding defaults for the individual systems.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><cite>NonlinearIOSystem</cite></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.nlsys.NonlinearIOSystem.linearize">
+<span class="sig-name descname"><span class="pre">linearize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u0</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-06</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#NonlinearIOSystem.linearize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.NonlinearIOSystem.linearize" title="Link to this definition">¶</a></dt>
+<dd><p>Linearize an input/output system at a given state and input.</p>
+<p>Return the linearization of an input/output system at a given
+operating point (or state and input value) as a <cite>StateSpace</cite> system.
+See <cite>linearize</cite> for complete documentation.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.nlsys.NonlinearIOSystem.output">
+<span class="sig-name descname"><span class="pre">output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#NonlinearIOSystem.output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.NonlinearIOSystem.output" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the output of the system.</p>
+<p>Given time <cite>t</cite>, input <cite>u</cite> and state <cite>x</cite>, returns the output of the
+system:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">y</span> <span class="o">=</span> <span class="n">outfcn</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">u</span><span class="p">[,</span> <span class="n">params</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>The inputs <cite>x</cite> and <cite>u</cite> must be of the correct length.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>t</strong><span class="classifier">float</span></dt><dd><p>The time at which to evaluate.</p>
+</dd>
+<dt><strong>x</strong><span class="classifier">array_like</span></dt><dd><p>Current state.</p>
+</dd>
+<dt><strong>u</strong><span class="classifier">array_like</span></dt><dd><p>Current input.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>System parameter values.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>y</strong><span class="classifier">ndarray</span></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="control.nlsys.OperatingPoint">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.nlsys.</span></span><span class="sig-name descname"><span class="pre">OperatingPoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_result</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#OperatingPoint"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.OperatingPoint" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Operating point of nonlinear I/O system.</p>
+<p>The OperatingPoint class stores the operating point of a nonlinear
+system, consisting of the state and input vectors for the system.  The
+main use for this class is as the return object for the
+<cite>find_operating_point</cite> function and as an input to the
+<cite>linearize</cite> function.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>states</strong><span class="classifier">array</span></dt><dd><p>State vector at the operating point.</p>
+</dd>
+<dt><strong>inputs</strong><span class="classifier">array</span></dt><dd><p>Input vector at the operating point.</p>
+</dd>
+<dt><strong>outputs</strong><span class="classifier">array, optional</span></dt><dd><p>Output vector at the operating point.</p>
+</dd>
+<dt><strong>result</strong><span class="classifier"><cite>scipy.optimize.OptimizeResult</cite>, optional</span></dt><dd><p>Result from the <cite>scipy.optimize.root</cite> function, if available.</p>
+</dd>
+<dt><strong>return_outputs, return_result</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to True, then when accessed a tuple the output values
+and/or result of the root finding function will be returned.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>In addition to accessing the elements of the operating point as
+attributes, if accessed as a list then the object will return <code class="docutils literal notranslate"><span class="pre">(x0,</span>
+<span class="pre">u0[,</span> <span class="pre">y0,</span> <span class="pre">res])</span></code>, where <cite>y0</cite> and <cite>res</cite> are returned depending on the
+<cite>return_outputs</cite> and <cite>return_result</cite> parameters.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.nlsys.connection_table">
+<span class="sig-prename descclassname"><span class="pre">control.nlsys.</span></span><span class="sig-name descname"><span class="pre">connection_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">column_width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#connection_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.connection_table" title="Link to this definition">¶</a></dt>
+<dd><p>Print table of connections inside interconnected system.</p>
+<p>Intended primarily for <cite>InterconnectedSystem</cite>’s that have been
+connected implicitly using signal names.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InterconnectedSystem</cite></span></dt><dd><p>Interconnected system object.</p>
+</dd>
+<dt><strong>show_names</strong><span class="classifier">bool, optional</span></dt><dd><p>Instead of printing out the system number, print out the name of
+each system. Default is False because system name is not usually
+specified when performing implicit interconnection using
+<cite>interconnect</cite>.</p>
+</dd>
+<dt><strong>column_width</strong><span class="classifier">int, optional</span></dt><dd><p>Character width of printed columns.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">ss</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'u'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'y'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'P'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="p">[</span><span class="mf">.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'e'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'u'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'C'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">L</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">interconnect</span><span class="p">([</span><span class="n">C</span><span class="p">,</span> <span class="n">P</span><span class="p">],</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'e'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">L</span><span class="o">.</span><span class="n">connection_table</span><span class="p">(</span><span class="n">show_names</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="go">signal    | source                  | destination</span>
+<span class="go">--------------------------------------------------------------</span>
+<span class="go">e         | input                   | C</span>
+<span class="go">u         | C                       | P</span>
+<span class="go">y         | P                       | output</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.nlsys.find_eqpt">
+<span class="sig-prename descclassname"><span class="pre">control.nlsys.</span></span><span class="sig-name descname"><span class="pre">find_eqpt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deriv_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_result</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#control.nlsys.find_eqpt" title="Link to this definition">¶</a></dt>
+<dd><p>Find an operating point for an input/output system.</p>
+<p>An operating point for a nonlinear system is a state and input around
+which a nonlinear system operates.  This point is most commonly an
+equilibrium point for the system, but in some cases a non-equilibrium
+operating point can be used.</p>
+<p>This function attempts to find an operating point given a specification
+for the desired inputs, outputs, states, or state updates of the system.</p>
+<p>In its simplest form, <cite>find_operating_point</cite> finds an equilibrium point
+given either the desired input or desired output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">xeq</span><span class="p">,</span> <span class="n">ueq</span> <span class="o">=</span> <span class="n">find_operating_point</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">u0</span><span class="p">)</span>
+<span class="n">xeq</span><span class="p">,</span> <span class="n">ueq</span> <span class="o">=</span> <span class="n">find_operating_point</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">u0</span><span class="p">,</span> <span class="n">y0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The first form finds an equilibrium point for a given input u0 based on
+an initial guess x0.  The second form fixes the desired output values
+and uses x0 and u0 as an initial guess to find the equilibrium point.
+If no equilibrium point can be found, the function returns the
+operating point that minimizes the state update (state derivative for
+continuous-time systems, state difference for discrete-time systems).</p>
+<p>More complex operating points can be found by specifying which states,
+inputs, or outputs should be used in computing the operating point, as
+well as desired values of the states, inputs, outputs, or state
+updates.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>NonlinearIOSystem</cite></span></dt><dd><p>I/O system for which the operating point is sought.</p>
+</dd>
+<dt><strong>initial_state (or x0)</strong><span class="classifier">list of initial state values</span></dt><dd><p>Initial guess for the value of the state near the operating point.</p>
+</dd>
+<dt><strong>inputs (or u0)</strong><span class="classifier">list of input values, optional</span></dt><dd><p>If <cite>y0</cite> is not specified, sets the value of the input.  If <cite>y0</cite> is
+given, provides an initial guess for the value of the input.  Can
+be omitted if the system does not have any inputs.</p>
+</dd>
+<dt><strong>outputs (or y0)</strong><span class="classifier">list of output values, optional</span></dt><dd><p>If specified, sets the desired values of the outputs at the
+operating point.</p>
+</dd>
+<dt><strong>t</strong><span class="classifier">float, optional</span></dt><dd><p>Evaluation time, for time-varying systems.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>Parameter values for the system.  Passed to the evaluation functions
+for the system as default values, overriding internal defaults.</p>
+</dd>
+<dt><strong>input_indices (or iu)</strong><span class="classifier">list of input indices, optional</span></dt><dd><p>If specified, only the inputs with the given indices will be fixed at
+the specified values in solving for an operating point.  All other
+inputs will be varied.  Input indices can be listed in any order.</p>
+</dd>
+<dt><strong>output_indices (or iy)</strong><span class="classifier">list of output indices, optional</span></dt><dd><p>If specified, only the outputs with the given indices will be fixed
+at the specified values in solving for an operating point.  All other
+outputs will be varied.  Output indices can be listed in any order.</p>
+</dd>
+<dt><strong>state_indices (or ix)</strong><span class="classifier">list of state indices, optional</span></dt><dd><p>If specified, states with the given indices will be fixed at the
+specified values in solving for an operating point.  All other
+states will be varied.  State indices can be listed in any order.</p>
+</dd>
+<dt><strong>derivs (or dx0)</strong><span class="classifier">list of update values, optional</span></dt><dd><p>If specified, the value of update map must match the listed value
+instead of the default value for an equilibrium point.</p>
+</dd>
+<dt><strong>deriv_indices (or idx)</strong><span class="classifier">list of state indices, optional</span></dt><dd><p>If specified, state updates with the given indices will have their
+update maps fixed at the values given in <cite>dx0</cite>.  All other update
+values will be ignored in solving for an operating point.  State
+indices can be listed in any order.  By default, all updates will be
+fixed at <cite>dx0</cite> in searching for an operating point.</p>
+</dd>
+<dt><strong>root_method</strong><span class="classifier">str, optional</span></dt><dd><p>Method to find the operating point.  If specified, this parameter
+is passed to the <cite>scipy.optimize.root</cite> function.</p>
+</dd>
+<dt><strong>root_kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Additional keyword arguments to pass <cite>scipy.optimize.root</cite>.</p>
+</dd>
+<dt><strong>return_outputs</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return the value of outputs at the operating point.</p>
+</dd>
+<dt><strong>return_result</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return the <cite>result</cite> option from the
+<cite>scipy.optimize.root</cite> function used to compute the
+operating point.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>op_point</strong><span class="classifier"><cite>OperatingPoint</cite></span></dt><dd><p>The solution represented as an <cite>OperatingPoint</cite> object.  The main
+attributes are <cite>states</cite> and <cite>inputs</cite>, which represent the state and
+input arrays at the operating point.  If accessed as a tuple, returns
+<cite>states</cite>, <cite>inputs</cite>, and optionally <cite>outputs</cite> and <cite>result</cite> based on the
+<cite>return_outputs</cite> and <cite>return_result</cite> parameters.  See <cite>OperatingPoint</cite>
+for a description of other attributes.</p>
+</dd>
+<dt><strong>op_point.states</strong><span class="classifier">array</span></dt><dd><p>State vector at the operating point.</p>
+</dd>
+<dt><strong>op_point.inputs</strong><span class="classifier">array</span></dt><dd><p>Input vector at the operating point.</p>
+</dd>
+<dt><strong>op_point.outputs</strong><span class="classifier">array, optional</span></dt><dd><p>Output vector at the operating point.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>For continuous-time systems, equilibrium points are defined as points
+for which the right hand side of the differential equation is zero:
+<span class="math notranslate nohighlight">\(f(t, x_e, u_e) = 0\)</span>. For discrete-time systems, equilibrium
+points are defined as points for which the right hand side of the
+difference equation returns the current state: <span class="math notranslate nohighlight">\(f(t, x_e, u_e) =
+x_e\)</span>.</p>
+<p>Operating points are found using the <cite>scipy.optimize.root</cite>
+function, which will attempt to find states and inputs that satisfy the
+specified constraints.  If no solution is found and <cite>return_result</cite> is
+False, the returned state and input for the operating point will be
+None.  If <cite>return_result</cite> is True, then the return values from
+<cite>scipy.optimize.root</cite> will be returned (but may not be valid).
+If <cite>root_method</cite> is set to ‘lm’, then the least squares solution (in
+the free variables) will be returned.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.nlsys.find_operating_point">
+<span class="sig-prename descclassname"><span class="pre">control.nlsys.</span></span><span class="sig-name descname"><span class="pre">find_operating_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deriv_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">root_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_result</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#find_operating_point"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.find_operating_point" title="Link to this definition">¶</a></dt>
+<dd><p>Find an operating point for an input/output system.</p>
+<p>An operating point for a nonlinear system is a state and input around
+which a nonlinear system operates.  This point is most commonly an
+equilibrium point for the system, but in some cases a non-equilibrium
+operating point can be used.</p>
+<p>This function attempts to find an operating point given a specification
+for the desired inputs, outputs, states, or state updates of the system.</p>
+<p>In its simplest form, <cite>find_operating_point</cite> finds an equilibrium point
+given either the desired input or desired output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">xeq</span><span class="p">,</span> <span class="n">ueq</span> <span class="o">=</span> <span class="n">find_operating_point</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">u0</span><span class="p">)</span>
+<span class="n">xeq</span><span class="p">,</span> <span class="n">ueq</span> <span class="o">=</span> <span class="n">find_operating_point</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">x0</span><span class="p">,</span> <span class="n">u0</span><span class="p">,</span> <span class="n">y0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The first form finds an equilibrium point for a given input u0 based on
+an initial guess x0.  The second form fixes the desired output values
+and uses x0 and u0 as an initial guess to find the equilibrium point.
+If no equilibrium point can be found, the function returns the
+operating point that minimizes the state update (state derivative for
+continuous-time systems, state difference for discrete-time systems).</p>
+<p>More complex operating points can be found by specifying which states,
+inputs, or outputs should be used in computing the operating point, as
+well as desired values of the states, inputs, outputs, or state
+updates.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>NonlinearIOSystem</cite></span></dt><dd><p>I/O system for which the operating point is sought.</p>
+</dd>
+<dt><strong>initial_state (or x0)</strong><span class="classifier">list of initial state values</span></dt><dd><p>Initial guess for the value of the state near the operating point.</p>
+</dd>
+<dt><strong>inputs (or u0)</strong><span class="classifier">list of input values, optional</span></dt><dd><p>If <cite>y0</cite> is not specified, sets the value of the input.  If <cite>y0</cite> is
+given, provides an initial guess for the value of the input.  Can
+be omitted if the system does not have any inputs.</p>
+</dd>
+<dt><strong>outputs (or y0)</strong><span class="classifier">list of output values, optional</span></dt><dd><p>If specified, sets the desired values of the outputs at the
+operating point.</p>
+</dd>
+<dt><strong>t</strong><span class="classifier">float, optional</span></dt><dd><p>Evaluation time, for time-varying systems.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>Parameter values for the system.  Passed to the evaluation functions
+for the system as default values, overriding internal defaults.</p>
+</dd>
+<dt><strong>input_indices (or iu)</strong><span class="classifier">list of input indices, optional</span></dt><dd><p>If specified, only the inputs with the given indices will be fixed at
+the specified values in solving for an operating point.  All other
+inputs will be varied.  Input indices can be listed in any order.</p>
+</dd>
+<dt><strong>output_indices (or iy)</strong><span class="classifier">list of output indices, optional</span></dt><dd><p>If specified, only the outputs with the given indices will be fixed
+at the specified values in solving for an operating point.  All other
+outputs will be varied.  Output indices can be listed in any order.</p>
+</dd>
+<dt><strong>state_indices (or ix)</strong><span class="classifier">list of state indices, optional</span></dt><dd><p>If specified, states with the given indices will be fixed at the
+specified values in solving for an operating point.  All other
+states will be varied.  State indices can be listed in any order.</p>
+</dd>
+<dt><strong>derivs (or dx0)</strong><span class="classifier">list of update values, optional</span></dt><dd><p>If specified, the value of update map must match the listed value
+instead of the default value for an equilibrium point.</p>
+</dd>
+<dt><strong>deriv_indices (or idx)</strong><span class="classifier">list of state indices, optional</span></dt><dd><p>If specified, state updates with the given indices will have their
+update maps fixed at the values given in <cite>dx0</cite>.  All other update
+values will be ignored in solving for an operating point.  State
+indices can be listed in any order.  By default, all updates will be
+fixed at <cite>dx0</cite> in searching for an operating point.</p>
+</dd>
+<dt><strong>root_method</strong><span class="classifier">str, optional</span></dt><dd><p>Method to find the operating point.  If specified, this parameter
+is passed to the <cite>scipy.optimize.root</cite> function.</p>
+</dd>
+<dt><strong>root_kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Additional keyword arguments to pass <cite>scipy.optimize.root</cite>.</p>
+</dd>
+<dt><strong>return_outputs</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return the value of outputs at the operating point.</p>
+</dd>
+<dt><strong>return_result</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return the <cite>result</cite> option from the
+<cite>scipy.optimize.root</cite> function used to compute the
+operating point.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>op_point</strong><span class="classifier"><cite>OperatingPoint</cite></span></dt><dd><p>The solution represented as an <cite>OperatingPoint</cite> object.  The main
+attributes are <cite>states</cite> and <cite>inputs</cite>, which represent the state and
+input arrays at the operating point.  If accessed as a tuple, returns
+<cite>states</cite>, <cite>inputs</cite>, and optionally <cite>outputs</cite> and <cite>result</cite> based on the
+<cite>return_outputs</cite> and <cite>return_result</cite> parameters.  See <cite>OperatingPoint</cite>
+for a description of other attributes.</p>
+</dd>
+<dt><strong>op_point.states</strong><span class="classifier">array</span></dt><dd><p>State vector at the operating point.</p>
+</dd>
+<dt><strong>op_point.inputs</strong><span class="classifier">array</span></dt><dd><p>Input vector at the operating point.</p>
+</dd>
+<dt><strong>op_point.outputs</strong><span class="classifier">array, optional</span></dt><dd><p>Output vector at the operating point.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>For continuous-time systems, equilibrium points are defined as points
+for which the right hand side of the differential equation is zero:
+<span class="math notranslate nohighlight">\(f(t, x_e, u_e) = 0\)</span>. For discrete-time systems, equilibrium
+points are defined as points for which the right hand side of the
+difference equation returns the current state: <span class="math notranslate nohighlight">\(f(t, x_e, u_e) =
+x_e\)</span>.</p>
+<p>Operating points are found using the <cite>scipy.optimize.root</cite>
+function, which will attempt to find states and inputs that satisfy the
+specified constraints.  If no solution is found and <cite>return_result</cite> is
+False, the returned state and input for the operating point will be
+None.  If <cite>return_result</cite> is True, then the return values from
+<cite>scipy.optimize.root</cite> will be returned (but may not be valid).
+If <cite>root_method</cite> is set to ‘lm’, then the least squares solution (in
+the free variables) will be returned.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.nlsys.input_output_response">
+<span class="sig-prename descclassname"><span class="pre">control.nlsys.</span></span><span class="sig-name descname"><span class="pre">input_output_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignore_errors</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">solve_ivp_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">evaluation_times</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'T'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#input_output_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.input_output_response" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the output response of a system to a given input.</p>
+<p>Simulate a dynamical system with a given input and return its output
+and state values.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>NonlinearIOSystem</cite> or list of <cite>NonlinearIOSystem</cite></span></dt><dd><p>I/O system(s) for which input/output response is simulated.</p>
+</dd>
+<dt><strong>timepts (or T)</strong><span class="classifier">array_like</span></dt><dd><p>Time steps at which the input is defined; values must be evenly spaced.</p>
+</dd>
+<dt><strong>inputs (or U)</strong><span class="classifier">array_like, list, or number, optional</span></dt><dd><p>Input array giving input at each time in <cite>timepts</cite> (default =
+0). If a list is specified, each element in the list will be
+treated as a portion of the input and broadcast (if necessary) to
+match the time vector.</p>
+</dd>
+<dt><strong>initial_state (or X0)</strong><span class="classifier">array_like, list, or number, optional</span></dt><dd><p>Initial condition (default = 0).  If a list is given, each element
+in the list will be flattened and stacked into the initial
+condition.  If a smaller number of elements are given that the
+number of states in the system, the initial condition will be padded
+with zeros.</p>
+</dd>
+<dt><strong>evaluation_times (or t_eval)</strong><span class="classifier">array-list, optional</span></dt><dd><p>List of times at which the time response should be computed.
+Defaults to <cite>timepts</cite>.</p>
+</dd>
+<dt><strong>return_states (or return_x)</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return the state vector when assigning to a tuple.  See
+<cite>forced_response</cite> for more details.  If True, return the values of
+the state at each time Default is False.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>Parameter values for the system.  Passed to the evaluation functions
+for the system as default values, overriding internal defaults.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>If True and if the system has a single output, return the system
+output as a 1D array rather than a 2D array.  If False, return the
+system output as a 2D array even if the system is SISO.  Default
+value set by <cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>response</strong><span class="classifier"><cite>TimeResponseData</cite></span></dt><dd><p>Time response data object representing the input/output response.
+When accessed as a tuple, returns <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">outputs)</span></code> or <code class="docutils literal notranslate"><span class="pre">(time,</span>
+<span class="pre">outputs,</span> <span class="pre">states</span></code> if <cite>return_x</cite> is True.  If the input/output system
+signals are named, these names will be used as labels for the time
+response.  If <cite>sys</cite> is a list of systems, returns a <cite>TimeResponseList</cite>
+object.  Results can be plotted using the <cite>~TimeResponseData.plot</cite>
+method.  See <cite>TimeResponseData</cite> for more detailed information.</p>
+</dd>
+<dt><strong>response.time</strong><span class="classifier">array</span></dt><dd><p>Time values of the output.</p>
+</dd>
+<dt><strong>response.outputs</strong><span class="classifier">array</span></dt><dd><p>Response of the system.  If the system is SISO and <cite>squeeze</cite> is not
+True, the array is 1D (indexed by time).  If the system is not SISO
+or <cite>squeeze</cite> is False, the array is 2D (indexed by output and time).</p>
+</dd>
+<dt><strong>response.states</strong><span class="classifier">array</span></dt><dd><p>Time evolution of the state vector, represented as a 2D array
+indexed by state and time.</p>
+</dd>
+<dt><strong>response.inputs</strong><span class="classifier">array</span></dt><dd><p>Input(s) to the system, indexed by input and time.</p>
+</dd>
+<dt><strong>response.params</strong><span class="classifier">dict</span></dt><dd><p>Parameters values used for the simulation.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>ignore_errors</strong><span class="classifier">bool, optional</span></dt><dd><p>If False (default), errors during computation of the trajectory
+will raise a <cite>RuntimeError</cite> exception.  If True, do not raise
+an exception and instead set <cite>response.success</cite> to False and
+place an error message in <cite>response.message</cite>.</p>
+</dd>
+<dt><strong>solve_ivp_method</strong><span class="classifier">str, optional</span></dt><dd><p>Set the method used by <cite>scipy.integrate.solve_ivp</cite>.  Defaults
+to ‘RK45’.</p>
+</dd>
+<dt><strong>solve_ivp_kwargs</strong><span class="classifier">dict, optional</span></dt><dd><p>Pass additional keywords to <cite>scipy.integrate.solve_ivp</cite>.</p>
+</dd>
+<dt><strong>transpose</strong><span class="classifier">bool, default=False</span></dt><dd><p>If True, transpose all input and output arrays (for backward
+compatibility with MATLAB and <cite>scipy.signal.lsim</cite>).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>TypeError</dt><dd><p>If the system is not an input/output system.</p>
+</dd>
+<dt>ValueError</dt><dd><p>If time step does not match sampling time (for discrete-time systems).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If a smaller number of initial conditions are given than the number of
+states in the system, the initial conditions will be padded with zeros.
+This is often useful for interconnected control systems where the
+process dynamics are the first system and all other components start
+with zero initial condition since this can be specified as [xsys_0, 0].
+A warning is issued if the initial conditions are padded and and the
+final listed initial state is not zero.</p>
+<p>If discontinuous inputs are given, the underlying SciPy numerical
+integration algorithms can sometimes produce erroneous results due to
+the default tolerances that are used.  The <cite>solve_ivp_method</cite> and
+<cite>solve_ivp_keywords</cite> parameters can be used to tune the ODE solver and
+produce better results. In particular, using ‘LSODA’ as the
+<cite>solve_ivp_method</cite>, setting the <cite>rtol</cite> parameter to a smaller value
+(e.g. using <code class="docutils literal notranslate"><span class="pre">solve_ivp_kwargs={'rtol':</span> <span class="pre">1e-4}</span></code>), or setting the
+maximum step size to a smaller value (e.g. <code class="docutils literal notranslate"><span class="pre">solve_ivp_kwargs=</span>
+<span class="pre">{'max_step':</span> <span class="pre">0.01}</span></code>) can provide more accurate results.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.nlsys.interconnect">
+<span class="sig-prename descclassname"><span class="pre">control.nlsys.</span></span><span class="sig-name descname"><span class="pre">interconnect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">syslist</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connections</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inplist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outlist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check_unused</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_unused</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignore_inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ignore_outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warn_duplicate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">debug</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#interconnect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.interconnect" title="Link to this definition">¶</a></dt>
+<dd><p>Interconnect a set of input/output systems.</p>
+<p>This function creates a new system that is an interconnection of a set of
+input/output systems.  If all of the input systems are linear I/O systems
+(type <cite>StateSpace</cite>) then the resulting system will be
+a linear interconnected I/O system (type <cite>LinearICSystem</cite>)
+with the appropriate inputs, outputs, and states.  Otherwise, an
+interconnected I/O system (type <cite>InterconnectedSystem</cite>)
+will be created.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>syslist</strong><span class="classifier">list of <cite>NonlinearIOSystem</cite></span></dt><dd><p>The list of (state-based) input/output systems to be connected.</p>
+</dd>
+<dt><strong>connections</strong><span class="classifier">list of connections, optional</span></dt><dd><p>Description of the internal connections between the subsystems:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">connection1</span><span class="p">,</span> <span class="n">connection2</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Each connection is itself a list that describes an input to one of
+the subsystems.  The entries are of the form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="nb">input</span><span class="o">-</span><span class="n">spec</span><span class="p">,</span> <span class="n">output</span><span class="o">-</span><span class="n">spec1</span><span class="p">,</span> <span class="n">output</span><span class="o">-</span><span class="n">spec2</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The input-spec can be in a number of different forms.  The lowest
+level representation is a tuple of the form <code class="docutils literal notranslate"><span class="pre">(subsys_i,</span> <span class="pre">inp_j)</span></code>
+where <cite>subsys_i</cite> is the index into <cite>syslist</cite> and <cite>inp_j</cite> is the
+index into the input vector for the subsystem.  If the signal index
+is omitted, then all subsystem inputs are used.  If systems and
+signals are given names, then the forms ‘sys.sig’ or (‘sys’, ‘sig’)
+are also recognized.  Finally, for multivariable systems the signal
+index can be given as a list, for example ‘(subsys_i, [inp_j1, …,
+inp_jn])’; or as a slice, for example, ‘sys.sig[i:j]’; or as a base
+name ‘sys.sig’ (which matches ‘sys.sig[i]’).</p>
+<p>Similarly, each output-spec should describe an output signal from
+one of the subsystems.  The lowest level representation is a tuple
+of the form <code class="docutils literal notranslate"><span class="pre">(subsys_i,</span> <span class="pre">out_j,</span> <span class="pre">gain)</span></code>.  The input will be
+constructed by summing the listed outputs after multiplying by the
+gain term.  If the gain term is omitted, it is assumed to be 1.  If
+the subsystem index ‘subsys_i’ is omitted, then all outputs of the
+subsystem are used.  If systems and signals are given names, then
+the form ‘sys.sig’, (‘sys’, ‘sig’) or (‘sys’, ‘sig’, gain) are also
+recognized, and the special form ‘-sys.sig’ can be used to specify
+a signal with gain -1.  Lists, slices, and base names can also be
+used, as long as the number of elements for each output spec
+matches the input spec.</p>
+<p>If omitted, the <cite>interconnect</cite> function will attempt to create the
+interconnection map by connecting all signals with the same base
+names (ignoring the system name).  Specifically, for each input
+signal name in the list of systems, if that signal name corresponds
+to the output signal in any of the systems, it will be connected to
+that input (with a summation across all signals if the output name
+occurs in more than one system).</p>
+<p>The <cite>connections</cite> keyword can also be set to False, which will leave
+the connection map empty and it can be specified instead using the
+low-level <cite>InterconnectedSystem.set_connect_map</cite>
+method.</p>
+</dd>
+<dt><strong>inplist</strong><span class="classifier">list of input connections, optional</span></dt><dd><p>List of connections for how the inputs for the overall system are
+mapped to the subsystem inputs.  The entries for a connection are
+of the form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="nb">input</span><span class="o">-</span><span class="n">spec1</span><span class="p">,</span> <span class="nb">input</span><span class="o">-</span><span class="n">spec2</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>Each system input is added to the input for the listed subsystem.
+If the system input connects to a subsystem with a single input, a
+single input specification can be given (without the inner list).</p>
+<p>If omitted the <cite>input</cite> parameter will be used to identify the list
+of input signals to the overall system.</p>
+</dd>
+<dt><strong>outlist</strong><span class="classifier">list of output connections, optional</span></dt><dd><p>List of connections for how the outputs from the subsystems are
+mapped to overall system outputs.  The entries for a connection are
+of the form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">output</span><span class="o">-</span><span class="n">spec1</span><span class="p">,</span> <span class="n">output</span><span class="o">-</span><span class="n">spec2</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>If an output connection contains more than one signal specification,
+then those signals are added together (multiplying by the any gain
+term) to form the system output.</p>
+<p>If omitted, the output map can be specified using the
+<cite>InterconnectedSystem.set_output_map</cite> method.</p>
+</dd>
+<dt><strong>inputs</strong><span class="classifier">int, list of str or None, optional</span></dt><dd><p>Description of the system inputs.  This can be given as an integer
+count or as a list of strings that name the individual signals.  If
+an integer count is specified, the names of the signal will be of
+the form ‘s[i]’ (where ‘s’ is one of ‘u’, ‘y’, or ‘x’).  If this
+parameter is not given or given as None, the relevant quantity will
+be determined when possible based on other information provided to
+functions using the system.</p>
+</dd>
+<dt><strong>outputs</strong><span class="classifier">int, list of str or None, optional</span></dt><dd><p>Description of the system outputs.  Same format as <cite>inputs</cite>.</p>
+</dd>
+<dt><strong>states</strong><span class="classifier">int, list of str, or None, optional</span></dt><dd><p>Description of the system states.  Same format as <cite>inputs</cite>. The
+default is None, in which case the states will be given names of
+the form ‘&lt;subsys_name&gt;&lt;delim&gt;&lt;state_name&gt;’, for each subsys in
+syslist and each state_name of each subsys, where &lt;delim&gt; is the
+value of <cite>config.defaults[‘iosys.state_name_delim’]</cite>.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>Parameter values for the systems.  Passed to the evaluation functions
+for the system as default values, overriding internal defaults.  If
+not specified, defaults to parameters from subsystems.</p>
+</dd>
+<dt><strong>dt</strong><span class="classifier">timebase, optional</span></dt><dd><p>The timebase for the system, used to specify whether the system is
+operating in continuous or discrete-time.  It can have the following
+values:</p>
+<ul class="simple">
+<li><p><cite>dt</cite> = 0: continuous-time system (default)</p></li>
+<li><p><cite>dt</cite> &gt; 0`: discrete-time system with sampling period <cite>dt</cite></p></li>
+<li><p><cite>dt</cite> = True: discrete time with unspecified sampling period</p></li>
+<li><p><cite>dt</cite> = None: no timebase specified</p></li>
+</ul>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name (used for specifying signals). If unspecified, a generic
+name ‘sys[id]’ is generated with a unique integer id.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InterconnectedSystem</cite></span></dt><dd><p><cite>NonlinearIOSystem</cite> consisting of the interconnected subsystems.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>input_prefix, output_prefix, state_prefix</strong><span class="classifier">string, optional</span></dt><dd><p>Set the prefix for input, output, and state signals.  Defaults =
+‘u’, ‘y’, ‘x’.</p>
+</dd>
+<dt><strong>check_unused</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, check for unused sub-system signals.  This check is
+not done if connections is False, and neither input nor output
+mappings are specified.</p>
+</dd>
+<dt><strong>add_unused</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, subsystem signals that are not connected to other components
+are added as inputs and outputs of the interconnected system.</p>
+</dd>
+<dt><strong>ignore_inputs</strong><span class="classifier">list of input-spec, optional</span></dt><dd><p>A list of sub-system inputs known not to be connected.  This is
+<em>only</em> used in checking for unused signals, and does not
+disable use of the input.</p>
+<p>Besides the usual input-spec forms (see <cite>connections</cite>), an
+input-spec can be just the signal base name, in which case all
+signals from all sub-systems with that base name are
+considered ignored.</p>
+</dd>
+<dt><strong>ignore_outputs</strong><span class="classifier">list of output-spec, optional</span></dt><dd><p>A list of sub-system outputs known not to be connected.  This
+is <em>only</em> used in checking for unused signals, and does not
+disable use of the output.</p>
+<p>Besides the usual output-spec forms (see <cite>connections</cite>), an
+output-spec can be just the signal base name, in which all
+outputs from all sub-systems with that base name are
+considered ignored.</p>
+</dd>
+<dt><strong>warn_duplicate</strong><span class="classifier">None, True, or False, optional</span></dt><dd><p>Control how warnings are generated if duplicate objects or names are
+detected.  In None (default), then warnings are generated for
+systems that have non-generic names.  If False, warnings are not
+generated and if True then warnings are always generated.</p>
+</dd>
+<dt><strong>debug</strong><span class="classifier">bool, default=False</span></dt><dd><p>Print out information about how signals are being processed that
+may be useful in understanding why something is not working.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If a system is duplicated in the list of systems to be connected,
+a warning is generated and a copy of the system is created with the
+name of the new system determined by adding the prefix and suffix
+strings in <cite>config.defaults[‘iosys.duplicate_system_name_prefix’]</cite>
+and <cite>config.defaults[‘iosys.duplicate_system_name_suffix’]</cite>, with the
+default being to add the suffix ‘$copy’ to the system name.</p>
+<p>In addition to explicit lists of system signals, it is possible to
+lists vectors of signals, using one of the following forms:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">(</span><span class="n">subsys</span><span class="p">,</span> <span class="p">[</span><span class="n">i1</span><span class="p">,</span> <span class="o">...</span><span class="p">,</span> <span class="n">iN</span><span class="p">],</span> <span class="n">gain</span><span class="p">)</span>   <span class="c1"># signals with indices i1, ..., in</span>
+<span class="s1">'sysname.signal[i:j]'</span>           <span class="c1"># range of signal names, i through j-1</span>
+<span class="s1">'sysname.signal[:]'</span>             <span class="c1"># all signals with given prefix</span>
+</pre></div>
+</div>
+<p>While in many Python functions tuples can be used in place of lists,
+for the interconnect() function the only use of tuples should be in the
+specification of an input- or output-signal via the tuple notation
+<code class="docutils literal notranslate"><span class="pre">(subsys_i,</span> <span class="pre">signal_j,</span> <span class="pre">gain)</span></code> (where <cite>gain</cite> is optional).  If you get an
+unexpected error message about a specification being of the wrong type
+or not being found, check to make sure you are not using a tuple where
+you should be using a list.</p>
+<p>In addition to its use for general nonlinear I/O systems, the
+<cite>interconnect</cite> function allows linear systems to be
+interconnected using named signals (compared with the
+legacy <cite>connect</cite> function, which uses signal indices) and to be
+treated as both a <cite>StateSpace</cite> system as well as an
+<cite>InputOutputSystem</cite>.</p>
+<p>The <cite>input</cite> and <cite>output</cite> keywords can be used instead of <cite>inputs</cite> and
+<cite>outputs</cite>, for more natural naming of SISO systems.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">rss</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strictly_proper</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'P'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">rss</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s1">'C'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">interconnect</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">C</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="n">connections</span><span class="o">=</span><span class="p">[</span>
+<span class="gp">... </span>        <span class="p">[</span><span class="s1">'P.u[0]'</span><span class="p">,</span> <span class="s1">'C.y[0]'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'P.u[1]'</span><span class="p">,</span> <span class="s1">'C.y[1]'</span><span class="p">],</span>
+<span class="gp">... </span>        <span class="p">[</span><span class="s1">'C.u[0]'</span><span class="p">,</span> <span class="s1">'-P.y[0]'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'C.u[1]'</span><span class="p">,</span> <span class="s1">'-P.y[1]'</span><span class="p">]],</span>
+<span class="gp">... </span>    <span class="n">inplist</span><span class="o">=</span><span class="p">[</span><span class="s1">'C.u[0]'</span><span class="p">,</span> <span class="s1">'C.u[1]'</span><span class="p">],</span>
+<span class="gp">... </span>    <span class="n">outlist</span><span class="o">=</span><span class="p">[</span><span class="s1">'P.y[0]'</span><span class="p">,</span> <span class="s1">'P.y[1]'</span><span class="p">],</span>
+<span class="gp">... </span><span class="p">)</span>
+</pre></div>
+</div>
+<p>This expression can be simplified using either slice notation or
+just signal basenames:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">T</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">interconnect</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">C</span><span class="p">],</span> <span class="n">connections</span><span class="o">=</span><span class="p">[[</span><span class="s1">'P.u[:]'</span><span class="p">,</span> <span class="s1">'C.y[:]'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'C.u'</span><span class="p">,</span> <span class="s1">'-P.y'</span><span class="p">]],</span>
+<span class="gp">... </span>    <span class="n">inplist</span><span class="o">=</span><span class="s1">'C.u'</span><span class="p">,</span> <span class="n">outlist</span><span class="o">=</span><span class="s1">'P.y[:]'</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>or further simplified by omitting the input and output signal
+specifications (since all inputs and outputs are used):</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">T</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">interconnect</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="p">[</span><span class="n">P</span><span class="p">,</span> <span class="n">C</span><span class="p">],</span> <span class="n">connections</span><span class="o">=</span><span class="p">[[</span><span class="s1">'P'</span><span class="p">,</span> <span class="s1">'C'</span><span class="p">],</span> <span class="p">[</span><span class="s1">'C'</span><span class="p">,</span> <span class="s1">'-P'</span><span class="p">]],</span>
+<span class="gp">... </span>    <span class="n">inplist</span><span class="o">=</span><span class="p">[</span><span class="s1">'C'</span><span class="p">],</span> <span class="n">outlist</span><span class="o">=</span><span class="p">[</span><span class="s1">'P'</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>A feedback system can also be constructed using the
+<cite>summing_junction</cite> function and the ability to
+automatically interconnect signals with the same names:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'u'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'e'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'u'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sumblk</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">summing_junction</span><span class="p">(</span><span class="n">inputs</span><span class="o">=</span><span class="p">[</span><span class="s1">'r'</span><span class="p">,</span> <span class="s1">'-y'</span><span class="p">],</span> <span class="n">output</span><span class="o">=</span><span class="s1">'e'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">interconnect</span><span class="p">([</span><span class="n">P</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">sumblk</span><span class="p">],</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'y'</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.nlsys.linearize">
+<span class="sig-prename descclassname"><span class="pre">control.nlsys.</span></span><span class="sig-name descname"><span class="pre">linearize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xeq</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ueq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">t</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kw</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#linearize"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.linearize" title="Link to this definition">¶</a></dt>
+<dd><p>Linearize an input/output system at a given state and input.</p>
+<p>Compute the linearization of an I/O system at an operating point (state
+and input) and returns a <cite>StateSpace</cite> object.  The
+operating point need not be an equilibrium point.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>The system to be linearized.</p>
+</dd>
+<dt><strong>xeq</strong><span class="classifier">array or <cite>OperatingPoint</cite></span></dt><dd><p>The state or operating point at which the linearization will be
+evaluated (does not need to be an equilibrium state).</p>
+</dd>
+<dt><strong>ueq</strong><span class="classifier">array, optional</span></dt><dd><p>The input at which the linearization will be evaluated (does not need
+to correspond to an equilibrium state).  Can be omitted if <cite>xeq</cite> is
+an <cite>OperatingPoint</cite>.  Defaults to 0.</p>
+</dd>
+<dt><strong>t</strong><span class="classifier">float, optional</span></dt><dd><p>The time at which the linearization will be computed (for time-varying
+systems).</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>Parameter values for the systems.  Passed to the evaluation functions
+for the system as default values, overriding internal defaults.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>Set the name of the linearized system.  If not specified and
+if <cite>copy_names</cite> is False, a generic name ‘sys[id]’ is generated
+with a unique integer id.  If <cite>copy_names</cite> is True, the new system
+name is determined by adding the prefix and suffix strings in
+<cite>config.defaults[‘iosys.linearized_system_name_prefix’]</cite> and
+<cite>config.defaults[‘iosys.linearized_system_name_suffix’]</cite>, with the
+default being to add the suffix ‘$linearized’.</p>
+</dd>
+<dt><strong>copy_names</strong><span class="classifier">bool, Optional</span></dt><dd><p>If True, Copy the names of the input signals, output signals, and
+states to the linearized system.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>ss_sys</strong><span class="classifier"><cite>StateSpace</cite></span></dt><dd><p>The linearization of the system, as a <cite>StateSpace</cite>
+object.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inputs</strong><span class="classifier">int, list of str or None, optional</span></dt><dd><p>Description of the system inputs.  If not specified, the original
+system inputs are used.  See <cite>InputOutputSystem</cite> for more
+information.</p>
+</dd>
+<dt><strong>outputs</strong><span class="classifier">int, list of str or None, optional</span></dt><dd><p>Description of the system outputs.  Same format as <cite>inputs</cite>.</p>
+</dd>
+<dt><strong>states</strong><span class="classifier">int, list of str, or None, optional</span></dt><dd><p>Description of the system states.  Same format as <cite>inputs</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.nlsys.nlsys">
+<span class="sig-prename descclassname"><span class="pre">control.nlsys.</span></span><span class="sig-name descname"><span class="pre">nlsys</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">updfcn</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outfcn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/nlsys.html#nlsys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.nlsys.nlsys" title="Link to this definition">¶</a></dt>
+<dd><p>Create a nonlinear input/output system.</p>
+<p>Creates an <cite>InputOutputSystem</cite> for a nonlinear system by specifying a
+state update function and an output function.  The new system can be a
+continuous or discrete-time system.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>updfcn</strong><span class="classifier">callable (or <cite>StateSpace</cite>)</span></dt><dd><p>Function returning the state update function</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">updfcn(t,</span> <span class="pre">x,</span> <span class="pre">u,</span> <span class="pre">params)</span> <span class="pre">-&gt;</span> <span class="pre">array</span></code></p>
+</div></blockquote>
+<p>where <cite>x</cite> is a 1-D array with shape (nstates,), <cite>u</cite> is a 1-D array
+with shape (ninputs,), <cite>t</cite> is a float representing the current
+time, and <cite>params</cite> is a dict containing the values of parameters
+used by the function.</p>
+<p>If a <cite>StateSpace</cite> system is passed as the update function,
+then a nonlinear I/O system is created that implements the linear
+dynamics of the state space system.</p>
+</dd>
+<dt><strong>outfcn</strong><span class="classifier">callable</span></dt><dd><p>Function returning the output at the given state</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">outfcn(t,</span> <span class="pre">x,</span> <span class="pre">u,</span> <span class="pre">params)</span> <span class="pre">-&gt;</span> <span class="pre">array</span></code></p>
+</div></blockquote>
+<p>where the arguments are the same as for <cite>updfcn</cite>.</p>
+</dd>
+<dt><strong>inputs</strong><span class="classifier">int, list of str or None, optional</span></dt><dd><p>Description of the system inputs.  This can be given as an integer
+count or as a list of strings that name the individual signals.
+If an integer count is specified, the names of the signal will be
+of the form ‘s[i]’ (where ‘s’ is one of ‘u’, ‘y’, or ‘x’).  If
+this parameter is not given or given as None, the relevant
+quantity will be determined when possible based on other
+information provided to functions using the system.</p>
+</dd>
+<dt><strong>outputs</strong><span class="classifier">int, list of str or None, optional</span></dt><dd><p>Description of the system outputs.  Same format as <cite>inputs</cite>.</p>
+</dd>
+<dt><strong>states</strong><span class="classifier">int, list of str, or None, optional</span></dt><dd><p>Description of the system states.  Same format as <cite>inputs</cite>.</p>
+</dd>
+<dt><strong>dt</strong><span class="classifier">timebase, optional</span></dt><dd><p>The timebase for the system, used to specify whether the system is
+operating in continuous or discrete time.  It can have the
+following values:</p>
+<ul class="simple">
+<li><p><cite>dt</cite> = 0: continuous-time system (default)</p></li>
+<li><p><cite>dt</cite> &gt; 0: discrete-time system with sampling period <cite>dt</cite></p></li>
+<li><p><cite>dt</cite> = True: discrete time with unspecified sampling period</p></li>
+<li><p><cite>dt</cite> = None: no timebase specified</p></li>
+</ul>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name (used for specifying signals). If unspecified, a
+generic name ‘sys[id]’ is generated with a unique integer id.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>Parameter values for the system.  Passed to the evaluation functions
+for the system as default values, overriding internal defaults.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>NonlinearIOSystem</cite></span></dt><dd><p>Nonlinear input/output system.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>input_prefix, output_prefix, state_prefix</strong><span class="classifier">string, optional</span></dt><dd><p>Set the prefix for input, output, and state signals.  Defaults =
+‘u’, ‘y’, ‘x’.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">ss</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">tf</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">kincar_update</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">l</span> <span class="o">=</span> <span class="n">params</span><span class="p">[</span><span class="s1">'l'</span><span class="p">]</span>              <span class="c1"># wheelbase</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+<span class="gp">... </span>        <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">*</span> <span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>     <span class="c1"># x velocity</span>
+<span class="gp">... </span>        <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">*</span> <span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>     <span class="c1"># y velocity</span>
+<span class="gp">... </span>        <span class="n">np</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">u</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">*</span> <span class="n">u</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">/</span> <span class="n">l</span>  <span class="c1"># angular velocity</span>
+<span class="gp">... </span>    <span class="p">])</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">def</span><span class="w"> </span><span class="nf">kincar_output</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">u</span><span class="p">,</span> <span class="n">params</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="k">return</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span>  <span class="c1"># x, y position</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kincar</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">nlsys</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">kincar_update</span><span class="p">,</span> <span class="n">kincar_output</span><span class="p">,</span> <span class="n">states</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="gp">... </span>    <span class="n">params</span><span class="o">=</span><span class="p">{</span><span class="s1">'l'</span><span class="p">:</span> <span class="mi">1</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt;</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">timepts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">response</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">input_output_response</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">kincar</span><span class="p">,</span> <span class="n">timepts</span><span class="p">,</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mf">0.05</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">timepts</span><span class="p">)])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="control.optimal.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">control.optimal module</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="control.nichols.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">control.nichols module</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">control.nlsys module</a><ul>
+<li><a class="reference internal" href="#control.nlsys.InterconnectedSystem"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem</span></code></a><ul>
+<li><a class="reference internal" href="#control.nlsys.InterconnectedSystem.check_unused_signals"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.check_unused_signals()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.InterconnectedSystem.connection_table"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.connection_table()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.InterconnectedSystem.set_connect_map"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.set_connect_map()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.InterconnectedSystem.set_input_map"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.set_input_map()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.InterconnectedSystem.set_output_map"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.set_output_map()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.InterconnectedSystem.unused_signals"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.unused_signals()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.nlsys.NonlinearIOSystem"><code class="docutils literal notranslate"><span class="pre">NonlinearIOSystem</span></code></a><ul>
+<li><a class="reference internal" href="#control.nlsys.NonlinearIOSystem.dynamics"><code class="docutils literal notranslate"><span class="pre">NonlinearIOSystem.dynamics()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.NonlinearIOSystem.feedback"><code class="docutils literal notranslate"><span class="pre">NonlinearIOSystem.feedback()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.NonlinearIOSystem.linearize"><code class="docutils literal notranslate"><span class="pre">NonlinearIOSystem.linearize()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.NonlinearIOSystem.output"><code class="docutils literal notranslate"><span class="pre">NonlinearIOSystem.output()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.nlsys.OperatingPoint"><code class="docutils literal notranslate"><span class="pre">OperatingPoint</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.connection_table"><code class="docutils literal notranslate"><span class="pre">connection_table()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.find_eqpt"><code class="docutils literal notranslate"><span class="pre">find_eqpt()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.find_operating_point"><code class="docutils literal notranslate"><span class="pre">find_operating_point()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.input_output_response"><code class="docutils literal notranslate"><span class="pre">input_output_response()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.interconnect"><code class="docutils literal notranslate"><span class="pre">interconnect()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.linearize"><code class="docutils literal notranslate"><span class="pre">linearize()</span></code></a></li>
+<li><a class="reference internal" href="#control.nlsys.nlsys"><code class="docutils literal notranslate"><span class="pre">nlsys()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=b36d651a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

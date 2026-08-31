@@ -1,0 +1,16 @@
+<map id="Eigen::internal::packet_traits&lt; std::complex&lt; float &gt; &gt;" name="Eigen::internal::packet_traits&lt; std::complex&lt; float &gt; &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="412,48,563,107"/>
+<area shape="rect" id="Node000002" href="$struct_eigen_1_1internal_1_1default__packet__traits.html" title=" " alt="" coords="5,56,157,99"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,107,135,125,179,137,232,145,288,147,344,144,396,136,439,123,469,108,474,106,441,128,397,141,345,149,288,152,231,150,178,142,133,130,101,112"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="110,104,143,115,185,122,282,129,381,123,422,115,459,107,454,108,424,121,381,128,282,134,184,128,142,120,110,109"/>
+<area shape="poly" id="edge3_Node000001_Node000002" title=" " alt="" coords="134,100,197,108,269,111,344,109,414,105,409,107,345,115,269,116,196,113,135,105"/>
+<area shape="poly" id="edge4_Node000001_Node000002" title=" " alt="" coords="171,90,293,93,414,91,409,93,293,98,172,95"/>
+<area shape="poly" id="edge7_Node000001_Node000002" title=" " alt="" coords="171,75,413,75,410,80,172,80"/>
+<area shape="poly" id="edge8_Node000001_Node000002" title=" " alt="" coords="171,60,293,57,414,62,409,64,293,62,172,65"/>
+<area shape="poly" id="edge9_Node000001_Node000002" title=" " alt="" coords="134,50,196,42,269,39,345,40,414,48,409,50,344,46,269,44,197,47,136,55"/>
+<area shape="poly" id="edge10_Node000001_Node000002" title=" " alt="" coords="108,46,142,35,184,27,282,21,381,27,424,34,459,47,454,48,422,39,381,32,282,26,185,32,143,40,112,51"/>
+<area shape="poly" id="edge11_Node000001_Node000002" title=" " alt="" coords="99,43,133,25,178,12,231,5,288,3,345,6,397,14,441,27,474,48,468,48,439,32,396,19,344,11,288,8,232,10,179,18,135,30,103,47"/>
+<area shape="rect" id="Node000003" href="$struct_eigen_1_1internal_1_1generic__complex__packet__traits.html" title=" " alt="" coords="205,211,364,253"/>
+<area shape="poly" id="edge6_Node000003_Node000002" title=" " alt="" coords="113,107,156,149,206,190,238,210,232,210,203,194,152,153,111,112"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="346,201,362,190,414,148,457,108,462,106,418,152,366,194,348,206"/>
+</map>

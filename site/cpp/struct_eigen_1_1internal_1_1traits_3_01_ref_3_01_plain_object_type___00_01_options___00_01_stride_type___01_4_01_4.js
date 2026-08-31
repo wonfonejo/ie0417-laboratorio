@@ -1,0 +1,6 @@
+var struct_eigen_1_1internal_1_1traits_3_01_ref_3_01_plain_object_type___00_01_options___00_01_stride_type___01_4_01_4 =
+[
+    [ "match", "struct_eigen_1_1internal_1_1traits_3_01_ref_3_01_plain_object_type___00_01_options___00_01_stride_type___01_4_01_4_1_1match.html", "struct_eigen_1_1internal_1_1traits_3_01_ref_3_01_plain_object_type___00_01_options___00_01_stride_type___01_4_01_4_1_1match" ],
+    [ "PlainObjectType", "struct_eigen_1_1internal_1_1traits_3_01_ref_3_01_plain_object_type___00_01_options___00_01_stride_type___01_4_01_4.html#a71d854f63d72c29bebc903440e0ece7a", null ],
+    [ "StrideType", "struct_eigen_1_1internal_1_1traits_3_01_ref_3_01_plain_object_type___00_01_options___00_01_stride_type___01_4_01_4.html#a03e3df49641943c1d59c50a895e18aab", null ]
+];

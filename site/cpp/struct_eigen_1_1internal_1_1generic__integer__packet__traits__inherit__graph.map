@@ -1,0 +1,9 @@
+<map id="Eigen::internal::generic_integer_packet_traits" name="Eigen::internal::generic_integer_packet_traits">
+<area shape="rect" id="Node000001" title=" " alt="" coords="205,39,359,81"/>
+<area shape="rect" id="Node000003" href="$struct_eigen_1_1internal_1_1packet__traits_3_01int32__t_01_4.html" title=" " alt="" coords="407,5,558,48"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="374,42,409,39,404,40,375,47"/>
+<area shape="rect" id="Node000004" href="$struct_eigen_1_1internal_1_1packet__traits_3_01int64__t_01_4.html" title=" " alt="" coords="407,72,558,115"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="374,73,409,81,404,81,374,78"/>
+<area shape="rect" id="Node000002" href="$struct_eigen_1_1internal_1_1default__packet__traits.html" title=" " alt="" coords="5,39,157,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,57,207,59,202,61,173,63"/>
+</map>

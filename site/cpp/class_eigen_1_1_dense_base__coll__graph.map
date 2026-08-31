@@ -1,0 +1,15 @@
+<map id="Eigen::DenseBase&lt; Derived &gt;" name="Eigen::DenseBase&lt; Derived &gt;">
+<area shape="rect" id="Node000001" title="Base class for all dense matrices, vectors, and arrays." alt="" coords="787,124,986,151"/>
+<area shape="rect" id="Node000002" href="$class_eigen_1_1_dense_coeffs_base.html" title=" " alt="" coords="346,67,542,125"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="557,104,789,127,784,129,558,109"/>
+<area shape="rect" id="Node000003" href="$class_eigen_1_1_cwise_nullary_op.html" title=" " alt="" coords="349,149,539,208"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="554,170,763,152,794,151,789,152,763,157,555,175"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="35,5,214,96"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="229,89,371,148,366,150,228,95"/>
+<area shape="rect" id="Node000005" href="$class_eigen_1_1internal_1_1no__assignment__operator.html" title=" " alt="" coords="50,120,199,163"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="214,149,350,166,346,169,215,154"/>
+<area shape="rect" id="Node000006" href="$class_eigen_1_1internal_1_1variable__if__dynamic.html" title=" " alt="" coords="5,187,244,245"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="258,198,321,191,351,189,346,191,322,196,260,203"/>
+<area shape="rect" id="Node000007" href="$class_eigen_1_1internal_1_1variable__if__dynamic.html" title=" " alt="" coords="9,269,240,328"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="225,261,243,255,321,227,371,209,376,208,323,232,245,260,227,266"/>
+</map>

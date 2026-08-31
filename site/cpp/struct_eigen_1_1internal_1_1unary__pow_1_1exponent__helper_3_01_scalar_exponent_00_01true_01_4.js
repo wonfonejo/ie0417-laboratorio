@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1unary__pow_1_1exponent__helper_3_01_scalar_exponent_00_01true_01_4 =
+[
+    [ "safe_abs_type", "struct_eigen_1_1internal_1_1unary__pow_1_1exponent__helper_3_01_scalar_exponent_00_01true_01_4.html#a8fad1d018bbf6b2881ad5f073407d850", null ]
+];

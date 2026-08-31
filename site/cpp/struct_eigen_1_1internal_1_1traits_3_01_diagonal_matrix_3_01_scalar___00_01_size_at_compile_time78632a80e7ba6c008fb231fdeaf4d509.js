@@ -1,0 +1,5 @@
+var struct_eigen_1_1internal_1_1traits_3_01_diagonal_matrix_3_01_scalar___00_01_size_at_compile_time78632a80e7ba6c008fb231fdeaf4d509 =
+[
+    [ "DiagonalVectorType", "struct_eigen_1_1internal_1_1traits_3_01_diagonal_matrix_3_01_scalar___00_01_size_at_compile_time78632a80e7ba6c008fb231fdeaf4d509.html#aa52b910223b8f82a215e32afbea2a57f", null ],
+    [ "StorageKind", "struct_eigen_1_1internal_1_1traits_3_01_diagonal_matrix_3_01_scalar___00_01_size_at_compile_time78632a80e7ba6c008fb231fdeaf4d509.html#a56989c9ff4b185351b96646393e9257b", null ]
+];

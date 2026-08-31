@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1squared__norm__impl_3_01_derived_00_01_scalar_00_01std_1_1enable__if5e49663242d77cd4e0f168f85aaafd59 =
+[
+    [ "Real", "struct_eigen_1_1internal_1_1squared__norm__impl_3_01_derived_00_01_scalar_00_01std_1_1enable__if5e49663242d77cd4e0f168f85aaafd59.html#a212f615254a1b11ff7505b50ac6da5b0", null ]
+];

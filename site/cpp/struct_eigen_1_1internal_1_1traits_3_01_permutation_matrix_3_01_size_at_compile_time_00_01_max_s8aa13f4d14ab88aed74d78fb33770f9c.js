@@ -1,0 +1,7 @@
+var struct_eigen_1_1internal_1_1traits_3_01_permutation_matrix_3_01_size_at_compile_time_00_01_max_s8aa13f4d14ab88aed74d78fb33770f9c =
+[
+    [ "IndicesType", "struct_eigen_1_1internal_1_1traits_3_01_permutation_matrix_3_01_size_at_compile_time_00_01_max_s8aa13f4d14ab88aed74d78fb33770f9c.html#ad80d9df85152454e5a2d7593c75ee911", null ],
+    [ "Scalar", "struct_eigen_1_1internal_1_1traits_3_01_permutation_matrix_3_01_size_at_compile_time_00_01_max_s8aa13f4d14ab88aed74d78fb33770f9c.html#a2c8310f1c0d9987adc5b5d40cb031f3e", null ],
+    [ "StorageIndex", "struct_eigen_1_1internal_1_1traits_3_01_permutation_matrix_3_01_size_at_compile_time_00_01_max_s8aa13f4d14ab88aed74d78fb33770f9c.html#a129e7c6f73e6f4e3c8867381114c5130", null ],
+    [ "StorageKind", "struct_eigen_1_1internal_1_1traits_3_01_permutation_matrix_3_01_size_at_compile_time_00_01_max_s8aa13f4d14ab88aed74d78fb33770f9c.html#afa57588373b4086678c33be49b062908", null ]
+];

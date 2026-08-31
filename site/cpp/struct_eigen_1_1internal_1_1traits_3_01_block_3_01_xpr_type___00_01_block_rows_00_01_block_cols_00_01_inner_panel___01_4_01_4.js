@@ -1,0 +1,8 @@
+var struct_eigen_1_1internal_1_1traits_3_01_block_3_01_xpr_type___00_01_block_rows_00_01_block_cols_00_01_inner_panel___01_4_01_4 =
+[
+    [ "Scalar", "struct_eigen_1_1internal_1_1traits_3_01_block_3_01_xpr_type___00_01_block_rows_00_01_block_cols_00_01_inner_panel___01_4_01_4.html#a3d320839866266be7e2c3aa3fdc100cb", null ],
+    [ "StorageKind", "struct_eigen_1_1internal_1_1traits_3_01_block_3_01_xpr_type___00_01_block_rows_00_01_block_cols_00_01_inner_panel___01_4_01_4.html#a4b09ee35c022a50d9acdafa69d4c9bb2", null ],
+    [ "XprKind", "struct_eigen_1_1internal_1_1traits_3_01_block_3_01_xpr_type___00_01_block_rows_00_01_block_cols_00_01_inner_panel___01_4_01_4.html#a5fe2ab62332595bc37305d17adec0a52", null ],
+    [ "XprTypeNested", "struct_eigen_1_1internal_1_1traits_3_01_block_3_01_xpr_type___00_01_block_rows_00_01_block_cols_00_01_inner_panel___01_4_01_4.html#a295066f940ef9857d5c1f682b435910b", null ],
+    [ "XprTypeNested_", "struct_eigen_1_1internal_1_1traits_3_01_block_3_01_xpr_type___00_01_block_rows_00_01_block_cols_00_01_inner_panel___01_4_01_4.html#a9327ac8c241876f6386430f2efa443f2", null ]
+];

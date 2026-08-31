@@ -1,0 +1,15 @@
+<map id="Eigen::CwiseTernaryOp&lt; TernaryOp, Arg1Type, Arg2Type, Arg3Type &gt;" name="Eigen::CwiseTernaryOp&lt; TernaryOp, Arg1Type, Arg2Type, Arg3Type &gt;">
+<area shape="rect" id="Node000001" title="Generic expression where a coefficient&#45;wise ternary operator is applied to three expressions." alt="" coords="579,163,739,221"/>
+<area shape="rect" id="Node000002" href="$class_eigen_1_1_cwise_ternary_op_impl.html" title=" " alt="" coords="253,5,480,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,85,482,90,611,162,605,163,479,94,471,90"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,5,204,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="219,40,255,41,250,44,221,45"/>
+<area shape="rect" id="Node000004" href="$class_eigen_1_1internal_1_1no__assignment__operator.html" title=" " alt="" coords="292,104,441,147"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="457,139,556,160,582,169,576,169,555,165,457,144"/>
+<area shape="rect" id="Node000005" href="$struct_eigen_1_1internal_1_1ref__selector.html" title=" " alt="" coords="290,171,443,213"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="458,189,582,191,577,193,459,195"/>
+<area shape="rect" id="Node000006" href="$struct_eigen_1_1internal_1_1ref__selector.html" title=" " alt="" coords="290,237,443,280"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="457,240,555,219,576,216,582,215,556,224,459,245"/>
+<area shape="rect" id="Node000007" href="$struct_eigen_1_1internal_1_1ref__selector.html" title=" " alt="" coords="290,304,443,347"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="457,299,506,281,554,259,616,223,621,221,557,264,508,286,458,304"/>
+</map>

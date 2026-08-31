@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1gemm__pack__rhs_3_01bfloat16_00_01_index_00_01_data_mapper_00_01nr_088d2ebdd27042b2902a08f6e391c5890 =
+[
+    [ "operator()", "struct_eigen_1_1internal_1_1gemm__pack__rhs_3_01bfloat16_00_01_index_00_01_data_mapper_00_01nr_088d2ebdd27042b2902a08f6e391c5890.html#adcf47dc8a6b354687cfb66895d3f86fd", null ]
+];

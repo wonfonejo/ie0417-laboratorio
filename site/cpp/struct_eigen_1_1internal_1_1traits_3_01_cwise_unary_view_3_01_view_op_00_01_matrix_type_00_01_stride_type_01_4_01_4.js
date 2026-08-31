@@ -1,0 +1,7 @@
+var struct_eigen_1_1internal_1_1traits_3_01_cwise_unary_view_3_01_view_op_00_01_matrix_type_00_01_stride_type_01_4_01_4 =
+[
+    [ "MatrixTypeNested", "struct_eigen_1_1internal_1_1traits_3_01_cwise_unary_view_3_01_view_op_00_01_matrix_type_00_01_stride_type_01_4_01_4.html#a1c6c12354744e58df89f8e490444fc4d", null ],
+    [ "MatrixTypeNested_", "struct_eigen_1_1internal_1_1traits_3_01_cwise_unary_view_3_01_view_op_00_01_matrix_type_00_01_stride_type_01_4_01_4.html#ae0f3a6d73f1476a985743d782311ad23", null ],
+    [ "Scalar", "struct_eigen_1_1internal_1_1traits_3_01_cwise_unary_view_3_01_view_op_00_01_matrix_type_00_01_stride_type_01_4_01_4.html#a1be025bf4ea0d12bee45bf2cd22286ab", null ],
+    [ "ScalarRef", "struct_eigen_1_1internal_1_1traits_3_01_cwise_unary_view_3_01_view_op_00_01_matrix_type_00_01_stride_type_01_4_01_4.html#a38a7bfcafb79db0d85b50479ac8c452f", null ]
+];

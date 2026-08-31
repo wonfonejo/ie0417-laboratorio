@@ -1,0 +1,155 @@
+\documentclass{article}
+\usepackage{iftex}
+\usepackage{ifthen}
+\usepackage{epsfig}
+\usepackage[utf8]{inputenc}
+\usepackage{xcolor}
+\ifPDFTeX
+\usepackage{newunicodechar}
+  \makeatletter
+    \def\doxynewunicodechar#1#2{%
+    \@tempswafalse
+    \edef\nuc@tempa{\detokenize{#1}}%
+    \if\relax\nuc@tempa\relax
+      \nuc@emptyargerr
+    \else
+      \edef\@tempb{\expandafter\@car\nuc@tempa\@nil}%
+      \nuc@check
+      \if@tempswa
+        \@namedef{u8:\nuc@tempa}{#2}%
+      \fi
+    \fi
+  }
+  \makeatother
+  \doxynewunicodechar{⁻}{${}^{-}$}% Superscript minus
+  \doxynewunicodechar{²}{${}^{2}$}% Superscript two
+  \doxynewunicodechar{³}{${}^{3}$}% Superscript three
+
+\fi
+\pagestyle{empty}
+\begin{document}
+$ a_0, a_1, a_2, ..., a_{n-1}$
+\pagebreak
+
+$ a_0 $
+\pagebreak
+
+$ a_{i+1}-a_{i}$
+\pagebreak
+
+$ a_i $
+\pagebreak
+
+$ 2^{exponent} $
+\pagebreak
+
+$ \ell^p $
+\pagebreak
+
+$ \ell^\infty $
+\pagebreak
+
+$\infty$
+\pagebreak
+
+$ v $
+\pagebreak
+
+$ w $
+\pagebreak
+
+$ p $
+\pagebreak
+
+\[ \Vert v - w \Vert \leqslant p\,\min(\Vert v\Vert, \Vert w\Vert). \]
+\pagebreak
+
+$ x $
+\pagebreak
+
+\[ \Vert v \Vert \leqslant p\,\vert x\vert. \]
+\pagebreak
+
+\[ \Vert v \Vert \leqslant p\,\Vert w\Vert. \]
+\pagebreak
+
+$\{r_0,r_1,..r_{m-1}\} $
+\pagebreak
+
+$ \{c_0,c_1,..c_{n-1} \}$
+\pagebreak
+
+$ A $
+\pagebreak
+
+$ B $
+\pagebreak
+
+$ B(i,j) = A(r_i,c_j)
+$
+\pagebreak
+
+$ A B $
+\pagebreak
+
+$ B A $
+\pagebreak
+
+$ \sigma $
+\pagebreak
+
+$ P_\sigma $
+\pagebreak
+
+$ (e_1,\ldots,e_p) $
+\pagebreak
+
+\[ P_\sigma(e_i) = e_{\sigma(i)}. \]
+\pagebreak
+
+$ \sigma, \tau $
+\pagebreak
+
+\[ P_{\sigma\circ\tau} = P_\sigma P_\tau. \]
+\pagebreak
+
+$(ij)$
+\pagebreak
+
+$ this = this + \alpha u v^* + conj(\alpha) v u^* $
+\pagebreak
+
+$ this = this + \alpha ( u u^* ) $
+\pagebreak
+
+$ this = this + \alpha ( u^* u ) $
+\pagebreak
+
+$ A x = b $
+\pagebreak
+
+$ s \Vert \frac{*this}{s} \Vert $
+\pagebreak
+
+$[T_{n-1} \ldots T_{i} \ldots T_{0}]$
+\pagebreak
+
+$ T_{i} $
+\pagebreak
+
+$ T_{i} M$
+\pagebreak
+
+$ M T_{i}$
+\pagebreak
+
+$ Ax = \lambda B x $
+\pagebreak
+
+$ ABx = \lambda x $
+\pagebreak
+
+$ BAx = \lambda x $
+\pagebreak
+
+\end{document}

@@ -1,0 +1,26 @@
+var class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4 =
+[
+    [ "Base", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#a5fd1affee38e58f5ce1684feb4482754", null ],
+    [ "BlockImpl_dense", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#aa21edd181924bd711bfd58fa03c79dc5", null ],
+    [ "BlockImpl_dense", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#ab317cc38062a360ea1732dbf08b338fd", null ],
+    [ "BlockImpl_dense", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#a44e810cf225450bad0f536191c7df637", null ],
+    [ "coeff", "class_eigen_1_1internal_1_1_block_impl__dense.html#a6b865aa92f59769f560e1b67990d9199", null ],
+    [ "coeffRef", "class_eigen_1_1internal_1_1_block_impl__dense.html#a0bc7d7a60c069cb66c4b1d31b1a39814", null ],
+    [ "cols", "class_eigen_1_1internal_1_1_block_impl__dense.html#a9895cbc5f86c28a758b741b104643de3", null ],
+    [ "init", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#a6142cb3a328e0c74ec5ef8611a334f53", null ],
+    [ "innerStride", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#a1f68fcf58a8b7ab6d6a3a6eeb6832a86", null ],
+    [ "nestedExpression", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#a2c146ef398e663e0306b0d1c403e440d", null ],
+    [ "nestedExpression", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#afe2b06b47c4106a6363d4f8ef97003b6", null ],
+    [ "outerStride", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#ad0645dd9dc3292ddef093a5884e8f13c", null ],
+    [ "packet", "class_eigen_1_1internal_1_1_block_impl__dense.html#aa5c0d3a585d19bbad6730b40979dd82d", null ],
+    [ "rows", "class_eigen_1_1internal_1_1_block_impl__dense.html#a8061f02e46f4b6d7af732b9ef1df3066", null ],
+    [ "startCol", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#aa568d1e5b8ecf624b4ab8599104cd13e", null ],
+    [ "startRow", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#a4cdd56db70d22776469e1a3871eb73af", null ],
+    [ "writePacket", "class_eigen_1_1internal_1_1_block_impl__dense.html#aadaf9b691bd31ac5d7d2d6da898d8895", null ],
+    [ "m_blockCols", "class_eigen_1_1internal_1_1_block_impl__dense.html#a7a23a026eb66e97b013232ad51484787", null ],
+    [ "m_blockRows", "class_eigen_1_1internal_1_1_block_impl__dense.html#ac291975b43fca46500549c74c1a0c4e1", null ],
+    [ "m_outerStride", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#ae0744034189ad873da698feebfe0a374", null ],
+    [ "m_startCol", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#a86bc2b9a716e68afbc9fffa6ae1c69db", null ],
+    [ "m_startRow", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#a1d4624a1056fc38043c676572d5f6dc4", null ],
+    [ "m_xpr", "class_eigen_1_1internal_1_1_block_impl__dense_3_01_xpr_type_00_01_block_rows_00_01_block_cols_00_01_inner_panel_00_01true_01_4.html#a746d7500a44f0475b2d11ffb0476135b", null ]
+];

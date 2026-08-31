@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1cwise__promote__storage__type_3_01_dense_00_01_sparse_00_01_functor_01_4 =
+[
+    [ "ret", "struct_eigen_1_1internal_1_1cwise__promote__storage__type_3_01_dense_00_01_sparse_00_01_functor_01_4.html#a01ec176f1428bf9080a4c045b689a9b9", null ]
+];

@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1redux__dispatch_3_01_func_00_01_evaluator_00_01_xpr_type_00_01true_01_4 =
+[
+    [ "Scalar", "struct_eigen_1_1internal_1_1redux__dispatch_3_01_func_00_01_evaluator_00_01_xpr_type_00_01true_01_4.html#a5a92d4cfd146792441f6ba6b33c8b11d", null ]
+];

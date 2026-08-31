@@ -1,0 +1,1488 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="control.stochsys module" href="control.stochsys.html"><link rel="prev" title="control.statefbk module" href="control.statefbk.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>control.statesp module - python-control commit a7754794 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">python-control commit a7754794 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">python-control commit a7754794 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Descripción general</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">control</a><input aria-label="Toggle navigation of control" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="control.html">control package</a><input aria-label="Toggle navigation of control package" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.flatsys.html">control.flatsys package</a><input aria-label="Toggle navigation of control.flatsys package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.basis.html">control.flatsys.basis module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bezier.html">control.flatsys.bezier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bspline.html">control.flatsys.bspline module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html">control.flatsys.flatsys module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.linflat.html">control.flatsys.linflat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.poly.html">control.flatsys.poly module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.systraj.html">control.flatsys.systraj module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.matlab.html">control.matlab package</a><input aria-label="Toggle navigation of control.matlab package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html">control.matlab.timeresp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html">control.matlab.wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.bdalg.html">control.bdalg module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.canonical.html">control.canonical module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.config.html">control.config module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html">control.ctrlplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlutil.html">control.ctrlutil module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.delay.html">control.delay module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html">control.descfcn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.dtime.html">control.dtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.exception.html">control.exception module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html">control.frdata module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.freqplot.html">control.freqplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.grid.html">control.grid module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html">control.iosys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html">control.lti module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.margins.html">control.margins module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.mateqn.html">control.mateqn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.modelsimp.html">control.modelsimp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nichols.html">control.nichols module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html">control.nlsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html">control.optimal module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.passivity.html">control.passivity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.phaseplot.html">control.phaseplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html">control.pzmap module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.rlocus.html">control.rlocus module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.robust.html">control.robust module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sisotool.html">control.sisotool module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statefbk.html">control.statefbk module</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">control.statesp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.stochsys.html">control.stochsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sysnorm.html">control.sysnorm module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeplot.html">control.timeplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html">control.timeresp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html">control.xferfcn module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/control.statesp.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-control.statesp">
+<span id="control-statesp-module"></span><h1>control.statesp module<a class="headerlink" href="#module-control.statesp" title="Link to this heading">¶</a></h1>
+<p>State space class and related functions.</p>
+<p>This module contains the <cite>StateSpace class</cite>, which is used to
+represent linear systems in state space.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="control.statesp.LinearICSystem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">LinearICSystem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">io_sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ss_sys</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">connection_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#LinearICSystem"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.LinearICSystem" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="control.nlsys.html#control.nlsys.InterconnectedSystem" title="control.nlsys.InterconnectedSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">InterconnectedSystem</span></code></a>, <a class="reference internal" href="#control.statesp.StateSpace" title="control.statesp.StateSpace"><code class="xref py py-class docutils literal notranslate"><span class="pre">StateSpace</span></code></a></p>
+<p>Interconnection of a set of linear input/output systems.</p>
+<p>This class is used to implement a system that is an interconnection of
+linear input/output systems.  It has all of the structure of an
+<cite>InterconnectedSystem</cite>, but also maintains the required
+elements of the <cite>StateSpace</cite> class structure, allowing it to be
+passed to functions that expect a <cite>StateSpace</cite> system.</p>
+<p>This class is generated using <cite>interconnect</cite> and
+not called directly.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="control.statesp.LinearICSystem.states">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">states</span></span><a class="headerlink" href="#control.statesp.LinearICSystem.states" title="Link to this definition">¶</a></dt>
+<dd><p>Deprecated attribute; use <cite>nstates</cite> instead.</p>
+<p>The <cite>state</cite> attribute was used to store the number of states for : a
+state space system.  It is no longer used.  If you need to access the
+number of states, use <cite>nstates</cite>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="control.statesp.StateSpace">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">StateSpace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="control.nlsys.html#control.nlsys.NonlinearIOSystem" title="control.nlsys.NonlinearIOSystem"><code class="xref py py-class docutils literal notranslate"><span class="pre">NonlinearIOSystem</span></code></a>, <a class="reference internal" href="control.lti.html#control.lti.LTI" title="control.lti.LTI"><code class="xref py py-class docutils literal notranslate"><span class="pre">LTI</span></code></a></p>
+<p>State space representation for LTI input/output systems.</p>
+<p>The StateSpace class is used to represent state-space realizations of
+linear time-invariant (LTI) systems:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}dx/dt &amp;= A x + B u \\
+    y &amp;= C x + D u\end{split}\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(u\)</span> is the input, <span class="math notranslate nohighlight">\(y\)</span> is the output, and
+<span class="math notranslate nohighlight">\(x\)</span> is the state.  State space systems are usually created
+with the <cite>ss</cite> factory function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>A, B, C, D</strong><span class="classifier">array_like</span></dt><dd><p>System matrices of the appropriate dimensions.</p>
+</dd>
+<dt><strong>dt</strong><span class="classifier">None, True or float, optional</span></dt><dd><p>System timebase. 0 (default) indicates continuous time, True
+indicates discrete time with unspecified sampling time, positive
+number is discrete time with specified sampling time, None
+indicates unspecified timebase (either continuous or discrete time).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>ninputs, noutputs, nstates</strong><span class="classifier">int</span></dt><dd><p>Number of input, output and state variables.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">shape</span></code><span class="classifier">tuple</span></dt><dd><p>2-tuple of I/O system dimension, (noutputs, ninputs).</p>
+</dd>
+<dt><strong>input_labels, output_labels, state_labels</strong><span class="classifier">list of str</span></dt><dd><p>Names for the input, output, and state variables.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.statesp.ss" title="control.statesp.ss"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ss</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">InputOutputSystem</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">NonlinearIOSystem</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>The main data members in the <cite>StateSpace</cite> class are the A, B, C, and D
+matrices.  The class also keeps track of the number of states (i.e.,
+the size of A).</p>
+<p>A discrete-time system is created by specifying a nonzero ‘timebase’, dt
+when the system is constructed:</p>
+<ul class="simple">
+<li><p><cite>dt</cite> = 0: continuous-time system (default)</p></li>
+<li><p><cite>dt</cite> &gt; 0: discrete-time system with sampling period <cite>dt</cite></p></li>
+<li><p><cite>dt</cite> = True: discrete time with unspecified sampling period</p></li>
+<li><p><cite>dt</cite> = None: no timebase specified</p></li>
+</ul>
+<p>Systems must have compatible timebases in order to be combined. A
+discrete-time system with unspecified sampling time (<cite>dt</cite> = True) can
+be combined with a system having a specified sampling time; the result
+will be a discrete-time system with the sample time of the other
+system. Similarly, a system with timebase None can be combined with a
+system having any timebase; the result will have the timebase of the
+other system.  The default value of dt can be changed by changing the
+value of <cite>config.defaults[‘control.default_dt’]</cite>.</p>
+<p>A state space system is callable and returns the value of the transfer
+function evaluated at a point in the complex plane.  See
+<cite>StateSpace.__call__</cite> for a more detailed description.</p>
+<p>Subsystems corresponding to selected input/output pairs can be
+created by indexing the state space system:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">subsys</span> <span class="o">=</span> <span class="n">sys</span><span class="p">[</span><span class="n">output_spec</span><span class="p">,</span> <span class="n">input_spec</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>The input and output specifications can be single integers, lists of
+integers, or slices.  In addition, the strings representing the names
+of the signals can be used and will be replaced with the equivalent
+signal offsets.  The subsystem is created by truncating the inputs and
+outputs, but leaving the full set of system states.</p>
+<p>StateSpace instances have support for IPython HTML/LaTeX output, intended
+for pretty-printing in Jupyter notebooks.  The HTML/LaTeX output can be
+configured using <cite>config.defaults[‘statesp.latex_num_format’]</cite>
+and <cite>config.defaults[‘statesp.latex_repr_type’]</cite>.  The
+HTML/LaTeX output is tailored for MathJax, as used in Jupyter, and
+may look odd when typeset by non-MathJax LaTeX systems.</p>
+<p><cite>config.defaults[‘statesp.latex_num_format’]</cite> is a format string
+fragment, specifically the part of the format string after ‘{:’
+used to convert floating-point numbers to strings.  By default it
+is ‘.3g’.</p>
+<p><cite>config.defaults[‘statesp.latex_repr_type’]</cite> must either be
+‘partitioned’ or ‘separate’.  If ‘partitioned’, the A, B, C, D
+matrices are shown as a single, partitioned matrix; if
+‘separate’, the matrices are shown separately.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.A">
+<span class="sig-name descname"><span class="pre">A</span></span><a class="headerlink" href="#control.statesp.StateSpace.A" title="Link to this definition">¶</a></dt>
+<dd><p>Dynamics matrix.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.B">
+<span class="sig-name descname"><span class="pre">B</span></span><a class="headerlink" href="#control.statesp.StateSpace.B" title="Link to this definition">¶</a></dt>
+<dd><p>Input matrix.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.C">
+<span class="sig-name descname"><span class="pre">C</span></span><a class="headerlink" href="#control.statesp.StateSpace.C" title="Link to this definition">¶</a></dt>
+<dd><p>Output matrix.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.D">
+<span class="sig-name descname"><span class="pre">D</span></span><a class="headerlink" href="#control.statesp.StateSpace.D" title="Link to this definition">¶</a></dt>
+<dd><p>Direct term.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.append"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.append" title="Link to this definition">¶</a></dt>
+<dd><p>Append a second model to the present model.</p>
+<p>The second model is converted to state-space if necessary, inputs and
+outputs are appended and their order is preserved.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>other</strong><span class="classifier"><cite>StateSpace</cite> or <cite>TransferFunction</cite></span></dt><dd><p>System to be appended.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite></span></dt><dd><p>System model with <cite>other</cite> appended to <cite>self</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.dcgain">
+<span class="sig-name descname"><span class="pre">dcgain</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">warn_infinite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.dcgain"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.dcgain" title="Link to this definition">¶</a></dt>
+<dd><p>Return the zero-frequency (“DC”) gain.</p>
+<p>The zero-frequency gain of a continuous-time state-space
+system is given by:</p>
+<p>and of a discrete-time state-space system by:</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>warn_infinite</strong><span class="classifier">bool, optional</span></dt><dd><p>By default, don’t issue a warning message if the zero-frequency
+gain is infinite.  Setting <cite>warn_infinite</cite> to generate the
+warning message.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>gain</strong><span class="classifier">(noutputs, ninputs) ndarray or scalar</span></dt><dd><p>Array or scalar value for SISO systems, depending on
+<cite>config.defaults[‘control.squeeze_frequency_response’]</cite>.  The
+value of the array elements or the scalar is either the
+zero-frequency (or DC) gain, or <cite>inf</cite>, if the frequency
+response is singular.</p>
+<p>For real valued systems, the empty imaginary part of the
+complex zero-frequency response is discarded and a real array or
+scalar is returned.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.dynamics">
+<span class="sig-name descname"><span class="pre">dynamics</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.dynamics"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.dynamics" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the dynamics of the system.</p>
+<p>Given input <cite>u</cite> and state <cite>x</cite>, returns the dynamics of the state-space
+system. If the system is continuous, returns the time derivative dx/dt</p>
+<blockquote>
+<div><p>dx/dt = A x + B u</p>
+</div></blockquote>
+<p>where A and B are the state-space matrices of the system. If the
+system is discrete time, returns the next value of <cite>x</cite>:</p>
+<blockquote>
+<div><p>x[t+dt] = A x[t] + B u[t]</p>
+</div></blockquote>
+<p>The inputs <cite>x</cite> and <cite>u</cite> must be of the correct length for the system.</p>
+<p>The first argument <cite>t</cite> is ignored because <cite>StateSpace</cite> systems
+are time-invariant. It is included so that the dynamics can be passed
+to numerical integrators, such as <cite>scipy.integrate.solve_ivp</cite>
+and for consistency with <cite>InputOutputSystem</cite> models.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>t</strong><span class="classifier">float (ignored)</span></dt><dd><p>Time.</p>
+</dd>
+<dt><strong>x</strong><span class="classifier">array_like</span></dt><dd><p>Current state.</p>
+</dd>
+<dt><strong>u</strong><span class="classifier">array_like (optional)</span></dt><dd><p>Input, zero if omitted.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>dx/dt or x[t+dt]</strong><span class="classifier">ndarray</span></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.feedback">
+<span class="sig-name descname"><span class="pre">feedback</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sign</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.feedback"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.feedback" title="Link to this definition">¶</a></dt>
+<dd><p>Feedback interconnection between two LTI objects.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>other</strong><span class="classifier"><cite>InputOutputSystem</cite></span></dt><dd><p>System in the feedback path.</p>
+</dd>
+<dt><strong>sign</strong><span class="classifier">float, optional</span></dt><dd><p>Gain to use in feedback path.  Defaults to -1.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.freqresp">
+<span class="sig-name descname"><span class="pre">freqresp</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">omega</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.freqresp"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.freqresp" title="Link to this definition">¶</a></dt>
+<dd><p>(deprecated) Evaluate transfer function at complex frequencies.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.horner">
+<span class="sig-name descname"><span class="pre">horner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warn_infinite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.horner"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.horner" title="Link to this definition">¶</a></dt>
+<dd><p>Evaluate value of transfer function using Horner’s method.</p>
+<p>Evaluates <code class="docutils literal notranslate"><span class="pre">sys(x)</span></code> where <cite>x</cite> is a complex number <cite>s</cite> for
+continuous-time systems and <cite>z</cite> for discrete-time systems.  Expects
+inputs and outputs to be formatted correctly. Use <code class="docutils literal notranslate"><span class="pre">sys(x)</span></code> for a
+more user-friendly interface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">complex</span></dt><dd><p>Complex frequency at which the transfer function is evaluated.</p>
+</dd>
+<dt><strong>warn_infinite</strong><span class="classifier">bool, optional</span></dt><dd><p>If True (default), generate a warning if <cite>x</cite> is a pole.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>complex</dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Attempts to use Laub’s method from Slycot library, with a fall-back
+to Python code.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.initial_response">
+<span class="sig-name descname"><span class="pre">initial_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timepts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#control.statesp.StateSpace.initial_response" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the initial condition response for a linear system.</p>
+<p>If the system has multiple outputs (MIMO), optionally, one output
+may be selected. If no selection is made for the output, all
+outputs are given.</p>
+<p>For information on the <strong>shape</strong> of parameters <cite>T</cite>, <cite>X0</cite> and
+return values <cite>T</cite>, <cite>yout</cite>, see <span class="xref std std-ref">time-series-convention</span>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sysdata</strong><span class="classifier">I/O system or list of I/O systems</span></dt><dd><p>I/O system(s) for which initial response is computed.</p>
+</dd>
+<dt><strong>timepts (or T)</strong><span class="classifier">array_like or float, optional</span></dt><dd><p>Time vector, or simulation time duration if a number (time vector is
+auto-computed if not given; see  <cite>step_response</cite> for more detail).</p>
+</dd>
+<dt><strong>initial_state (or X0)</strong><span class="classifier">array_like or float, optional</span></dt><dd><p>Initial condition (default = 0).  Numbers are converted to constant
+arrays with the correct shape.</p>
+</dd>
+<dt><strong>output_indices (or output)</strong><span class="classifier">int</span></dt><dd><p>Index of the output that will be used in this simulation. Set
+to None to not trim outputs.</p>
+</dd>
+<dt><strong>timepts_num (or T_num)</strong><span class="classifier">int, optional</span></dt><dd><p>Number of time steps to use in simulation if <cite>timepts</cite> is not
+provided as an array (auto-computed if not given); ignored if the
+system is discrete time.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>If system is a nonlinear I/O system, set parameter values.</p>
+</dd>
+<dt><strong>transpose</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, transpose all input and output arrays (for backward
+compatibility with MATLAB and <cite>scipy.signal.lsim</cite>).  Default
+value is False.</p>
+</dd>
+<dt><strong>return_states (or return_x)</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return the state vector when assigning to a tuple
+(default = False).  See <cite>forced_response</cite> for more details.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>By default, if a system is single-input, single-output (SISO) then
+the output response is returned as a 1D array (indexed by time).
+If <cite>squeeze</cite> = True, remove single-dimensional entries from the
+shape of the output even if the system is not SISO. If
+<cite>squeeze</cite> = False, keep the output as a 2D array (indexed by the
+output number and time) even if the system is SISO. The default
+value can be set using
+<cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>results</strong><span class="classifier"><cite>TimeResponseData</cite> or <cite>TimeResponseList</cite></span></dt><dd><p>Time response represented as a <cite>TimeResponseData</cite> object or
+list of <cite>TimeResponseData</cite> objects.  See
+<cite>forced_response</cite> for additional information.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">forced_response</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">impulse_response</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">step_response</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>This function uses the <cite>forced_response</cite> function with the input set to
+zero.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">rss</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span><span class="p">,</span> <span class="n">yout</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">initial_response</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.lft">
+<span class="sig-name descname"><span class="pre">lft</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nu</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ny</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.lft"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.lft" title="Link to this definition">¶</a></dt>
+<dd><p>Return the linear fractional transformation.</p>
+<p>A definition of the LFT operator can be found in Appendix A.7,
+page 512 in <a class="reference internal" href="#r5b06b934cc57-1" id="id1">[1]</a>.  An alternative definition can be found here:
+<a class="reference external" href="https://www.mathworks.com/help/control/ref/lft.html">https://www.mathworks.com/help/control/ref/lft.html</a></p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>other</strong><span class="classifier"><cite>StateSpace</cite></span></dt><dd><p>The lower LTI system.</p>
+</dd>
+<dt><strong>ny</strong><span class="classifier">int, optional</span></dt><dd><p>Dimension of (plant) measurement output.</p>
+</dd>
+<dt><strong>nu</strong><span class="classifier">int, optional</span></dt><dd><p>Dimension of (plant) control input.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><cite>StateSpace</cite></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">References</p>
+<div role="list" class="citation-list">
+<div class="citation" id="r5b06b934cc57-1" role="doc-biblioentry">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id1">1</a><span class="fn-bracket">]</span></span>
+<p>S. Skogestad, Multivariable Feedback Control.  Second
+edition, 2005.</p>
+</div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.minreal">
+<span class="sig-name descname"><span class="pre">minreal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.minreal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.minreal" title="Link to this definition">¶</a></dt>
+<dd><p>Remove unobservable and uncontrollable states.</p>
+<p>Calculate a minimal realization for a state space system,
+removing all unobservable and/or uncontrollable states.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>tol</strong><span class="classifier">float</span></dt><dd><p>Tolerance for determining whether states are unobservable
+or uncontrollable.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.ninputs">
+<span class="sig-name descname"><span class="pre">ninputs</span></span><a class="headerlink" href="#control.statesp.StateSpace.ninputs" title="Link to this definition">¶</a></dt>
+<dd><p>Number of system inputs.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.noutputs">
+<span class="sig-name descname"><span class="pre">noutputs</span></span><a class="headerlink" href="#control.statesp.StateSpace.noutputs" title="Link to this definition">¶</a></dt>
+<dd><p>Number of system outputs.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.nstates">
+<span class="sig-name descname"><span class="pre">nstates</span></span><a class="headerlink" href="#control.statesp.StateSpace.nstates" title="Link to this definition">¶</a></dt>
+<dd><p>Number of system states.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.output">
+<span class="sig-name descname"><span class="pre">output</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">u</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.output"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.output" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the output of the system.</p>
+<p>Given input <cite>u</cite> and state <cite>x</cite>, returns the output <cite>y</cite> of the
+state-space system:</p>
+<blockquote>
+<div><p>y = C x + D u</p>
+</div></blockquote>
+<p>where A and B are the state-space matrices of the system.</p>
+<p>The first argument <cite>t</cite> is ignored because <cite>StateSpace</cite> systems
+are time-invariant. It is included so that the dynamics can be passed
+to most numerical integrators, such as SciPy’s <cite>integrate.solve_ivp</cite>
+and for consistency with <cite>InputOutputSystem</cite> models.</p>
+<p>The inputs <cite>x</cite> and <cite>u</cite> must be of the correct length for the system.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>t</strong><span class="classifier">float (ignored)</span></dt><dd><p>Time.</p>
+</dd>
+<dt><strong>x</strong><span class="classifier">array_like</span></dt><dd><p>Current state.</p>
+</dd>
+<dt><strong>u</strong><span class="classifier">array_like (optional)</span></dt><dd><p>Input (zero if omitted).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>y</strong><span class="classifier">ndarray</span></dt><dd></dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.poles">
+<span class="sig-name descname"><span class="pre">poles</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.poles"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.poles" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the poles of a state space system.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.returnScipySignalLTI">
+<span class="sig-name descname"><span class="pre">returnScipySignalLTI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">strict</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.returnScipySignalLTI"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.returnScipySignalLTI" title="Link to this definition">¶</a></dt>
+<dd><p>Return a list of a list of <cite>scipy.signal.lti</cite> objects.</p>
+<p>For instance,</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">out</span> <span class="o">=</span> <span class="n">ssobject</span><span class="o">.</span><span class="n">returnScipySignalLTI</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">out</span><span class="p">[</span><span class="mi">3</span><span class="p">][</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>is a <cite>scipy.signal.lti</cite> object corresponding to the transfer
+function from the 6th input to the 4th output.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>strict</strong><span class="classifier">bool, optional</span></dt><dd><dl class="simple">
+<dt>True (default):</dt><dd><p>The timebase <cite>ssobject.dt</cite> cannot be None; it must
+be continuous (0) or discrete (True or &gt; 0).</p>
+</dd>
+<dt>False:</dt><dd><p>If <cite>ssobject.dt</cite> is None, continuous-time
+<cite>scipy.signal.lti</cite> objects are returned.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>out</strong><span class="classifier">list of list of <cite>scipy.signal.StateSpace</cite></span></dt><dd><p>Continuous time (inheriting from <cite>scipy.signal.lti</cite>)
+or discrete time (inheriting from <cite>scipy.signal.dlti</cite>)
+SISO objects.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">Ts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zoh'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alpha</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prewarp_frequency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">copy_names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.sample" title="Link to this definition">¶</a></dt>
+<dd><p>Convert a continuous-time system to discrete time.</p>
+<p>Creates a discrete-time system from a continuous-time system by
+sampling.  Multiple methods of conversion are supported.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>Ts</strong><span class="classifier">float</span></dt><dd><p>Sampling period.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">{‘gbt’, ‘bilinear’, ‘euler’, ‘backward_diff’, ‘zoh’}</span></dt><dd><p>Method to use for sampling:</p>
+<ul class="simple">
+<li><p>‘gbt’: generalized bilinear transformation</p></li>
+<li><p>‘backward_diff’: Backwards difference (‘gbt’ with alpha=1.0)</p></li>
+<li><p>‘bilinear’ (or ‘tustin’): Tustin’s approximation (‘gbt’ with
+alpha=0.5)</p></li>
+<li><p>‘euler’: Euler (or forward difference) method (‘gbt’ with
+alpha=0)</p></li>
+<li><p>‘zoh’: zero-order hold (default)</p></li>
+</ul>
+</dd>
+<dt><strong>alpha</strong><span class="classifier">float within [0, 1]</span></dt><dd><p>The generalized bilinear transformation weighting parameter,
+which should only be specified with method=’gbt’, and is
+ignored otherwise.</p>
+</dd>
+<dt><strong>prewarp_frequency</strong><span class="classifier">float within [0, infinity)</span></dt><dd><p>The frequency [rad/s] at which to match with the input
+continuous-time system’s magnitude and phase (the gain = 1
+crossover frequency, for example). Should only be specified
+with <cite>method</cite> = ‘bilinear’ or ‘gbt’ with <cite>alpha</cite> = 0.5 and
+ignored otherwise.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>Set the name of the sampled system.  If not specified and if
+<cite>copy_names</cite> is False, a generic name ‘sys[id]’ is
+generated with a unique integer id.  If <cite>copy_names</cite> is
+True, the new system name is determined by adding the
+prefix and suffix strings in
+<cite>config.defaults[‘iosys.sampled_system_name_prefix’]</cite> and
+<cite>config.defaults[‘iosys.sampled_system_name_suffix’]</cite>, with
+the default being to add the suffix ‘$sampled’.</p>
+</dd>
+<dt><strong>copy_names</strong><span class="classifier">bool, Optional</span></dt><dd><p>If True, copy the names of the input signals, output
+signals, and states to the sampled system.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>sysd</strong><span class="classifier"><cite>StateSpace</cite></span></dt><dd><p>Discrete-time system, with sampling rate <cite>Ts</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inputs</strong><span class="classifier">int, list of str or None, optional</span></dt><dd><p>Description of the system inputs.  If not specified, the
+original system inputs are used.  See <cite>InputOutputSystem</cite> for
+more information.</p>
+</dd>
+<dt><strong>outputs</strong><span class="classifier">int, list of str or None, optional</span></dt><dd><p>Description of the system outputs.  Same format as <cite>inputs</cite>.</p>
+</dd>
+<dt><strong>states</strong><span class="classifier">int, list of str, or None, optional</span></dt><dd><p>Description of the system states.  Same format as <cite>inputs</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>Uses <cite>scipy.signal.cont2discrete</cite>.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">ss</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sysd</span> <span class="o">=</span> <span class="n">G</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">'bilinear'</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.slycot_laub">
+<span class="sig-name descname"><span class="pre">slycot_laub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.slycot_laub"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.slycot_laub" title="Link to this definition">¶</a></dt>
+<dd><p>Laub’s method to evaluate response at complex frequency.</p>
+<p>Evaluate transfer function at complex frequency using Laub’s
+method from Slycot.  Expects inputs and outputs to be
+formatted correctly. Use <code class="docutils literal notranslate"><span class="pre">sys(x)</span></code> for a more user-friendly
+interface.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>x</strong><span class="classifier">complex array_like or complex</span></dt><dd><p>Complex frequency.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>output</strong><span class="classifier">(number_outputs, number_inputs, len(x)) complex ndarray</span></dt><dd><p>Frequency response.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.states">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">states</span></span><a class="headerlink" href="#control.statesp.StateSpace.states" title="Link to this definition">¶</a></dt>
+<dd><p>Deprecated attribute; use <cite>nstates</cite> instead.</p>
+<p>The <cite>state</cite> attribute was used to store the number of states for : a
+state space system.  It is no longer used.  If you need to access the
+number of states, use <cite>nstates</cite>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.statesp.StateSpace.zeros">
+<span class="sig-name descname"><span class="pre">zeros</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#StateSpace.zeros"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.StateSpace.zeros" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the zeros of a state space system.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.statesp.drss">
+<span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">drss</span></span><span class="sig-paren">(</span><span class="optional">[</span><em class="sig-param"><span class="n"><span class="pre">states</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strictly_proper</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#drss"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.drss" title="Link to this definition">¶</a></dt>
+<dd><p>Create a stable, discrete-time, random state space system.</p>
+<p>Create a stable <em>discrete-time</em> random state space object.  This
+function calls <cite>rss</cite> using either the <cite>dt</cite> keyword provided by
+the user or <cite>dt</cite> = True if not specified.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">drss</span><span class="p">(</span><span class="n">states</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">inputs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span><span class="o">.</span><span class="n">ninputs</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">noutputs</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">nstates</span>
+<span class="go">(1, 2, 4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span><span class="o">.</span><span class="n">isdtime</span><span class="p">()</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.statesp.linfnorm">
+<span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">linfnorm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1e-10</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#linfnorm"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.linfnorm" title="Link to this definition">¶</a></dt>
+<dd><p>L-infinity norm of a linear system.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite> or <cite>TransferFunction</cite></span></dt><dd><p>System to evaluate L-infinity norm of.</p>
+</dd>
+<dt><strong>tol</strong><span class="classifier">real scalar</span></dt><dd><p>Tolerance on norm estimate.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>gpeak</strong><span class="classifier">non-negative scalar</span></dt><dd><p>L-infinity norm.</p>
+</dd>
+<dt><strong>fpeak</strong><span class="classifier">non-negative scalar</span></dt><dd><p>Frequency, in rad/s, at which gpeak occurs.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">slycot.ab13dd</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>For stable systems, the L-infinity and H-infinity norms are equal;
+for unstable systems, the H-infinity norm is infinite, while the
+L-infinity norm is finite if the system has no poles on the
+imaginary axis.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.statesp.rss">
+<span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">rss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strictly_proper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#rss"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.rss" title="Link to this definition">¶</a></dt>
+<dd><p>Create a stable random state space object.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>states, outputs, inputs</strong><span class="classifier">int, list of str, or None</span></dt><dd><p>Description of the system states, outputs, and inputs. This can be
+given as an integer count or as a list of strings that name the
+individual signals.  If an integer count is specified, the names of
+the signal will be of the form ‘s[i]’ (where ‘s’ is one of ‘x’,
+‘y’, or ‘u’).</p>
+</dd>
+<dt><strong>strictly_proper</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to True, returns a proper system (no direct term).</p>
+</dd>
+<dt><strong>dt</strong><span class="classifier">None, True or float, optional</span></dt><dd><p>System timebase. 0 (default) indicates continuous time, True
+indicates discrete time with unspecified sampling time, positive
+number is discrete time with specified sampling time, None
+indicates unspecified timebase (either continuous or discrete time).</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name (used for specifying signals). If unspecified, a generic
+name ‘sys[id]’ is generated with a unique integer id.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite></span></dt><dd><p>The randomly created linear system.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>ValueError</dt><dd><p>If any input is not a positive integer.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>If the number of states, inputs, or outputs is not specified, then the
+missing numbers are assumed to be 1.  If <cite>dt</cite> is not specified or is
+given as 0 or None, the poles of the returned system will always have a
+negative real part.  If <cite>dt</cite> is True or a positive float, the poles of
+the returned system will have magnitude less than 1.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.statesp.ss">
+<span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">ss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">A</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">B</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">D</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#ss"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.ss" title="Link to this definition">¶</a></dt>
+<dd><p>Create a state space system.</p>
+<p>The function accepts either 1, 4 or 5 positional parameters:</p>
+<p><code class="docutils literal notranslate"><span class="pre">ss(sys)</span></code></p>
+<blockquote>
+<div><p>Convert a linear system into space system form. Always creates a
+new system, even if <cite>sys</cite> is already a state space system.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">ss(A,</span> <span class="pre">B,</span> <span class="pre">C,</span> <span class="pre">D)</span></code></p>
+<blockquote>
+<div><p>Create a state space system from the matrices of its state and
+output equations:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}dx/dt &amp;= A x + B u \\
+    y &amp;= C x + D  u\end{split}\]</div>
+</div>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">ss(A,</span> <span class="pre">B,</span> <span class="pre">C,</span> <span class="pre">D,</span> <span class="pre">dt)</span></code></p>
+<blockquote>
+<div><p>Create a discrete-time state space system from the matrices of
+its state and output equations:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}x[k+1] &amp;= A x[k] + B u[k] \\
+  y[k] &amp;= C x[k] + D u[k]\end{split}\]</div>
+</div>
+<p>The matrices can be given as 2D array_like data types.  For SISO
+systems, <cite>B</cite> and <cite>C</cite> can be given as 1D arrays and D can be given
+as a scalar.</p>
+</div></blockquote>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">ss(*args,</span> <span class="pre">inputs=['u1',</span> <span class="pre">...,</span> <span class="pre">'up'],</span> <span class="pre">outputs=['y1',</span> <span class="pre">...,</span> <span class="pre">'yq'],</span> <span class="pre">states=['x1',</span> <span class="pre">...,</span> <span class="pre">'xn'])</span></code></dt><dd><p>Create a system with named input, output, and state signals.</p>
+</dd>
+</dl>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite> or <cite>TransferFunction</cite></span></dt><dd><p>A linear system.</p>
+</dd>
+<dt><strong>A, B, C, D</strong><span class="classifier">array_like or string</span></dt><dd><p>System, control, output, and feed forward matrices.</p>
+</dd>
+<dt><strong>dt</strong><span class="classifier">None, True or float, optional</span></dt><dd><p>System timebase. 0 (default) indicates continuous time, True
+indicates discrete time with unspecified sampling time, positive
+number is discrete time with specified sampling time, None
+indicates unspecified timebase (either continuous or discrete time).</p>
+</dd>
+<dt><strong>remove_useless_states</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, remove states that have no effect on the input/output
+dynamics.  If not specified, the value is read from
+<cite>config.defaults[‘statesp.remove_useless_states’]</cite> (default = False).</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">str, optional</span></dt><dd><p>Set the method used for converting a transfer function to a state
+space system.  Current methods are ‘slycot’ and ‘scipy’.  If set to
+None (default), try ‘slycot’ first and then ‘scipy’ (SISO only).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>out</strong><span class="classifier"><cite>StateSpace</cite></span></dt><dd><p>Linear input/output system.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inputs, outputs, states</strong><span class="classifier">str, or list of str, optional</span></dt><dd><p>List of strings that name the individual signals.  If this parameter
+is not given or given as None, the signal names will be of the
+form ‘s[i]’ (where ‘s’ is one of ‘u’, ‘y’, or ‘x’). See
+<cite>InputOutputSystem</cite> for more information.</p>
+</dd>
+<dt><strong>input_prefix, output_prefix, state_prefix</strong><span class="classifier">string, optional</span></dt><dd><p>Set the prefix for input, output, and state signals.  Defaults =
+‘u’, ‘y’, ‘x’.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name (used for specifying signals). If unspecified, a generic
+name ‘sys[id]’ is generated with a unique integer id.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>ValueError</dt><dd><p>If matrix sizes are not self-consistent.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.statesp.StateSpace" title="control.statesp.StateSpace"><code class="xref py py-obj docutils literal notranslate"><span class="pre">StateSpace</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">nlsys</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">tf</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">ss2tf</span></code>, <a class="reference internal" href="#control.statesp.tf2ss" title="control.statesp.tf2ss"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tf2ss</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">zpk</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>If a transfer function is passed as the sole positional argument, the
+system will be converted to state space form in the same way as calling
+<cite>tf2ss</cite>.  The <cite>method</cite> keyword can be used to select the
+method for conversion.</p>
+<p class="rubric">Examples</p>
+<p>Create a linear I/O system object from matrices:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">ss</span><span class="p">([[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">7</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">9</span><span class="p">]])</span>
+</pre></div>
+</div>
+<p>Convert a transfer function to a state space system:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sys_tf</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mf">2.</span><span class="p">],</span> <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys2</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">ss</span><span class="p">(</span><span class="n">sys_tf</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.statesp.ss2io">
+<span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">ss2io</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">...</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#ss2io"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.ss2io" title="Link to this definition">¶</a></dt>
+<dd><p>Create an I/O system from a state space linear system.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 0.10.0: </span>This function will be removed in a future version of python-control.
+The <cite>ss</cite> function can be used directly to produce an I/O system.</p>
+</div>
+<p>Create an <cite>StateSpace</cite> system with the given signal
+and system names.  See <cite>ss</cite> for more details.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.statesp.ssdata">
+<span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">ssdata</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#ssdata"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.ssdata" title="Link to this definition">¶</a></dt>
+<dd><p>Return state space data objects for a system.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite> or <cite>TransferFunction</cite></span></dt><dd><p>LTI system whose data will be returned.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>A, B, C, D</strong><span class="classifier">ndarray</span></dt><dd><p>State space data for the system.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.statesp.summing_junction">
+<span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">summing_junction</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimension</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">prefix</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'u'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#summing_junction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.summing_junction" title="Link to this definition">¶</a></dt>
+<dd><p>Create a summing junction as an input/output system.</p>
+<p>This function creates a static input/output system that outputs the sum
+of the inputs, potentially with a change in sign for each individual
+input.  The input/output system that is created by this function can be
+used as a component in the <cite>interconnect</cite> function.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inputs</strong><span class="classifier">int, string or list of strings</span></dt><dd><p>Description of the inputs to the summing junction.  This can be
+given as an integer count, a string, or a list of strings. If an
+integer count is specified, the names of the input signals will be
+of the form ‘u[i]’.</p>
+</dd>
+<dt><strong>output</strong><span class="classifier">string, optional</span></dt><dd><p>Name of the system output.  If not specified, the output will be ‘y’.</p>
+</dd>
+<dt><strong>dimension</strong><span class="classifier">int, optional</span></dt><dd><p>The dimension of the summing junction.  If the dimension is set to a
+positive integer, a multi-input, multi-output summing junction will be
+created.  The input and output signal names will be of the form
+‘&lt;signal&gt;[i]’ where ‘signal’ is the input/output signal name specified
+by the <cite>inputs</cite> and <cite>output</cite> keywords.  Default value is None.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name (used for specifying signals). If unspecified, a generic
+name ‘sys[id]’ is generated with a unique integer id.</p>
+</dd>
+<dt><strong>prefix</strong><span class="classifier">string, optional</span></dt><dd><p>If <cite>inputs</cite> is an integer, create the names of the states using the
+given prefix (default = ‘u’).  The names of the input will be of the
+form ‘prefix[i]’.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite></span></dt><dd><p>Linear input/output system object with no states and only a direct
+term that implements the summing junction.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'u'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'e'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'u'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sumblk</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">summing_junction</span><span class="p">(</span><span class="n">inputs</span><span class="o">=</span><span class="p">[</span><span class="s1">'r'</span><span class="p">,</span> <span class="s1">'-y'</span><span class="p">],</span> <span class="n">output</span><span class="o">=</span><span class="s1">'e'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">interconnect</span><span class="p">([</span><span class="n">P</span><span class="p">,</span> <span class="n">C</span><span class="p">,</span> <span class="n">sumblk</span><span class="p">],</span> <span class="n">inputs</span><span class="o">=</span><span class="s1">'r'</span><span class="p">,</span> <span class="n">outputs</span><span class="o">=</span><span class="s1">'y'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span><span class="o">.</span><span class="n">ninputs</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">noutputs</span><span class="p">,</span> <span class="n">T</span><span class="o">.</span><span class="n">nstates</span>
+<span class="go">(1, 1, 2)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.statesp.tf2io">
+<span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">tf2io</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em><span class="optional">[</span>, <em class="sig-param"><span class="n"><span class="pre">...</span></span></em><span class="optional">]</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#tf2io"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.tf2io" title="Link to this definition">¶</a></dt>
+<dd><p>Convert a transfer function into an I/O system.</p>
+<div class="deprecated">
+<p><span class="versionmodified deprecated">Deprecated since version 0.10.0: </span>This function will be removed in a future version of python-control.
+The <cite>tf2ss</cite> function can be used to produce a state space I/O system.</p>
+</div>
+<p>The function accepts either 1 or 2 parameters:</p>
+<p><code class="docutils literal notranslate"><span class="pre">tf2io(sys)</span></code></p>
+<blockquote>
+<div><p>Convert a linear system into space space form. Always creates
+a new system, even if <cite>sys</cite> is already a <cite>StateSpace</cite> object.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">tf2io(num,</span> <span class="pre">den)</span></code></p>
+<blockquote>
+<div><p>Create a linear I/O system from its numerator and denominator
+polynomial coefficients.</p>
+<p>For details see: <cite>tf</cite>.</p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite> or <cite>TransferFunction</cite></span></dt><dd><p>A linear system.</p>
+</dd>
+<dt><strong>num</strong><span class="classifier">array_like, or list of list of array_like</span></dt><dd><p>Polynomial coefficients of the numerator.</p>
+</dd>
+<dt><strong>den</strong><span class="classifier">array_like, or list of list of array_like</span></dt><dd><p>Polynomial coefficients of the denominator.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>out</strong><span class="classifier"><cite>StateSpace</cite></span></dt><dd><p>New I/O system (in state space form).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inputs, outputs</strong><span class="classifier">str, or list of str, optional</span></dt><dd><p>List of strings that name the individual signals of the transformed
+system.  If not given, the inputs and outputs are the same as the
+original system.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name. If unspecified, a generic name ‘sys[id]’ is generated
+with a unique integer id.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>ValueError</dt><dd><p>If <cite>num</cite> and <cite>den</cite> have invalid or unequal dimensions, or if an
+invalid number of arguments is passed in.</p>
+</dd>
+<dt>TypeError</dt><dd><p>If <cite>num</cite> or <cite>den</cite> are of incorrect type, or if <cite>sys</cite> is not a
+<cite>TransferFunction</cite> object.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.statesp.ss2io" title="control.statesp.ss2io"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ss2io</span></code></a>, <a class="reference internal" href="#control.statesp.tf2ss" title="control.statesp.tf2ss"><code class="xref py py-obj docutils literal notranslate"><span class="pre">tf2ss</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">num</span> <span class="o">=</span> <span class="p">[[[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">5.</span><span class="p">,</span> <span class="mf">6.</span><span class="p">],</span> <span class="p">[</span><span class="mf">7.</span><span class="p">,</span> <span class="mf">8.</span><span class="p">]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">den</span> <span class="o">=</span> <span class="p">[[[</span><span class="mf">9.</span><span class="p">,</span> <span class="mf">8.</span><span class="p">,</span> <span class="mf">7.</span><span class="p">],</span> <span class="p">[</span><span class="mf">6.</span><span class="p">,</span> <span class="mf">5.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.</span><span class="p">]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys1</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf2ss</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">den</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sys_tf</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">den</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf2ss</span><span class="p">(</span><span class="n">sys_tf</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span><span class="o">.</span><span class="n">ninputs</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">noutputs</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">nstates</span>
+<span class="go">(2, 2, 8)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.statesp.tf2ss">
+<span class="sig-prename descclassname"><span class="pre">control.statesp.</span></span><span class="sig-name descname"><span class="pre">tf2ss</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sys</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/statesp.html#tf2ss"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.statesp.tf2ss" title="Link to this definition">¶</a></dt>
+<dd><p>Transform a transfer function to a state space system.</p>
+<p>The function accepts either 1 or 2 parameters:</p>
+<p><code class="docutils literal notranslate"><span class="pre">tf2ss(sys)</span></code></p>
+<blockquote>
+<div><p>Convert a transfer function into space space form.  Equivalent to
+<cite>ss(sys)</cite>.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">tf2ss(num,</span> <span class="pre">den)</span></code></p>
+<blockquote>
+<div><p>Create a state space system from its numerator and denominator
+polynomial coefficients.</p>
+<p>For details see: <cite>tf</cite>.</p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sys</strong><span class="classifier"><cite>StateSpace</cite> or <cite>TransferFunction</cite></span></dt><dd><p>A linear system.</p>
+</dd>
+<dt><strong>num</strong><span class="classifier">array_like, or list of list of array_like</span></dt><dd><p>Polynomial coefficients of the numerator.</p>
+</dd>
+<dt><strong>den</strong><span class="classifier">array_like, or list of list of array_like</span></dt><dd><p>Polynomial coefficients of the denominator.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>out</strong><span class="classifier"><cite>StateSpace</cite></span></dt><dd><p>New linear system in state space form.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>inputs, outputs</strong><span class="classifier">str, or list of str, optional</span></dt><dd><p>List of strings that name the individual signals of the transformed
+system.  If not given, the inputs and outputs are the same as the
+original system.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier">string, optional</span></dt><dd><p>System name. If unspecified, a generic name ‘sys[id]’ is generated
+with a unique integer id.</p>
+</dd>
+<dt><strong>method</strong><span class="classifier">str, optional</span></dt><dd><p>Set the method used for computing the result.  Current methods are
+‘slycot’ and ‘scipy’.  If set to None (default), try ‘slycot’
+first and then ‘scipy’ (SISO only).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>ValueError</dt><dd><p>If <cite>num</cite> and <cite>den</cite> have invalid or unequal dimensions, or if an
+invalid number of arguments is passed in.</p>
+</dd>
+<dt>TypeError</dt><dd><p>If <cite>num</cite> or <cite>den</cite> are of incorrect type, or if <cite>sys</cite> is not a
+<cite>TransferFunction</cite> object.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.statesp.ss" title="control.statesp.ss"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ss</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">tf</span></code>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">ss2tf</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>The <cite>slycot</cite> routine used to convert a transfer function into state space
+form appears to have a bug and in some (rare) instances may not return
+a system with the same poles as the input transfer function.  For SISO
+systems, setting <cite>method</cite> = ‘scipy’ can be used as an alternative.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">num</span> <span class="o">=</span> <span class="p">[[[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">5.</span><span class="p">,</span> <span class="mf">6.</span><span class="p">],</span> <span class="p">[</span><span class="mf">7.</span><span class="p">,</span> <span class="mf">8.</span><span class="p">]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">den</span> <span class="o">=</span> <span class="p">[[[</span><span class="mf">9.</span><span class="p">,</span> <span class="mf">8.</span><span class="p">,</span> <span class="mf">7.</span><span class="p">],</span> <span class="p">[</span><span class="mf">6.</span><span class="p">,</span> <span class="mf">5.</span><span class="p">,</span> <span class="mf">4.</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">3.</span><span class="p">,</span> <span class="mf">2.</span><span class="p">,</span> <span class="mf">1.</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">2.</span><span class="p">,</span> <span class="o">-</span><span class="mf">3.</span><span class="p">]]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys1</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf2ss</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">den</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sys_tf</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">(</span><span class="n">num</span><span class="p">,</span> <span class="n">den</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys2</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf2ss</span><span class="p">(</span><span class="n">sys_tf</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="control.stochsys.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">control.stochsys module</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="control.statefbk.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">control.statefbk module</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">control.statesp module</a><ul>
+<li><a class="reference internal" href="#control.statesp.LinearICSystem"><code class="docutils literal notranslate"><span class="pre">LinearICSystem</span></code></a><ul>
+<li><a class="reference internal" href="#control.statesp.LinearICSystem.states"><code class="docutils literal notranslate"><span class="pre">LinearICSystem.states</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.statesp.StateSpace"><code class="docutils literal notranslate"><span class="pre">StateSpace</span></code></a><ul>
+<li><a class="reference internal" href="#control.statesp.StateSpace.A"><code class="docutils literal notranslate"><span class="pre">StateSpace.A</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.B"><code class="docutils literal notranslate"><span class="pre">StateSpace.B</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.C"><code class="docutils literal notranslate"><span class="pre">StateSpace.C</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.D"><code class="docutils literal notranslate"><span class="pre">StateSpace.D</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.append"><code class="docutils literal notranslate"><span class="pre">StateSpace.append()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.dcgain"><code class="docutils literal notranslate"><span class="pre">StateSpace.dcgain()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.dynamics"><code class="docutils literal notranslate"><span class="pre">StateSpace.dynamics()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.feedback"><code class="docutils literal notranslate"><span class="pre">StateSpace.feedback()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.freqresp"><code class="docutils literal notranslate"><span class="pre">StateSpace.freqresp()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.horner"><code class="docutils literal notranslate"><span class="pre">StateSpace.horner()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.initial_response"><code class="docutils literal notranslate"><span class="pre">StateSpace.initial_response()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.lft"><code class="docutils literal notranslate"><span class="pre">StateSpace.lft()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.minreal"><code class="docutils literal notranslate"><span class="pre">StateSpace.minreal()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.ninputs"><code class="docutils literal notranslate"><span class="pre">StateSpace.ninputs</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.noutputs"><code class="docutils literal notranslate"><span class="pre">StateSpace.noutputs</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.nstates"><code class="docutils literal notranslate"><span class="pre">StateSpace.nstates</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.output"><code class="docutils literal notranslate"><span class="pre">StateSpace.output()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.poles"><code class="docutils literal notranslate"><span class="pre">StateSpace.poles()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.returnScipySignalLTI"><code class="docutils literal notranslate"><span class="pre">StateSpace.returnScipySignalLTI()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.sample"><code class="docutils literal notranslate"><span class="pre">StateSpace.sample()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.slycot_laub"><code class="docutils literal notranslate"><span class="pre">StateSpace.slycot_laub()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.states"><code class="docutils literal notranslate"><span class="pre">StateSpace.states</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.StateSpace.zeros"><code class="docutils literal notranslate"><span class="pre">StateSpace.zeros()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.statesp.drss"><code class="docutils literal notranslate"><span class="pre">drss()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.linfnorm"><code class="docutils literal notranslate"><span class="pre">linfnorm()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.rss"><code class="docutils literal notranslate"><span class="pre">rss()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.ss"><code class="docutils literal notranslate"><span class="pre">ss()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.ss2io"><code class="docutils literal notranslate"><span class="pre">ss2io()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.ssdata"><code class="docutils literal notranslate"><span class="pre">ssdata()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.summing_junction"><code class="docutils literal notranslate"><span class="pre">summing_junction()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.tf2io"><code class="docutils literal notranslate"><span class="pre">tf2io()</span></code></a></li>
+<li><a class="reference internal" href="#control.statesp.tf2ss"><code class="docutils literal notranslate"><span class="pre">tf2ss()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=b36d651a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

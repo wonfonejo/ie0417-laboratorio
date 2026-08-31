@@ -1,0 +1,7 @@
+<map id="std::numeric_limits&lt; const Eigen::bfloat16 &gt;" name="std::numeric_limits&lt; const Eigen::bfloat16 &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,203,174,245"/>
+<area shape="rect" id="Node000002" href="$classstd_1_1numeric__limits_3_01_eigen_1_1bfloat16_01_4.html" title=" " alt="" coords="23,112,156,155"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,168,92,203,87,201,88,172"/>
+<area shape="rect" id="Node000003" href="$struct_eigen_1_1bfloat16__impl_1_1numeric__limits__bfloat16__impl.html" title=" " alt="" coords="6,5,173,64"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,77,92,112,87,111,89,82"/>
+</map>

@@ -1,0 +1,11 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" href="$struct_eigen_1_1internal_1_1traits.html" title=" " alt="" coords="5,43,253,133"/>
+<area shape="rect" id="Node000001" href="$struct_eigen_1_1internal_1_1traits_3_01_map_3_01_permutation_matrix_3_01_size_at_compile_time_00d56f868dd14cc81ea9b82fe1af73b069.html" title=" " alt="" coords="319,5,598,80"/>
+<area shape="poly" id="edge1248_Node000000_Node000001" title=" " alt="" coords="267,66,321,61,316,63,268,71"/>
+<area shape="rect" id="Node000002" href="$struct_eigen_1_1internal_1_1traits_3_01_permutation_matrix_3_01_size_at_compile_time_00_01_max_s8aa13f4d14ab88aed74d78fb33770f9c.html" title=" " alt="" coords="301,104,616,163"/>
+<area shape="poly" id="edge1249_Node000000_Node000002" title=" " alt="" coords="268,104,303,111,297,112,268,110"/>
+<area shape="rect" id="Node000003" href="$struct_eigen_1_1internal_1_1traits_3_01_map_3_01_transpositions_3_01_size_at_compile_time_00_01_1edefcca445ddf893206c593720243c5.html" title=" " alt="" coords="664,35,885,125"/>
+<area shape="poly" id="edge1250_Node000002_Node000003" title=" " alt="" coords="631,102,666,98,661,99,632,107"/>
+<area shape="rect" id="Node000004" href="$struct_eigen_1_1internal_1_1traits_3_01_transpositions_3_01_size_at_compile_time_00_01_max_size_763ab740987bf21dedc0766329c53fdb.html" title=" " alt="" coords="666,149,883,224"/>
+<area shape="poly" id="edge1251_Node000002_Node000004" title=" " alt="" coords="632,160,669,169,664,168,631,165"/>
+</map>

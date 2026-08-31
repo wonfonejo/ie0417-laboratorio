@@ -1,0 +1,28 @@
+var class_eigen_1_1internal_1_1_block_impl__dense =
+[
+    [ "Base", "class_eigen_1_1internal_1_1_block_impl__dense.html#aed30745f0f8d4b04b81d8cd6ecd7a19c", null ],
+    [ "BlockImpl_dense", "class_eigen_1_1internal_1_1_block_impl__dense.html#aeee3e41d28f714ecd2ef8c39085aab4a", null ],
+    [ "BlockImpl_dense", "class_eigen_1_1internal_1_1_block_impl__dense.html#a67083e39ceec329d3e73c3c8531d5ae4", null ],
+    [ "BlockImpl_dense", "class_eigen_1_1internal_1_1_block_impl__dense.html#a2645e25656403c48aa3b2941ded34824", null ],
+    [ "coeff", "class_eigen_1_1internal_1_1_block_impl__dense.html#a3acaeaa2adcc188cde276bf87043f317", null ],
+    [ "coeff", "class_eigen_1_1internal_1_1_block_impl__dense.html#a6b865aa92f59769f560e1b67990d9199", null ],
+    [ "coeffRef", "class_eigen_1_1internal_1_1_block_impl__dense.html#a160e153a85d419d2c2e7da1e7b98c1c1", null ],
+    [ "coeffRef", "class_eigen_1_1internal_1_1_block_impl__dense.html#ac128b5f2dcdcd22dcae9fe26cd3f0d8a", null ],
+    [ "coeffRef", "class_eigen_1_1internal_1_1_block_impl__dense.html#a0bc7d7a60c069cb66c4b1d31b1a39814", null ],
+    [ "coeffRef", "class_eigen_1_1internal_1_1_block_impl__dense.html#a805b8cf8e9b7eb5565858b3415356ea4", null ],
+    [ "cols", "class_eigen_1_1internal_1_1_block_impl__dense.html#a9895cbc5f86c28a758b741b104643de3", null ],
+    [ "nestedExpression", "class_eigen_1_1internal_1_1_block_impl__dense.html#ace93fd7321e647a964d9d03bdb8f7b65", null ],
+    [ "nestedExpression", "class_eigen_1_1internal_1_1_block_impl__dense.html#a4a0b3e3b82f22f53643d100c94802623", null ],
+    [ "packet", "class_eigen_1_1internal_1_1_block_impl__dense.html#a6b359b3e2c835c6800a386bed85de4ae", null ],
+    [ "packet", "class_eigen_1_1internal_1_1_block_impl__dense.html#aa5c0d3a585d19bbad6730b40979dd82d", null ],
+    [ "rows", "class_eigen_1_1internal_1_1_block_impl__dense.html#a8061f02e46f4b6d7af732b9ef1df3066", null ],
+    [ "startCol", "class_eigen_1_1internal_1_1_block_impl__dense.html#aa25bc3b02b2f38099e43c2c7182bcce2", null ],
+    [ "startRow", "class_eigen_1_1internal_1_1_block_impl__dense.html#ab60cae3f9d95854a001c5f2972085de3", null ],
+    [ "writePacket", "class_eigen_1_1internal_1_1_block_impl__dense.html#a40d8e1efb2b3708fd73227e9faef838f", null ],
+    [ "writePacket", "class_eigen_1_1internal_1_1_block_impl__dense.html#aadaf9b691bd31ac5d7d2d6da898d8895", null ],
+    [ "m_blockCols", "class_eigen_1_1internal_1_1_block_impl__dense.html#a7a23a026eb66e97b013232ad51484787", null ],
+    [ "m_blockRows", "class_eigen_1_1internal_1_1_block_impl__dense.html#ac291975b43fca46500549c74c1a0c4e1", null ],
+    [ "m_startCol", "class_eigen_1_1internal_1_1_block_impl__dense.html#afd999007cc9d0920ca10b0cbcb5392a8", null ],
+    [ "m_startRow", "class_eigen_1_1internal_1_1_block_impl__dense.html#a9bdaabbfb167e3dd91e09379c93b2626", null ],
+    [ "m_xpr", "class_eigen_1_1internal_1_1_block_impl__dense.html#a8abb3255400f15ed99ce723c49615c0a", null ]
+];

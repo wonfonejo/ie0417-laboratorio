@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1functor__traits_3_01scalar__atan2__op_3_01_lhs_scalar_00_01_rhs_scalar_01_4_01_4 =
+[
+    [ "Scalar", "struct_eigen_1_1internal_1_1functor__traits_3_01scalar__atan2__op_3_01_lhs_scalar_00_01_rhs_scalar_01_4_01_4.html#a7d2d8ca5bf7fa7f74e9dd0d2f3ad9d88", null ]
+];

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>IE0417 - Documentación automática</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #1f2937;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #111827, #1f3a5f);
+            color: white;
+            padding: 70px 25px 90px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            margin: 0;
+            font-size: 2.6rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 18px auto 0;
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: #dbe4f0;
+        }
+
+        .course {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.12);
+            font-size: 0.9rem;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: -45px auto 60px;
+            padding: 0 25px;
+        }
+
+        .docs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            background: #eef2ff;
+            color: #334155;
+            margin-bottom: 14px;
+        }
+
+        .card h2 {
+            margin: 0 0 12px;
+            font-size: 1.6rem;
+        }
+
+        .card p {
+            color: #5b6472;
+            line-height: 1.7;
+        }
+
+        .project-info {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            line-height: 1.7;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 11px 18px;
+            border-radius: 8px;
+            background: #1f3a5f;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        .button:hover {
+            background: #142a45;
+        }
+
+        .summary {
+            margin-top: 35px;
+            background: white;
+            padding: 25px 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+        }
+
+        .summary h2 {
+            margin-top: 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #6b7280;
+            padding: 30px;
+            font-size: 0.9rem;
+        }
+
+        code {
+            background: #eef2f7;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 750px) {
+            .docs {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hero">
+
+        <div class="course">
+            IE0417 · Diseño de Software para Ingeniería
+        </div>
+
+        <h1>
+            Control de versiones y documentación automática
+        </h1>
+
+        <p>
+            Sitio del laboratorio dedicado a la generación y comparación de
+            documentación técnica para proyectos de software libre utilizando
+            Doxygen y Sphinx.
+        </p>
+
+    </header>
+
+    <main>
+
+        <section class="docs">
+
+            <article class="card">
+
+                <span class="tag">C++ · Doxygen</span>
+
+                <h2>Eigen Core</h2>
+
+                <p>
+                    Documentación automática del subsistema Core de Eigen,
+                    una biblioteca de álgebra lineal y cálculo numérico
+                    ampliamente utilizada en aplicaciones científicas y de
+                    ingeniería.
+                </p>
+
+                <div class="project-info">
+                    <strong>Subsistema:</strong> Eigen/src/Core<br>
+                    <strong>Archivos:</strong> 221<br>
+                    <strong>Líneas de código:</strong> 92 368
+                </div>
+
+                <a class="button" href="cpp/index.html">
+                    Abrir documentación Doxygen →
+                </a>
+
+            </article>
+
+            <article class="card">
+
+                <span class="tag">Python · Sphinx</span>
+
+                <h2>python-control</h2>
+
+                <p>
+                    Documentación de la API de python-control, biblioteca
+                    orientada al análisis y diseño de sistemas dinámicos y
+                    sistemas de control.
+                </p>
+
+                <div class="project-info">
+                    <strong>Paquete:</strong> control<br>
+                    <strong>Archivos Python:</strong> 156<br>
+                    <strong>Líneas de código:</strong> 36 884
+                </div>
+
+                <a class="button" href="python/index.html">
+                    Abrir documentación Sphinx →
+                </a>
+
+            </article>
+
+        </section>
+
+        <section class="summary">
+
+            <h2>Sobre el laboratorio</h2>
+
+            <p>
+                El sitio reúne dos procesos independientes de documentación
+                automática. Doxygen se utilizó para analizar código C++ y sus
+                relaciones estructurales, mientras que Sphinx se utilizó para
+                generar una referencia de API a partir de módulos y docstrings
+                de Python.
+            </p>
+
+            <p>
+                Ambos resultados fueron generados mediante configuraciones
+                propias y forman parte del repositorio del laboratorio.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        IE0417 · Universidad de Costa Rica
+    </footer>
+
+</body>
+</html>

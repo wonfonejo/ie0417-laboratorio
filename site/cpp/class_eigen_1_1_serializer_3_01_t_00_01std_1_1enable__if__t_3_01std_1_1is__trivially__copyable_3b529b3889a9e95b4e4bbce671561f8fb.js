@@ -1,0 +1,6 @@
+var class_eigen_1_1_serializer_3_01_t_00_01std_1_1enable__if__t_3_01std_1_1is__trivially__copyable_3b529b3889a9e95b4e4bbce671561f8fb =
+[
+    [ "deserialize", "class_eigen_1_1_serializer_3_01_t_00_01std_1_1enable__if__t_3_01std_1_1is__trivially__copyable_3b529b3889a9e95b4e4bbce671561f8fb.html#a5e6ba2ecf99af23e5fde60840ffe41ed", null ],
+    [ "serialize", "class_eigen_1_1_serializer_3_01_t_00_01std_1_1enable__if__t_3_01std_1_1is__trivially__copyable_3b529b3889a9e95b4e4bbce671561f8fb.html#a73a84257835820b2b320dfdf023f8c4f", null ],
+    [ "size", "class_eigen_1_1_serializer_3_01_t_00_01std_1_1enable__if__t_3_01std_1_1is__trivially__copyable_3b529b3889a9e95b4e4bbce671561f8fb.html#a08c7443b295486c6d09e876d0c4b5bb3", null ]
+];

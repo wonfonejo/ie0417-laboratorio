@@ -1,0 +1,964 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="control.flatsys package" href="control.flatsys.html"><link rel="prev" title="control" href="modules.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>control package - python-control commit a7754794 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">python-control commit a7754794 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">python-control commit a7754794 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Descripción general</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">control</a><input aria-label="Toggle navigation of control" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children current-page"><a class="current reference internal" href="#">control package</a><input aria-label="Toggle navigation of control package" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.flatsys.html">control.flatsys package</a><input aria-label="Toggle navigation of control.flatsys package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.basis.html">control.flatsys.basis module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bezier.html">control.flatsys.bezier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bspline.html">control.flatsys.bspline module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html">control.flatsys.flatsys module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.linflat.html">control.flatsys.linflat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.poly.html">control.flatsys.poly module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.systraj.html">control.flatsys.systraj module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.matlab.html">control.matlab package</a><input aria-label="Toggle navigation of control.matlab package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html">control.matlab.timeresp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html">control.matlab.wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.bdalg.html">control.bdalg module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.canonical.html">control.canonical module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.config.html">control.config module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html">control.ctrlplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlutil.html">control.ctrlutil module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.delay.html">control.delay module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html">control.descfcn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.dtime.html">control.dtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.exception.html">control.exception module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html">control.frdata module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.freqplot.html">control.freqplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.grid.html">control.grid module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html">control.iosys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html">control.lti module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.margins.html">control.margins module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.mateqn.html">control.mateqn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.modelsimp.html">control.modelsimp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nichols.html">control.nichols module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html">control.nlsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html">control.optimal module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.passivity.html">control.passivity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.phaseplot.html">control.phaseplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html">control.pzmap module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.rlocus.html">control.rlocus module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.robust.html">control.robust module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sisotool.html">control.sisotool module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statefbk.html">control.statefbk module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html">control.statesp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.stochsys.html">control.stochsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sysnorm.html">control.sysnorm module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeplot.html">control.timeplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html">control.timeresp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html">control.xferfcn module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/control.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="control-package">
+<h1>control package<a class="headerlink" href="#control-package" title="Link to this heading">¶</a></h1>
+<section id="subpackages">
+<h2>Subpackages<a class="headerlink" href="#subpackages" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="control.flatsys.html">control.flatsys package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.flatsys.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.flatsys.basis.html">control.flatsys.basis module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.basis.html#control.flatsys.basis.BasisFamily"><code class="docutils literal notranslate"><span class="pre">BasisFamily</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.flatsys.bezier.html">control.flatsys.bezier module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bezier.html#control.flatsys.bezier.BezierFamily"><code class="docutils literal notranslate"><span class="pre">BezierFamily</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.flatsys.bspline.html">control.flatsys.bspline module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bspline.html#control.flatsys.bspline.BSplineFamily"><code class="docutils literal notranslate"><span class="pre">BSplineFamily</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.flatsys.flatsys.html">control.flatsys.flatsys module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html#control.flatsys.flatsys.FlatSystem"><code class="docutils literal notranslate"><span class="pre">FlatSystem</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html#control.flatsys.flatsys.flatsys"><code class="docutils literal notranslate"><span class="pre">flatsys()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html#control.flatsys.flatsys.point_to_point"><code class="docutils literal notranslate"><span class="pre">point_to_point()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html#control.flatsys.flatsys.solve_flat_ocp"><code class="docutils literal notranslate"><span class="pre">solve_flat_ocp()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html#control.flatsys.flatsys.solve_flat_optimal"><code class="docutils literal notranslate"><span class="pre">solve_flat_optimal()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.flatsys.linflat.html">control.flatsys.linflat module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.linflat.html#control.flatsys.linflat.LinearFlatSystem"><code class="docutils literal notranslate"><span class="pre">LinearFlatSystem</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.flatsys.poly.html">control.flatsys.poly module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.poly.html#control.flatsys.poly.PolyFamily"><code class="docutils literal notranslate"><span class="pre">PolyFamily</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.flatsys.systraj.html">control.flatsys.systraj module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.systraj.html#control.flatsys.systraj.SystemTrajectory"><code class="docutils literal notranslate"><span class="pre">SystemTrajectory</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.flatsys.html#module-control.flatsys">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.matlab.html">control.matlab package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.matlab.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.matlab.timeresp.html">control.matlab.timeresp module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html#control.matlab.timeresp.impulse"><code class="docutils literal notranslate"><span class="pre">impulse()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html#control.matlab.timeresp.initial"><code class="docutils literal notranslate"><span class="pre">initial()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html#control.matlab.timeresp.lsim"><code class="docutils literal notranslate"><span class="pre">lsim()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html#control.matlab.timeresp.step"><code class="docutils literal notranslate"><span class="pre">step()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html#control.matlab.timeresp.stepinfo"><code class="docutils literal notranslate"><span class="pre">stepinfo()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.matlab.wrappers.html">control.matlab.wrappers module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html#control.matlab.wrappers.bode"><code class="docutils literal notranslate"><span class="pre">bode()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html#control.matlab.wrappers.connect"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html#control.matlab.wrappers.dcgain"><code class="docutils literal notranslate"><span class="pre">dcgain()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html#control.matlab.wrappers.ngrid"><code class="docutils literal notranslate"><span class="pre">ngrid()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html#control.matlab.wrappers.nyquist"><code class="docutils literal notranslate"><span class="pre">nyquist()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html#control.matlab.wrappers.pzmap"><code class="docutils literal notranslate"><span class="pre">pzmap()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html#control.matlab.wrappers.rlocus"><code class="docutils literal notranslate"><span class="pre">rlocus()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.matlab.html#module-control.matlab">Module contents</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="control.bdalg.html">control.bdalg module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.bdalg.html#control.bdalg.append"><code class="docutils literal notranslate"><span class="pre">append()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.bdalg.html#control.bdalg.combine_tf"><code class="docutils literal notranslate"><span class="pre">combine_tf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.bdalg.html#control.bdalg.connect"><code class="docutils literal notranslate"><span class="pre">connect()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.bdalg.html#control.bdalg.feedback"><code class="docutils literal notranslate"><span class="pre">feedback()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.bdalg.html#control.bdalg.negate"><code class="docutils literal notranslate"><span class="pre">negate()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.bdalg.html#control.bdalg.parallel"><code class="docutils literal notranslate"><span class="pre">parallel()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.bdalg.html#control.bdalg.series"><code class="docutils literal notranslate"><span class="pre">series()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.bdalg.html#control.bdalg.split_tf"><code class="docutils literal notranslate"><span class="pre">split_tf()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.canonical.html">control.canonical module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.canonical.html#control.canonical.bdschur"><code class="docutils literal notranslate"><span class="pre">bdschur()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.canonical.html#control.canonical.canonical_form"><code class="docutils literal notranslate"><span class="pre">canonical_form()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.canonical.html#control.canonical.modal_form"><code class="docutils literal notranslate"><span class="pre">modal_form()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.canonical.html#control.canonical.observable_form"><code class="docutils literal notranslate"><span class="pre">observable_form()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.canonical.html#control.canonical.reachable_form"><code class="docutils literal notranslate"><span class="pre">reachable_form()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.canonical.html#control.canonical.similarity_transform"><code class="docutils literal notranslate"><span class="pre">similarity_transform()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.config.html">control.config module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.config.html#control.config.reset_defaults"><code class="docutils literal notranslate"><span class="pre">reset_defaults()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.config.html#control.config.set_defaults"><code class="docutils literal notranslate"><span class="pre">set_defaults()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.config.html#control.config.use_fbs_defaults"><code class="docutils literal notranslate"><span class="pre">use_fbs_defaults()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.config.html#control.config.use_legacy_defaults"><code class="docutils literal notranslate"><span class="pre">use_legacy_defaults()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.config.html#control.config.use_matlab_defaults"><code class="docutils literal notranslate"><span class="pre">use_matlab_defaults()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.ctrlplot.html">control.ctrlplot module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.ctrlplot.html#control.ctrlplot.ControlPlot"><code class="docutils literal notranslate"><span class="pre">ControlPlot</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html#control.ctrlplot.ControlPlot.reshape"><code class="docutils literal notranslate"><span class="pre">ControlPlot.reshape()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html#control.ctrlplot.ControlPlot.set_plot_title"><code class="docutils literal notranslate"><span class="pre">ControlPlot.set_plot_title()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html#control.ctrlplot.ControlPlot.shape"><code class="docutils literal notranslate"><span class="pre">ControlPlot.shape</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.ctrlplot.html#control.ctrlplot.get_plot_axes"><code class="docutils literal notranslate"><span class="pre">get_plot_axes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.ctrlplot.html#control.ctrlplot.pole_zero_subplots"><code class="docutils literal notranslate"><span class="pre">pole_zero_subplots()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.ctrlplot.html#control.ctrlplot.reset_rcParams"><code class="docutils literal notranslate"><span class="pre">reset_rcParams()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.ctrlplot.html#control.ctrlplot.suptitle"><code class="docutils literal notranslate"><span class="pre">suptitle()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.ctrlutil.html">control.ctrlutil module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.ctrlutil.html#control.ctrlutil.db2mag"><code class="docutils literal notranslate"><span class="pre">db2mag()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.ctrlutil.html#control.ctrlutil.issys"><code class="docutils literal notranslate"><span class="pre">issys()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.ctrlutil.html#control.ctrlutil.mag2db"><code class="docutils literal notranslate"><span class="pre">mag2db()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.ctrlutil.html#control.ctrlutil.unwrap"><code class="docutils literal notranslate"><span class="pre">unwrap()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.delay.html">control.delay module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.delay.html#control.delay.pade"><code class="docutils literal notranslate"><span class="pre">pade()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.descfcn.html">control.descfcn module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.descfcn.html#control.descfcn.DescribingFunctionNonlinearity"><code class="docutils literal notranslate"><span class="pre">DescribingFunctionNonlinearity</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html#control.descfcn.DescribingFunctionNonlinearity.describing_function"><code class="docutils literal notranslate"><span class="pre">DescribingFunctionNonlinearity.describing_function()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.descfcn.html#control.descfcn.DescribingFunctionResponse"><code class="docutils literal notranslate"><span class="pre">DescribingFunctionResponse</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html#control.descfcn.DescribingFunctionResponse.plot"><code class="docutils literal notranslate"><span class="pre">DescribingFunctionResponse.plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.descfcn.html#control.descfcn.describing_function"><code class="docutils literal notranslate"><span class="pre">describing_function()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.descfcn.html#control.descfcn.describing_function_plot"><code class="docutils literal notranslate"><span class="pre">describing_function_plot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.descfcn.html#control.descfcn.describing_function_response"><code class="docutils literal notranslate"><span class="pre">describing_function_response()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.descfcn.html#control.descfcn.friction_backlash_nonlinearity"><code class="docutils literal notranslate"><span class="pre">friction_backlash_nonlinearity</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html#control.descfcn.friction_backlash_nonlinearity.describing_function"><code class="docutils literal notranslate"><span class="pre">friction_backlash_nonlinearity.describing_function()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.descfcn.html#control.descfcn.relay_hysteresis_nonlinearity"><code class="docutils literal notranslate"><span class="pre">relay_hysteresis_nonlinearity</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html#control.descfcn.relay_hysteresis_nonlinearity.describing_function"><code class="docutils literal notranslate"><span class="pre">relay_hysteresis_nonlinearity.describing_function()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.descfcn.html#control.descfcn.saturation_nonlinearity"><code class="docutils literal notranslate"><span class="pre">saturation_nonlinearity</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html#control.descfcn.saturation_nonlinearity.describing_function"><code class="docutils literal notranslate"><span class="pre">saturation_nonlinearity.describing_function()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.dtime.html">control.dtime module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.dtime.html#control.dtime.c2d"><code class="docutils literal notranslate"><span class="pre">c2d()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.dtime.html#control.dtime.sample_system"><code class="docutils literal notranslate"><span class="pre">sample_system()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.exception.html">control.exception module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.exception.html#control.exception.ControlArgument"><code class="docutils literal notranslate"><span class="pre">ControlArgument</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.exception.html#control.exception.ControlDimension"><code class="docutils literal notranslate"><span class="pre">ControlDimension</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.exception.html#control.exception.ControlIndexError"><code class="docutils literal notranslate"><span class="pre">ControlIndexError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.exception.html#control.exception.ControlMIMONotImplemented"><code class="docutils literal notranslate"><span class="pre">ControlMIMONotImplemented</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.exception.html#control.exception.ControlNotImplemented"><code class="docutils literal notranslate"><span class="pre">ControlNotImplemented</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.exception.html#control.exception.ControlSlycot"><code class="docutils literal notranslate"><span class="pre">ControlSlycot</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.exception.html#control.exception.cvxopt_check"><code class="docutils literal notranslate"><span class="pre">cvxopt_check()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.exception.html#control.exception.pandas_check"><code class="docutils literal notranslate"><span class="pre">pandas_check()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.exception.html#control.exception.slycot_check"><code class="docutils literal notranslate"><span class="pre">slycot_check()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.frdata.html">control.frdata module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.frdata.html#control.frdata.FRD"><code class="docutils literal notranslate"><span class="pre">FRD</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.append"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.append()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.complex"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.complex</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.eval"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.eval()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.feedback"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.feedback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.freqresp"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.freqresp()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.frequency"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.frequency</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.fresp"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.fresp</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.magnitude"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.magnitude</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.ninputs"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.ninputs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.noutputs"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.noutputs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.phase"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.phase</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.plot"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.plot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.response"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.response</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.squeeze"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.squeeze</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html#control.frdata.FrequencyResponseData.to_pandas"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseData.to_pandas()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.frdata.html#control.frdata.frd"><code class="docutils literal notranslate"><span class="pre">frd()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.freqplot.html">control.freqplot module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.FrequencyResponseList"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseList</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.freqplot.html#control.freqplot.FrequencyResponseList.plot"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseList.plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.NyquistResponseData"><code class="docutils literal notranslate"><span class="pre">NyquistResponseData</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.freqplot.html#control.freqplot.NyquistResponseData.plot"><code class="docutils literal notranslate"><span class="pre">NyquistResponseData.plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.NyquistResponseList"><code class="docutils literal notranslate"><span class="pre">NyquistResponseList</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.freqplot.html#control.freqplot.NyquistResponseList.plot"><code class="docutils literal notranslate"><span class="pre">NyquistResponseList.plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.bode"><code class="docutils literal notranslate"><span class="pre">bode()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.bode_plot"><code class="docutils literal notranslate"><span class="pre">bode_plot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.gangof4"><code class="docutils literal notranslate"><span class="pre">gangof4()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.gangof4_plot"><code class="docutils literal notranslate"><span class="pre">gangof4_plot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.gangof4_response"><code class="docutils literal notranslate"><span class="pre">gangof4_response()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.nyquist"><code class="docutils literal notranslate"><span class="pre">nyquist()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.nyquist_plot"><code class="docutils literal notranslate"><span class="pre">nyquist_plot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.nyquist_response"><code class="docutils literal notranslate"><span class="pre">nyquist_response()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.singular_values_plot"><code class="docutils literal notranslate"><span class="pre">singular_values_plot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.freqplot.html#control.freqplot.singular_values_response"><code class="docutils literal notranslate"><span class="pre">singular_values_response()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.grid.html">control.grid module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.grid.html#control.grid.FormatterDMS"><code class="docutils literal notranslate"><span class="pre">FormatterDMS</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.grid.html#control.grid.ModifiedExtremeFinderCycle"><code class="docutils literal notranslate"><span class="pre">ModifiedExtremeFinderCycle</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.grid.html#control.grid.nogrid"><code class="docutils literal notranslate"><span class="pre">nogrid()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.grid.html#control.grid.sgrid"><code class="docutils literal notranslate"><span class="pre">sgrid()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.grid.html#control.grid.zgrid"><code class="docutils literal notranslate"><span class="pre">zgrid()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.iosys.html">control.iosys module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.copy"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.copy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.dt"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.dt</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.find_input"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.find_input()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.find_inputs"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.find_inputs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.find_output"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.find_output()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.find_outputs"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.find_outputs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.find_state"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.find_state()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.find_states"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.find_states()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.input_labels"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.input_labels</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.isctime"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.isctime()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.isdtime"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.isdtime()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.issiso"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.issiso()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.ninputs"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.ninputs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.noutputs"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.noutputs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.nstates"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.nstates</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.output_labels"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.output_labels</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.repr_format"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.repr_format</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.set_inputs"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.set_inputs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.set_outputs"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.set_outputs()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.set_states"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.set_states()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.shape"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.shape</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.state_labels"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.state_labels</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html#control.iosys.InputOutputSystem.update_names"><code class="docutils literal notranslate"><span class="pre">InputOutputSystem.update_names()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.iosys.html#control.iosys.NamedSignal"><code class="docutils literal notranslate"><span class="pre">NamedSignal</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.iosys.html#control.iosys.common_timebase"><code class="docutils literal notranslate"><span class="pre">common_timebase()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.iosys.html#control.iosys.iosys_repr"><code class="docutils literal notranslate"><span class="pre">iosys_repr()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.iosys.html#control.iosys.isctime"><code class="docutils literal notranslate"><span class="pre">isctime()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.iosys.html#control.iosys.isdtime"><code class="docutils literal notranslate"><span class="pre">isdtime()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.iosys.html#control.iosys.issiso"><code class="docutils literal notranslate"><span class="pre">issiso()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.iosys.html#control.iosys.timebase"><code class="docutils literal notranslate"><span class="pre">timebase()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.lti.html">control.lti module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.lti.html#control.lti.LTI"><code class="docutils literal notranslate"><span class="pre">LTI</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.bandwidth"><code class="docutils literal notranslate"><span class="pre">LTI.bandwidth()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.bode_plot"><code class="docutils literal notranslate"><span class="pre">LTI.bode_plot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.damp"><code class="docutils literal notranslate"><span class="pre">LTI.damp()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.dcgain"><code class="docutils literal notranslate"><span class="pre">LTI.dcgain()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.feedback"><code class="docutils literal notranslate"><span class="pre">LTI.feedback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.forced_response"><code class="docutils literal notranslate"><span class="pre">LTI.forced_response()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.frequency_response"><code class="docutils literal notranslate"><span class="pre">LTI.frequency_response()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.impulse_response"><code class="docutils literal notranslate"><span class="pre">LTI.impulse_response()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.initial_response"><code class="docutils literal notranslate"><span class="pre">LTI.initial_response()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.ispassive"><code class="docutils literal notranslate"><span class="pre">LTI.ispassive()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.nichols_plot"><code class="docutils literal notranslate"><span class="pre">LTI.nichols_plot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.nyquist_plot"><code class="docutils literal notranslate"><span class="pre">LTI.nyquist_plot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.step_response"><code class="docutils literal notranslate"><span class="pre">LTI.step_response()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.to_ss"><code class="docutils literal notranslate"><span class="pre">LTI.to_ss()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html#control.lti.LTI.to_tf"><code class="docutils literal notranslate"><span class="pre">LTI.to_tf()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.lti.html#control.lti.bandwidth"><code class="docutils literal notranslate"><span class="pre">bandwidth()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.lti.html#control.lti.damp"><code class="docutils literal notranslate"><span class="pre">damp()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.lti.html#control.lti.dcgain"><code class="docutils literal notranslate"><span class="pre">dcgain()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.lti.html#control.lti.evalfr"><code class="docutils literal notranslate"><span class="pre">evalfr()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.lti.html#control.lti.freqresp"><code class="docutils literal notranslate"><span class="pre">freqresp()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.lti.html#control.lti.frequency_response"><code class="docutils literal notranslate"><span class="pre">frequency_response()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.lti.html#control.lti.poles"><code class="docutils literal notranslate"><span class="pre">poles()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.lti.html#control.lti.zeros"><code class="docutils literal notranslate"><span class="pre">zeros()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.margins.html">control.margins module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.margins.html#control.margins.disk_margins"><code class="docutils literal notranslate"><span class="pre">disk_margins()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.margins.html#control.margins.margin"><code class="docutils literal notranslate"><span class="pre">margin()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.margins.html#control.margins.phase_crossover_frequencies"><code class="docutils literal notranslate"><span class="pre">phase_crossover_frequencies()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.margins.html#control.margins.stability_margins"><code class="docutils literal notranslate"><span class="pre">stability_margins()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.mateqn.html">control.mateqn module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.mateqn.html#control.mateqn.care"><code class="docutils literal notranslate"><span class="pre">care()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.mateqn.html#control.mateqn.dare"><code class="docutils literal notranslate"><span class="pre">dare()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.mateqn.html#control.mateqn.dlyap"><code class="docutils literal notranslate"><span class="pre">dlyap()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.mateqn.html#control.mateqn.lyap"><code class="docutils literal notranslate"><span class="pre">lyap()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.modelsimp.html">control.modelsimp module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.balanced_reduction"><code class="docutils literal notranslate"><span class="pre">balanced_reduction()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.balred"><code class="docutils literal notranslate"><span class="pre">balred()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.eigensys_realization"><code class="docutils literal notranslate"><span class="pre">eigensys_realization()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.era"><code class="docutils literal notranslate"><span class="pre">era()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.hankel_singular_values"><code class="docutils literal notranslate"><span class="pre">hankel_singular_values()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.hsvd"><code class="docutils literal notranslate"><span class="pre">hsvd()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.markov"><code class="docutils literal notranslate"><span class="pre">markov()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.minimal_realization"><code class="docutils literal notranslate"><span class="pre">minimal_realization()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.minreal"><code class="docutils literal notranslate"><span class="pre">minreal()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.model_reduction"><code class="docutils literal notranslate"><span class="pre">model_reduction()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.modelsimp.html#control.modelsimp.modred"><code class="docutils literal notranslate"><span class="pre">modred()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.nichols.html">control.nichols module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.nichols.html#control.nichols.nichols"><code class="docutils literal notranslate"><span class="pre">nichols()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.nichols.html#control.nichols.nichols_grid"><code class="docutils literal notranslate"><span class="pre">nichols_grid()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.nichols.html#control.nichols.nichols_plot"><code class="docutils literal notranslate"><span class="pre">nichols_plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.nlsys.html">control.nlsys module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.nlsys.html#control.nlsys.InterconnectedSystem"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html#control.nlsys.InterconnectedSystem.check_unused_signals"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.check_unused_signals()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html#control.nlsys.InterconnectedSystem.connection_table"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.connection_table()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html#control.nlsys.InterconnectedSystem.set_connect_map"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.set_connect_map()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html#control.nlsys.InterconnectedSystem.set_input_map"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.set_input_map()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html#control.nlsys.InterconnectedSystem.set_output_map"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.set_output_map()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html#control.nlsys.InterconnectedSystem.unused_signals"><code class="docutils literal notranslate"><span class="pre">InterconnectedSystem.unused_signals()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.nlsys.html#control.nlsys.NonlinearIOSystem"><code class="docutils literal notranslate"><span class="pre">NonlinearIOSystem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html#control.nlsys.NonlinearIOSystem.dynamics"><code class="docutils literal notranslate"><span class="pre">NonlinearIOSystem.dynamics()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html#control.nlsys.NonlinearIOSystem.feedback"><code class="docutils literal notranslate"><span class="pre">NonlinearIOSystem.feedback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html#control.nlsys.NonlinearIOSystem.linearize"><code class="docutils literal notranslate"><span class="pre">NonlinearIOSystem.linearize()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html#control.nlsys.NonlinearIOSystem.output"><code class="docutils literal notranslate"><span class="pre">NonlinearIOSystem.output()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.nlsys.html#control.nlsys.OperatingPoint"><code class="docutils literal notranslate"><span class="pre">OperatingPoint</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.nlsys.html#control.nlsys.connection_table"><code class="docutils literal notranslate"><span class="pre">connection_table()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.nlsys.html#control.nlsys.find_eqpt"><code class="docutils literal notranslate"><span class="pre">find_eqpt()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.nlsys.html#control.nlsys.find_operating_point"><code class="docutils literal notranslate"><span class="pre">find_operating_point()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.nlsys.html#control.nlsys.input_output_response"><code class="docutils literal notranslate"><span class="pre">input_output_response()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.nlsys.html#control.nlsys.interconnect"><code class="docutils literal notranslate"><span class="pre">interconnect()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.nlsys.html#control.nlsys.linearize"><code class="docutils literal notranslate"><span class="pre">linearize()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.nlsys.html#control.nlsys.nlsys"><code class="docutils literal notranslate"><span class="pre">nlsys()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.optimal.html">control.optimal module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.OptimalControlProblem"><code class="docutils literal notranslate"><span class="pre">OptimalControlProblem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html#control.optimal.OptimalControlProblem.compute_mpc"><code class="docutils literal notranslate"><span class="pre">OptimalControlProblem.compute_mpc()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html#control.optimal.OptimalControlProblem.compute_trajectory"><code class="docutils literal notranslate"><span class="pre">OptimalControlProblem.compute_trajectory()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html#control.optimal.OptimalControlProblem.create_mpc_iosystem"><code class="docutils literal notranslate"><span class="pre">OptimalControlProblem.create_mpc_iosystem()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.OptimalControlResult"><code class="docutils literal notranslate"><span class="pre">OptimalControlResult</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.OptimalEstimationProblem"><code class="docutils literal notranslate"><span class="pre">OptimalEstimationProblem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html#control.optimal.OptimalEstimationProblem.compute_estimate"><code class="docutils literal notranslate"><span class="pre">OptimalEstimationProblem.compute_estimate()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html#control.optimal.OptimalEstimationProblem.create_mhe_iosystem"><code class="docutils literal notranslate"><span class="pre">OptimalEstimationProblem.create_mhe_iosystem()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.OptimalEstimationResult"><code class="docutils literal notranslate"><span class="pre">OptimalEstimationResult</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.create_mpc_iosystem"><code class="docutils literal notranslate"><span class="pre">create_mpc_iosystem()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.disturbance_range_constraint"><code class="docutils literal notranslate"><span class="pre">disturbance_range_constraint()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.gaussian_likelihood_cost"><code class="docutils literal notranslate"><span class="pre">gaussian_likelihood_cost()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.input_poly_constraint"><code class="docutils literal notranslate"><span class="pre">input_poly_constraint()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.input_range_constraint"><code class="docutils literal notranslate"><span class="pre">input_range_constraint()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.output_poly_constraint"><code class="docutils literal notranslate"><span class="pre">output_poly_constraint()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.output_range_constraint"><code class="docutils literal notranslate"><span class="pre">output_range_constraint()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.quadratic_cost"><code class="docutils literal notranslate"><span class="pre">quadratic_cost()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.solve_ocp"><code class="docutils literal notranslate"><span class="pre">solve_ocp()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.solve_oep"><code class="docutils literal notranslate"><span class="pre">solve_oep()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.solve_optimal_estimate"><code class="docutils literal notranslate"><span class="pre">solve_optimal_estimate()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.solve_optimal_trajectory"><code class="docutils literal notranslate"><span class="pre">solve_optimal_trajectory()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.state_poly_constraint"><code class="docutils literal notranslate"><span class="pre">state_poly_constraint()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.optimal.html#control.optimal.state_range_constraint"><code class="docutils literal notranslate"><span class="pre">state_range_constraint()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.passivity.html">control.passivity module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.passivity.html#control.passivity.get_input_ff_index"><code class="docutils literal notranslate"><span class="pre">get_input_ff_index()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.passivity.html#control.passivity.get_output_fb_index"><code class="docutils literal notranslate"><span class="pre">get_output_fb_index()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.passivity.html#control.passivity.ispassive"><code class="docutils literal notranslate"><span class="pre">ispassive()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.passivity.html#control.passivity.solve_passivity_LMI"><code class="docutils literal notranslate"><span class="pre">solve_passivity_LMI()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.phaseplot.html">control.phaseplot module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.phaseplot.html#control.phaseplot.box_grid"><code class="docutils literal notranslate"><span class="pre">box_grid()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.phaseplot.html#control.phaseplot.phase_plane_plot"><code class="docutils literal notranslate"><span class="pre">phase_plane_plot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.phaseplot.html#control.phaseplot.phase_plot"><code class="docutils literal notranslate"><span class="pre">phase_plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.pzmap.html">control.pzmap module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.pzmap.html#control.pzmap.PoleZeroData"><code class="docutils literal notranslate"><span class="pre">PoleZeroData</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html#control.pzmap.PoleZeroData.plot"><code class="docutils literal notranslate"><span class="pre">PoleZeroData.plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.pzmap.html#control.pzmap.PoleZeroList"><code class="docutils literal notranslate"><span class="pre">PoleZeroList</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html#control.pzmap.PoleZeroList.plot"><code class="docutils literal notranslate"><span class="pre">PoleZeroList.plot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html#control.pzmap.PoleZeroList.replot"><code class="docutils literal notranslate"><span class="pre">PoleZeroList.replot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.pzmap.html#control.pzmap.pole_zero_map"><code class="docutils literal notranslate"><span class="pre">pole_zero_map()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.pzmap.html#control.pzmap.pole_zero_plot"><code class="docutils literal notranslate"><span class="pre">pole_zero_plot()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.pzmap.html#control.pzmap.pzmap"><code class="docutils literal notranslate"><span class="pre">pzmap()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.rlocus.html">control.rlocus module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.rlocus.html#control.rlocus.rlocus"><code class="docutils literal notranslate"><span class="pre">rlocus()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.rlocus.html#control.rlocus.root_locus"><code class="docutils literal notranslate"><span class="pre">root_locus()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.rlocus.html#control.rlocus.root_locus_map"><code class="docutils literal notranslate"><span class="pre">root_locus_map()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.rlocus.html#control.rlocus.root_locus_plot"><code class="docutils literal notranslate"><span class="pre">root_locus_plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.robust.html">control.robust module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.robust.html#control.robust.augw"><code class="docutils literal notranslate"><span class="pre">augw()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.robust.html#control.robust.h2syn"><code class="docutils literal notranslate"><span class="pre">h2syn()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.robust.html#control.robust.hinfsyn"><code class="docutils literal notranslate"><span class="pre">hinfsyn()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.robust.html#control.robust.mixsyn"><code class="docutils literal notranslate"><span class="pre">mixsyn()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.sisotool.html">control.sisotool module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.sisotool.html#control.sisotool.rootlocus_pid_designer"><code class="docutils literal notranslate"><span class="pre">rootlocus_pid_designer()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.sisotool.html#control.sisotool.sisotool"><code class="docutils literal notranslate"><span class="pre">sisotool()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.statefbk.html">control.statefbk module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.statefbk.html#control.statefbk.acker"><code class="docutils literal notranslate"><span class="pre">acker()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statefbk.html#control.statefbk.create_statefbk_iosystem"><code class="docutils literal notranslate"><span class="pre">create_statefbk_iosystem()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statefbk.html#control.statefbk.ctrb"><code class="docutils literal notranslate"><span class="pre">ctrb()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statefbk.html#control.statefbk.dlqr"><code class="docutils literal notranslate"><span class="pre">dlqr()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statefbk.html#control.statefbk.gram"><code class="docutils literal notranslate"><span class="pre">gram()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statefbk.html#control.statefbk.lqr"><code class="docutils literal notranslate"><span class="pre">lqr()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statefbk.html#control.statefbk.obsv"><code class="docutils literal notranslate"><span class="pre">obsv()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statefbk.html#control.statefbk.place"><code class="docutils literal notranslate"><span class="pre">place()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statefbk.html#control.statefbk.place_acker"><code class="docutils literal notranslate"><span class="pre">place_acker()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statefbk.html#control.statefbk.place_varga"><code class="docutils literal notranslate"><span class="pre">place_varga()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.statesp.html">control.statesp module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.LinearICSystem"><code class="docutils literal notranslate"><span class="pre">LinearICSystem</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.LinearICSystem.states"><code class="docutils literal notranslate"><span class="pre">LinearICSystem.states</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace"><code class="docutils literal notranslate"><span class="pre">StateSpace</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.A"><code class="docutils literal notranslate"><span class="pre">StateSpace.A</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.B"><code class="docutils literal notranslate"><span class="pre">StateSpace.B</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.C"><code class="docutils literal notranslate"><span class="pre">StateSpace.C</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.D"><code class="docutils literal notranslate"><span class="pre">StateSpace.D</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.append"><code class="docutils literal notranslate"><span class="pre">StateSpace.append()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.dcgain"><code class="docutils literal notranslate"><span class="pre">StateSpace.dcgain()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.dynamics"><code class="docutils literal notranslate"><span class="pre">StateSpace.dynamics()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.feedback"><code class="docutils literal notranslate"><span class="pre">StateSpace.feedback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.freqresp"><code class="docutils literal notranslate"><span class="pre">StateSpace.freqresp()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.horner"><code class="docutils literal notranslate"><span class="pre">StateSpace.horner()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.initial_response"><code class="docutils literal notranslate"><span class="pre">StateSpace.initial_response()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.lft"><code class="docutils literal notranslate"><span class="pre">StateSpace.lft()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.minreal"><code class="docutils literal notranslate"><span class="pre">StateSpace.minreal()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.ninputs"><code class="docutils literal notranslate"><span class="pre">StateSpace.ninputs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.noutputs"><code class="docutils literal notranslate"><span class="pre">StateSpace.noutputs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.nstates"><code class="docutils literal notranslate"><span class="pre">StateSpace.nstates</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.output"><code class="docutils literal notranslate"><span class="pre">StateSpace.output()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.poles"><code class="docutils literal notranslate"><span class="pre">StateSpace.poles()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.returnScipySignalLTI"><code class="docutils literal notranslate"><span class="pre">StateSpace.returnScipySignalLTI()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.sample"><code class="docutils literal notranslate"><span class="pre">StateSpace.sample()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.slycot_laub"><code class="docutils literal notranslate"><span class="pre">StateSpace.slycot_laub()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.states"><code class="docutils literal notranslate"><span class="pre">StateSpace.states</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html#control.statesp.StateSpace.zeros"><code class="docutils literal notranslate"><span class="pre">StateSpace.zeros()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.drss"><code class="docutils literal notranslate"><span class="pre">drss()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.linfnorm"><code class="docutils literal notranslate"><span class="pre">linfnorm()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.rss"><code class="docutils literal notranslate"><span class="pre">rss()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.ss"><code class="docutils literal notranslate"><span class="pre">ss()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.ss2io"><code class="docutils literal notranslate"><span class="pre">ss2io()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.ssdata"><code class="docutils literal notranslate"><span class="pre">ssdata()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.summing_junction"><code class="docutils literal notranslate"><span class="pre">summing_junction()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.tf2io"><code class="docutils literal notranslate"><span class="pre">tf2io()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.statesp.html#control.statesp.tf2ss"><code class="docutils literal notranslate"><span class="pre">tf2ss()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.stochsys.html">control.stochsys module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.stochsys.html#control.stochsys.correlation"><code class="docutils literal notranslate"><span class="pre">correlation()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.stochsys.html#control.stochsys.create_estimator_iosystem"><code class="docutils literal notranslate"><span class="pre">create_estimator_iosystem()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.stochsys.html#control.stochsys.dlqe"><code class="docutils literal notranslate"><span class="pre">dlqe()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.stochsys.html#control.stochsys.lqe"><code class="docutils literal notranslate"><span class="pre">lqe()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.stochsys.html#control.stochsys.white_noise"><code class="docutils literal notranslate"><span class="pre">white_noise()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.sysnorm.html">control.sysnorm module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.sysnorm.html#control.sysnorm.norm"><code class="docutils literal notranslate"><span class="pre">norm()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.sysnorm.html#control.sysnorm.system_norm"><code class="docutils literal notranslate"><span class="pre">system_norm()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.timeplot.html">control.timeplot module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.timeplot.html#control.timeplot.combine_time_responses"><code class="docutils literal notranslate"><span class="pre">combine_time_responses()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.timeplot.html#control.timeplot.time_response_plot"><code class="docutils literal notranslate"><span class="pre">time_response_plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.timeresp.html">control.timeresp module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.timeresp.html#control.timeresp.TimeResponseData"><code class="docutils literal notranslate"><span class="pre">TimeResponseData</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html#control.timeresp.TimeResponseData.inputs"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.inputs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html#control.timeresp.TimeResponseData.outputs"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.outputs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html#control.timeresp.TimeResponseData.plot"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.plot()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html#control.timeresp.TimeResponseData.squeeze"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.squeeze</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html#control.timeresp.TimeResponseData.states"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.states</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html#control.timeresp.TimeResponseData.time"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.time</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html#control.timeresp.TimeResponseData.to_pandas"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.to_pandas()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.timeresp.html#control.timeresp.TimeResponseList"><code class="docutils literal notranslate"><span class="pre">TimeResponseList</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html#control.timeresp.TimeResponseList.plot"><code class="docutils literal notranslate"><span class="pre">TimeResponseList.plot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.timeresp.html#control.timeresp.forced_response"><code class="docutils literal notranslate"><span class="pre">forced_response()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.timeresp.html#control.timeresp.impulse_response"><code class="docutils literal notranslate"><span class="pre">impulse_response()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.timeresp.html#control.timeresp.initial_response"><code class="docutils literal notranslate"><span class="pre">initial_response()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.timeresp.html#control.timeresp.step_info"><code class="docutils literal notranslate"><span class="pre">step_info()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.timeresp.html#control.timeresp.step_response"><code class="docutils literal notranslate"><span class="pre">step_response()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="control.xferfcn.html">control.xferfcn module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction"><code class="docutils literal notranslate"><span class="pre">TransferFunction</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.append"><code class="docutils literal notranslate"><span class="pre">TransferFunction.append()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.dcgain"><code class="docutils literal notranslate"><span class="pre">TransferFunction.dcgain()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.den"><code class="docutils literal notranslate"><span class="pre">TransferFunction.den</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.den_array"><code class="docutils literal notranslate"><span class="pre">TransferFunction.den_array</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.den_list"><code class="docutils literal notranslate"><span class="pre">TransferFunction.den_list</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.feedback"><code class="docutils literal notranslate"><span class="pre">TransferFunction.feedback()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.freqresp"><code class="docutils literal notranslate"><span class="pre">TransferFunction.freqresp()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.horner"><code class="docutils literal notranslate"><span class="pre">TransferFunction.horner()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.minreal"><code class="docutils literal notranslate"><span class="pre">TransferFunction.minreal()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.ninputs"><code class="docutils literal notranslate"><span class="pre">TransferFunction.ninputs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.noutputs"><code class="docutils literal notranslate"><span class="pre">TransferFunction.noutputs</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.num"><code class="docutils literal notranslate"><span class="pre">TransferFunction.num</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.num_array"><code class="docutils literal notranslate"><span class="pre">TransferFunction.num_array</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.num_list"><code class="docutils literal notranslate"><span class="pre">TransferFunction.num_list</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.poles"><code class="docutils literal notranslate"><span class="pre">TransferFunction.poles()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.returnScipySignalLTI"><code class="docutils literal notranslate"><span class="pre">TransferFunction.returnScipySignalLTI()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.s"><code class="docutils literal notranslate"><span class="pre">TransferFunction.s</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.sample"><code class="docutils literal notranslate"><span class="pre">TransferFunction.sample()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.z"><code class="docutils literal notranslate"><span class="pre">TransferFunction.z</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.TransferFunction.zeros"><code class="docutils literal notranslate"><span class="pre">TransferFunction.zeros()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.ss2tf"><code class="docutils literal notranslate"><span class="pre">ss2tf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.tf"><code class="docutils literal notranslate"><span class="pre">tf()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.tfdata"><code class="docutils literal notranslate"><span class="pre">tfdata()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="control.xferfcn.html#control.xferfcn.zpk"><code class="docutils literal notranslate"><span class="pre">zpk()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="module-control">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-control" title="Link to this heading">¶</a></h2>
+<p>The Python Control Systems Library (python-control) provides common
+functions for analyzing and designing feedback control systems.</p>
+<p>The initial goal for the package is to implement all of the
+functionality required to work through the examples in the textbook
+<a class="reference external" href="https://fbsbook.org">Feedback Systems</a> by Astrom and Murray.  In
+addition to standard techniques available for linear control systems,
+support for nonlinear systems (including trajectory generation, gain
+scheduling, phase plane diagrams, and describing functions) is
+included.  A <span class="xref std std-ref">matlab-module</span> is available that provides many of
+the common functions corresponding to commands available in the MATLAB
+Control Systems Toolbox.</p>
+<p>Documentation is available in two forms: docstrings provided with the code,
+and the python-control User Guide, available from the <a class="reference external" href="https://www.python-control.org">python-control
+homepage</a>.</p>
+<p>The docstring examples assume the following import commands:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">control</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ct</span>
+</pre></div>
+</div>
+<section id="available-subpackages">
+<h3>Available subpackages<a class="headerlink" href="#available-subpackages" title="Link to this heading">¶</a></h3>
+<p>The main control package includes the most common functions used in
+analysis, design, and simulation of feedback control systems.  Several
+additional subpackages and modules are available that provide more
+specialized functionality:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="control.flatsys.html#module-control.flatsys" title="control.flatsys"><code class="xref py py-mod docutils literal notranslate"><span class="pre">flatsys</span></code></a>: Differentially flat systems</p></li>
+<li><p><a class="reference internal" href="control.matlab.html#module-control.matlab" title="control.matlab"><code class="xref py py-mod docutils literal notranslate"><span class="pre">matlab</span></code></a>: MATLAB compatibility module</p></li>
+<li><p><a class="reference internal" href="control.optimal.html#module-control.optimal" title="control.optimal"><code class="xref py py-mod docutils literal notranslate"><span class="pre">optimal</span></code></a>: Optimization-based control</p></li>
+<li><p><a class="reference internal" href="control.phaseplot.html#module-control.phaseplot" title="control.phaseplot"><code class="xref py py-mod docutils literal notranslate"><span class="pre">phaseplot</span></code></a>: 2D phase plane diagrams</p></li>
+</ul>
+<p>These subpackages and modules are described in more detail in the
+subpackage and module docstrings and in the User Guide.</p>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="control.flatsys.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">control.flatsys package</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="modules.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">control</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">control package</a><ul>
+<li><a class="reference internal" href="#subpackages">Subpackages</a></li>
+<li><a class="reference internal" href="#submodules">Submodules</a></li>
+<li><a class="reference internal" href="#module-control">Module contents</a><ul>
+<li><a class="reference internal" href="#available-subpackages">Available subpackages</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=b36d651a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

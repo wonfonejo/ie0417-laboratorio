@@ -1,0 +1,1655 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="control.grid module" href="control.grid.html"><link rel="prev" title="control.frdata module" href="control.frdata.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>control.freqplot module - python-control commit a7754794 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">python-control commit a7754794 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">python-control commit a7754794 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Descripción general</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">control</a><input aria-label="Toggle navigation of control" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="control.html">control package</a><input aria-label="Toggle navigation of control package" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.flatsys.html">control.flatsys package</a><input aria-label="Toggle navigation of control.flatsys package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.basis.html">control.flatsys.basis module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bezier.html">control.flatsys.bezier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bspline.html">control.flatsys.bspline module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html">control.flatsys.flatsys module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.linflat.html">control.flatsys.linflat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.poly.html">control.flatsys.poly module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.systraj.html">control.flatsys.systraj module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.matlab.html">control.matlab package</a><input aria-label="Toggle navigation of control.matlab package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html">control.matlab.timeresp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html">control.matlab.wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.bdalg.html">control.bdalg module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.canonical.html">control.canonical module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.config.html">control.config module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html">control.ctrlplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlutil.html">control.ctrlutil module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.delay.html">control.delay module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html">control.descfcn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.dtime.html">control.dtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.exception.html">control.exception module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html">control.frdata module</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">control.freqplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.grid.html">control.grid module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html">control.iosys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html">control.lti module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.margins.html">control.margins module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.mateqn.html">control.mateqn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.modelsimp.html">control.modelsimp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nichols.html">control.nichols module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html">control.nlsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html">control.optimal module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.passivity.html">control.passivity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.phaseplot.html">control.phaseplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html">control.pzmap module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.rlocus.html">control.rlocus module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.robust.html">control.robust module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sisotool.html">control.sisotool module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statefbk.html">control.statefbk module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html">control.statesp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.stochsys.html">control.stochsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sysnorm.html">control.sysnorm module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeplot.html">control.timeplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeresp.html">control.timeresp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html">control.xferfcn module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/control.freqplot.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-control.freqplot">
+<span id="control-freqplot-module"></span><h1>control.freqplot module<a class="headerlink" href="#module-control.freqplot" title="Link to this heading">¶</a></h1>
+<p>Frequency domain plots for control systems.</p>
+<p>This module contains some standard control system plots: Bode plots,
+Nyquist plots and other frequency response plots.  The code for
+Nichols charts is in nichols.py.  The code for pole-zero diagrams is
+in pzmap.py and rlocus.py.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="control.freqplot.FrequencyResponseList">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">FrequencyResponseList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#FrequencyResponseList"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.FrequencyResponseList" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
+<p>List of FrequencyResponseData objects with plotting capability.</p>
+<p>This class consists of a list of <cite>FrequencyResponseData</cite> objects.
+It is a subclass of the Python <cite>list</cite> class, with a <cite>plot</cite> method that
+plots the individual <cite>FrequencyResponseData</cite> objects.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="control.freqplot.FrequencyResponseList.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#FrequencyResponseList.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.FrequencyResponseList.plot" title="Link to this definition">¶</a></dt>
+<dd><p>Plot a list of frequency responses.</p>
+<p>See <cite>FrequencyResponseData.plot</cite> for details.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="control.freqplot.NyquistResponseData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">NyquistResponseData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">count</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">contour</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">response</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sysname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_contour</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#NyquistResponseData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.NyquistResponseData" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Nyquist response data object.</p>
+<p>Nyquist contour analysis allows the stability and robustness of a
+closed loop linear system to be evaluated using the open loop response
+of the loop transfer function.  The NyquistResponseData class is used
+by the <cite>nyquist_response</cite> function to return the
+response of a linear system along the Nyquist ‘D’ contour.  The
+response object can be used to obtain information about the Nyquist
+response or to generate a Nyquist plot.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>count</strong><span class="classifier">integer</span></dt><dd><p>Number of encirclements of the -1 point by the Nyquist curve for
+a system evaluated along the Nyquist contour.</p>
+</dd>
+<dt><strong>contour</strong><span class="classifier">complex array</span></dt><dd><p>The Nyquist ‘D’ contour, with appropriate indentations to avoid
+open loop poles and zeros near/on the imaginary axis.</p>
+</dd>
+<dt><strong>response</strong><span class="classifier">complex array</span></dt><dd><p>The value of the linear system under study along the Nyquist contour.</p>
+</dd>
+<dt><strong>dt</strong><span class="classifier">None or float</span></dt><dd><p>The system timebase.</p>
+</dd>
+<dt><strong>sysname</strong><span class="classifier">str</span></dt><dd><p>The name of the system being analyzed.</p>
+</dd>
+<dt><strong>return_contour</strong><span class="classifier">bool</span></dt><dd><p>If True, when the object is accessed as an iterable return two
+elements: <cite>count</cite> (number of encirclements) and <cite>contour</cite>.  If
+False (default), then return only <cite>count</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="control.freqplot.NyquistResponseData.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#NyquistResponseData.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.NyquistResponseData.plot" title="Link to this definition">¶</a></dt>
+<dd><p>Plot a list of Nyquist responses.</p>
+<p>See <cite>nyquist_plot</cite> for details.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="control.freqplot.NyquistResponseList">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">NyquistResponseList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#NyquistResponseList"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.NyquistResponseList" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
+<p>List of NyquistResponseData objects with plotting capability.</p>
+<p>This class consists of a list of <cite>NyquistResponseData</cite> objects.
+It is a subclass of the Python <cite>list</cite> class, with a <cite>plot</cite> method that
+plots the individual <cite>NyquistResponseData</cite> objects.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="control.freqplot.NyquistResponseList.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#NyquistResponseList.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.NyquistResponseList.plot" title="Link to this definition">¶</a></dt>
+<dd><p>Plot a list of Nyquist responses.</p>
+<p>See <cite>nyquist_plot</cite> for details.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.freqplot.bode">
+<span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">bode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fmt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_limits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_magnitude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_phase</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overlay_outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overlay_inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">magnitude_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">display_margins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margins_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'best'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sharex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sharey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#control.freqplot.bode" title="Link to this definition">¶</a></dt>
+<dd><p>Bode plot for a system.</p>
+<p>Plot the magnitude and phase of the frequency response over a
+(optional) frequency range.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>data</strong><span class="classifier">list of <cite>FrequencyResponseData</cite> or <cite>LTI</cite></span></dt><dd><p>List of LTI systems or <cite>FrequencyResponseData</cite> objects.  A
+single system or frequency response can also be passed.</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array_like, optional</span></dt><dd><p>Set of frequencies in rad/sec to plot over.  If not specified, this
+will be determined from the properties of the systems.  Ignored if
+<cite>data</cite> is not a list of systems.</p>
+</dd>
+<dt><strong>*fmt</strong><span class="classifier"><cite>matplotlib.pyplot.plot</cite> format string, optional</span></dt><dd><p>Passed to <cite>matplotlib</cite> as the format string for all lines in the plot.
+The <cite>omega</cite> parameter must be present (use omega=None if needed).</p>
+</dd>
+<dt><strong>dB</strong><span class="classifier">bool</span></dt><dd><p>If True, plot result in dB.  Default is False.</p>
+</dd>
+<dt><strong>Hz</strong><span class="classifier">bool</span></dt><dd><p>If True, plot frequency in Hz (omega must be provided in rad/sec).
+Default value (False) set by <cite>config.defaults[‘freqplot.Hz’]</cite>.</p>
+</dd>
+<dt><strong>deg</strong><span class="classifier">bool</span></dt><dd><p>If True, plot phase in degrees (else radians).  Default
+value (True) set by <cite>config.defaults[‘freqplot.deg’]</cite>.</p>
+</dd>
+<dt><strong>display_margins</strong><span class="classifier">bool or str</span></dt><dd><p>If True, draw gain and phase margin lines on the magnitude and phase
+graphs and display the margins at the top of the graph.  If set to
+‘overlay’, the values for the gain and phase margin are placed on
+the graph.  Setting <cite>display_margins</cite> turns off the axes grid, unless
+<cite>grid</cite> is explicitly set to True.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier"><cite>matplotlib.pyplot.plot</cite> keyword properties, optional</span></dt><dd><p>Additional keywords passed to <cite>matplotlib</cite> to specify line properties.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>cplt</strong><span class="classifier"><cite>ControlPlot</cite> object</span></dt><dd><p>Object containing the data that were plotted.  See <cite>ControlPlot</cite>
+for more detailed information.</p>
+</dd>
+<dt><strong>cplt.lines</strong><span class="classifier">Array of <cite>matplotlib.lines.Line2D</cite> objects</span></dt><dd><p>Array containing information on each line in the plot.  The shape
+of the array matches the subplots shape and the value of the array
+is a list of Line2D objects in that subplot.</p>
+</dd>
+<dt><strong>cplt.axes</strong><span class="classifier">2D ndarray of <cite>matplotlib.axes.Axes</cite></span></dt><dd><p>Axes for each subplot.</p>
+</dd>
+<dt><strong>cplt.figure</strong><span class="classifier"><cite>matplotlib.figure.Figure</cite></span></dt><dd><p>Figure containing the plot.</p>
+</dd>
+<dt><strong>cplt.legend</strong><span class="classifier">2D array of <cite>matplotlib.legend.Legend</cite></span></dt><dd><p>Legend object(s) contained in the plot.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>ax</strong><span class="classifier">array of <cite>matplotlib.axes.Axes</cite>, optional</span></dt><dd><p>The matplotlib axes to draw the figure on.  If not specified, the
+axes for the current figure are used or, if there is no current
+figure with the correct number and shape of axes, a new figure is
+created.  The shape of the array must match the shape of the
+plotted data.</p>
+</dd>
+<dt><strong>freq_label, magnitude_label, phase_label</strong><span class="classifier">str, optional</span></dt><dd><p>Labels to use for the frequency, magnitude, and phase axes.
+Defaults are set by <cite>config.defaults[‘freqplot.&lt;keyword&gt;’]</cite>.</p>
+</dd>
+<dt><strong>grid</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, plot grid lines on gain and phase plots.  Default is set by
+<cite>config.defaults[‘freqplot.grid’]</cite>.</p>
+</dd>
+<dt><strong>initial_phase</strong><span class="classifier">float, optional</span></dt><dd><p>Set the reference phase to use for the lowest frequency.  If set, the
+initial phase of the Bode plot will be set to the value closest to the
+value specified.  Units are in either degrees or radians, depending on
+the <cite>deg</cite> parameter. Default is -180 if wrap_phase is False, 0 if
+wrap_phase is True.</p>
+</dd>
+<dt><strong>label</strong><span class="classifier">str or array_like of str, optional</span></dt><dd><p>If present, replace automatically generated label(s) with the given
+label(s).  If sysdata is a list, strings should be specified for each
+system.  If MIMO, strings required for each system, output, and input.</p>
+</dd>
+<dt><strong>legend_map</strong><span class="classifier">array of str, optional</span></dt><dd><p>Location of the legend for multi-axes plots.  Specifies an array
+of legend location strings matching the shape of the subplots, with
+each entry being either None (for no legend) or a legend location
+string (see <cite>~matplotlib.pyplot.legend</cite>).</p>
+</dd>
+<dt><strong>legend_loc</strong><span class="classifier">int or str, optional</span></dt><dd><p>Include a legend in the given location. Default is ‘center right’,
+with no legend for a single response.  Use False to suppress legend.</p>
+</dd>
+<dt><strong>margins_method</strong><span class="classifier">str, optional</span></dt><dd><p>Method to use in computing margins (see <cite>stability_margins</cite>).</p>
+</dd>
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>. Ignored if
+data is not a list of systems.</p>
+</dd>
+<dt><strong>omega_num</strong><span class="classifier">int</span></dt><dd><p>Number of samples to use for the frequency range.  Defaults to
+<cite>config.defaults[‘freqplot.number_of_samples’]</cite>.  Ignored if data is
+not a list of systems.</p>
+</dd>
+<dt><strong>overlay_inputs, overlay_outputs</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to True, combine input and/or output signals onto a single
+plot and use line colors, labels, and a legend to distinguish them.</p>
+</dd>
+<dt><strong>plot</strong><span class="classifier">bool, optional</span></dt><dd><p>(legacy) If given, <cite>bode_plot</cite> returns the legacy return values
+of magnitude, phase, and frequency.  If False, just return the
+values with no plot.</p>
+</dd>
+<dt><strong>plot_magnitude, plot_phase</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to False, do not plot the magnitude or phase, respectively.</p>
+</dd>
+<dt><strong>rcParams</strong><span class="classifier">dict</span></dt><dd><p>Override the default parameters used for generating plots.
+Default is set by <cite>config.defaults[‘ctrlplot.rcParams’]</cite>.</p>
+</dd>
+<dt><strong>share_frequency, share_magnitude, share_phase</strong><span class="classifier">str or bool, optional</span></dt><dd><p>Determine whether and how axis limits are shared between the
+indicated variables.  Can be set set to ‘row’ to share across all
+subplots in a row, ‘col’ to set across all subplots in a column, or
+False to allow independent limits.  Note: if <cite>sharex</cite> is given,
+it sets the value of <cite>share_frequency</cite>; if <cite>sharey</cite> is given, it
+sets the value of both <cite>share_magnitude</cite> and <cite>share_phase</cite>.
+Default values are ‘row’ for <cite>share_magnitude</cite> and <cite>share_phase</cite>,
+‘col’, for <cite>share_frequency</cite>, and can be set using
+<cite>config.defaults[‘freqplot.share_&lt;axis&gt;’]</cite>.</p>
+</dd>
+<dt><strong>show_legend</strong><span class="classifier">bool, optional</span></dt><dd><p>Force legend to be shown if True or hidden if False.  If
+None, then show legend when there is more than one line on an
+axis or <cite>legend_loc</cite> or <cite>legend_map</cite> has been specified.</p>
+</dd>
+<dt><strong>title</strong><span class="classifier">str, optional</span></dt><dd><p>Set the title of the plot.  Defaults to plot type and system name(s).</p>
+</dd>
+<dt><strong>title_frame</strong><span class="classifier">str, optional</span></dt><dd><p>Set the frame of reference used to center the plot title. If set to
+‘axes’ (default), the horizontal position of the title will be
+centered relative to the axes.  If set to ‘figure’, it will be
+centered with respect to the figure (faster execution).  The default
+value can be set using <cite>config.defaults[‘freqplot.title_frame’]</cite>.</p>
+</dd>
+<dt><strong>wrap_phase</strong><span class="classifier">bool or float</span></dt><dd><p>If wrap_phase is False (default), then the phase will be unwrapped
+so that it is continuously increasing or decreasing.  If wrap_phase is
+True the phase will be restricted to the range [-180, 180) (or
+[<span class="math notranslate nohighlight">\(-\pi\)</span>, <span class="math notranslate nohighlight">\(\pi\)</span>) radians). If <cite>wrap_phase</cite> is specified
+as a float, the phase will be offset by 360 degrees if it falls below
+the specified value. Default value is False and can be set using
+<cite>config.defaults[‘freqplot.wrap_phase’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">frequency_response</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>Starting with python-control version 0.10, <cite>bode_plot</cite> returns a
+<cite>ControlPlot</cite> object instead of magnitude, phase, and
+frequency. To recover the old behavior, call <cite>bode_plot</cite> with
+<cite>plot</cite> = True, which will force the legacy values (mag, phase, omega) to
+be returned (with a warning).  To obtain just the frequency response of
+a system (or list of systems) without plotting, use the
+<cite>frequency_response</cite> command.</p>
+<p>If a discrete-time model is given, the frequency response is plotted
+along the upper branch of the unit circle, using the mapping <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span>
+<span class="pre">exp(1j</span> <span class="pre">*</span> <span class="pre">omega</span> <span class="pre">*</span> <span class="pre">dt)</span></code> where <cite>omega</cite> ranges from 0 to pi/<cite>dt</cite> and <cite>dt</cite>
+is the discrete timebase.  If timebase not specified (<cite>dt</cite> = True),
+<cite>dt</cite> is set to 1.</p>
+<p>The default values for Bode plot configuration parameters can be reset
+using the <cite>config.defaults</cite> dictionary, with module name ‘bode’.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">ss</span><span class="p">([[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">7</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">9</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">out</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">bode_plot</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.freqplot.bode_plot">
+<span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">bode_plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fmt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_limits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_magnitude</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_phase</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overlay_outputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overlay_inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">magnitude_label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">display_margins</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margins_method</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'best'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sharex</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sharey</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#bode_plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.bode_plot" title="Link to this definition">¶</a></dt>
+<dd><p>Bode plot for a system.</p>
+<p>Plot the magnitude and phase of the frequency response over a
+(optional) frequency range.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>data</strong><span class="classifier">list of <cite>FrequencyResponseData</cite> or <cite>LTI</cite></span></dt><dd><p>List of LTI systems or <cite>FrequencyResponseData</cite> objects.  A
+single system or frequency response can also be passed.</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array_like, optional</span></dt><dd><p>Set of frequencies in rad/sec to plot over.  If not specified, this
+will be determined from the properties of the systems.  Ignored if
+<cite>data</cite> is not a list of systems.</p>
+</dd>
+<dt><strong>*fmt</strong><span class="classifier"><cite>matplotlib.pyplot.plot</cite> format string, optional</span></dt><dd><p>Passed to <cite>matplotlib</cite> as the format string for all lines in the plot.
+The <cite>omega</cite> parameter must be present (use omega=None if needed).</p>
+</dd>
+<dt><strong>dB</strong><span class="classifier">bool</span></dt><dd><p>If True, plot result in dB.  Default is False.</p>
+</dd>
+<dt><strong>Hz</strong><span class="classifier">bool</span></dt><dd><p>If True, plot frequency in Hz (omega must be provided in rad/sec).
+Default value (False) set by <cite>config.defaults[‘freqplot.Hz’]</cite>.</p>
+</dd>
+<dt><strong>deg</strong><span class="classifier">bool</span></dt><dd><p>If True, plot phase in degrees (else radians).  Default
+value (True) set by <cite>config.defaults[‘freqplot.deg’]</cite>.</p>
+</dd>
+<dt><strong>display_margins</strong><span class="classifier">bool or str</span></dt><dd><p>If True, draw gain and phase margin lines on the magnitude and phase
+graphs and display the margins at the top of the graph.  If set to
+‘overlay’, the values for the gain and phase margin are placed on
+the graph.  Setting <cite>display_margins</cite> turns off the axes grid, unless
+<cite>grid</cite> is explicitly set to True.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier"><cite>matplotlib.pyplot.plot</cite> keyword properties, optional</span></dt><dd><p>Additional keywords passed to <cite>matplotlib</cite> to specify line properties.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>cplt</strong><span class="classifier"><cite>ControlPlot</cite> object</span></dt><dd><p>Object containing the data that were plotted.  See <cite>ControlPlot</cite>
+for more detailed information.</p>
+</dd>
+<dt><strong>cplt.lines</strong><span class="classifier">Array of <cite>matplotlib.lines.Line2D</cite> objects</span></dt><dd><p>Array containing information on each line in the plot.  The shape
+of the array matches the subplots shape and the value of the array
+is a list of Line2D objects in that subplot.</p>
+</dd>
+<dt><strong>cplt.axes</strong><span class="classifier">2D ndarray of <cite>matplotlib.axes.Axes</cite></span></dt><dd><p>Axes for each subplot.</p>
+</dd>
+<dt><strong>cplt.figure</strong><span class="classifier"><cite>matplotlib.figure.Figure</cite></span></dt><dd><p>Figure containing the plot.</p>
+</dd>
+<dt><strong>cplt.legend</strong><span class="classifier">2D array of <cite>matplotlib.legend.Legend</cite></span></dt><dd><p>Legend object(s) contained in the plot.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>ax</strong><span class="classifier">array of <cite>matplotlib.axes.Axes</cite>, optional</span></dt><dd><p>The matplotlib axes to draw the figure on.  If not specified, the
+axes for the current figure are used or, if there is no current
+figure with the correct number and shape of axes, a new figure is
+created.  The shape of the array must match the shape of the
+plotted data.</p>
+</dd>
+<dt><strong>freq_label, magnitude_label, phase_label</strong><span class="classifier">str, optional</span></dt><dd><p>Labels to use for the frequency, magnitude, and phase axes.
+Defaults are set by <cite>config.defaults[‘freqplot.&lt;keyword&gt;’]</cite>.</p>
+</dd>
+<dt><strong>grid</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, plot grid lines on gain and phase plots.  Default is set by
+<cite>config.defaults[‘freqplot.grid’]</cite>.</p>
+</dd>
+<dt><strong>initial_phase</strong><span class="classifier">float, optional</span></dt><dd><p>Set the reference phase to use for the lowest frequency.  If set, the
+initial phase of the Bode plot will be set to the value closest to the
+value specified.  Units are in either degrees or radians, depending on
+the <cite>deg</cite> parameter. Default is -180 if wrap_phase is False, 0 if
+wrap_phase is True.</p>
+</dd>
+<dt><strong>label</strong><span class="classifier">str or array_like of str, optional</span></dt><dd><p>If present, replace automatically generated label(s) with the given
+label(s).  If sysdata is a list, strings should be specified for each
+system.  If MIMO, strings required for each system, output, and input.</p>
+</dd>
+<dt><strong>legend_map</strong><span class="classifier">array of str, optional</span></dt><dd><p>Location of the legend for multi-axes plots.  Specifies an array
+of legend location strings matching the shape of the subplots, with
+each entry being either None (for no legend) or a legend location
+string (see <cite>~matplotlib.pyplot.legend</cite>).</p>
+</dd>
+<dt><strong>legend_loc</strong><span class="classifier">int or str, optional</span></dt><dd><p>Include a legend in the given location. Default is ‘center right’,
+with no legend for a single response.  Use False to suppress legend.</p>
+</dd>
+<dt><strong>margins_method</strong><span class="classifier">str, optional</span></dt><dd><p>Method to use in computing margins (see <cite>stability_margins</cite>).</p>
+</dd>
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>. Ignored if
+data is not a list of systems.</p>
+</dd>
+<dt><strong>omega_num</strong><span class="classifier">int</span></dt><dd><p>Number of samples to use for the frequency range.  Defaults to
+<cite>config.defaults[‘freqplot.number_of_samples’]</cite>.  Ignored if data is
+not a list of systems.</p>
+</dd>
+<dt><strong>overlay_inputs, overlay_outputs</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to True, combine input and/or output signals onto a single
+plot and use line colors, labels, and a legend to distinguish them.</p>
+</dd>
+<dt><strong>plot</strong><span class="classifier">bool, optional</span></dt><dd><p>(legacy) If given, <cite>bode_plot</cite> returns the legacy return values
+of magnitude, phase, and frequency.  If False, just return the
+values with no plot.</p>
+</dd>
+<dt><strong>plot_magnitude, plot_phase</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to False, do not plot the magnitude or phase, respectively.</p>
+</dd>
+<dt><strong>rcParams</strong><span class="classifier">dict</span></dt><dd><p>Override the default parameters used for generating plots.
+Default is set by <cite>config.defaults[‘ctrlplot.rcParams’]</cite>.</p>
+</dd>
+<dt><strong>share_frequency, share_magnitude, share_phase</strong><span class="classifier">str or bool, optional</span></dt><dd><p>Determine whether and how axis limits are shared between the
+indicated variables.  Can be set set to ‘row’ to share across all
+subplots in a row, ‘col’ to set across all subplots in a column, or
+False to allow independent limits.  Note: if <cite>sharex</cite> is given,
+it sets the value of <cite>share_frequency</cite>; if <cite>sharey</cite> is given, it
+sets the value of both <cite>share_magnitude</cite> and <cite>share_phase</cite>.
+Default values are ‘row’ for <cite>share_magnitude</cite> and <cite>share_phase</cite>,
+‘col’, for <cite>share_frequency</cite>, and can be set using
+<cite>config.defaults[‘freqplot.share_&lt;axis&gt;’]</cite>.</p>
+</dd>
+<dt><strong>show_legend</strong><span class="classifier">bool, optional</span></dt><dd><p>Force legend to be shown if True or hidden if False.  If
+None, then show legend when there is more than one line on an
+axis or <cite>legend_loc</cite> or <cite>legend_map</cite> has been specified.</p>
+</dd>
+<dt><strong>title</strong><span class="classifier">str, optional</span></dt><dd><p>Set the title of the plot.  Defaults to plot type and system name(s).</p>
+</dd>
+<dt><strong>title_frame</strong><span class="classifier">str, optional</span></dt><dd><p>Set the frame of reference used to center the plot title. If set to
+‘axes’ (default), the horizontal position of the title will be
+centered relative to the axes.  If set to ‘figure’, it will be
+centered with respect to the figure (faster execution).  The default
+value can be set using <cite>config.defaults[‘freqplot.title_frame’]</cite>.</p>
+</dd>
+<dt><strong>wrap_phase</strong><span class="classifier">bool or float</span></dt><dd><p>If wrap_phase is False (default), then the phase will be unwrapped
+so that it is continuously increasing or decreasing.  If wrap_phase is
+True the phase will be restricted to the range [-180, 180) (or
+[<span class="math notranslate nohighlight">\(-\pi\)</span>, <span class="math notranslate nohighlight">\(\pi\)</span>) radians). If <cite>wrap_phase</cite> is specified
+as a float, the phase will be offset by 360 degrees if it falls below
+the specified value. Default value is False and can be set using
+<cite>config.defaults[‘freqplot.wrap_phase’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">frequency_response</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>Starting with python-control version 0.10, <cite>bode_plot</cite> returns a
+<cite>ControlPlot</cite> object instead of magnitude, phase, and
+frequency. To recover the old behavior, call <cite>bode_plot</cite> with
+<cite>plot</cite> = True, which will force the legacy values (mag, phase, omega) to
+be returned (with a warning).  To obtain just the frequency response of
+a system (or list of systems) without plotting, use the
+<cite>frequency_response</cite> command.</p>
+<p>If a discrete-time model is given, the frequency response is plotted
+along the upper branch of the unit circle, using the mapping <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span>
+<span class="pre">exp(1j</span> <span class="pre">*</span> <span class="pre">omega</span> <span class="pre">*</span> <span class="pre">dt)</span></code> where <cite>omega</cite> ranges from 0 to pi/<cite>dt</cite> and <cite>dt</cite>
+is the discrete timebase.  If timebase not specified (<cite>dt</cite> = True),
+<cite>dt</cite> is set to 1.</p>
+<p>The default values for Bode plot configuration parameters can be reset
+using the <cite>config.defaults</cite> dictionary, with module name ‘bode’.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">ss</span><span class="p">([[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">5</span><span class="p">],</span> <span class="p">[</span><span class="mi">7</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">9</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">out</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">bode_plot</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.freqplot.gangof4">
+<span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">gangof4</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response)</span>&#160;&#160;&#160;&#160; <span class="pre">gangof4_plot(P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#control.freqplot.gangof4" title="Link to this definition">¶</a></dt>
+<dd><p>Plot response of “Gang of 4” transfer functions.</p>
+<p>Plots a 2x2 frequency response for the “Gang of 4” sensitivity
+functions [T, PS; CS, S].  Can be called in one of two ways:</p>
+<blockquote>
+<div><p>gangof4_plot(response[, …])
+gangof4_plot(P, C[, …])</p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>response</strong><span class="classifier">FrequencyPlotData</span></dt><dd><p>Gang of 4 frequency response from <cite>gangof4_response</cite>.</p>
+</dd>
+<dt><strong>P, C</strong><span class="classifier">LTI</span></dt><dd><p>Linear input/output systems (process and control).</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array</span></dt><dd><p>Range of frequencies (list or bounds) in rad/sec.</p>
+</dd>
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>. Ignored if
+data is not a list of systems.</p>
+</dd>
+<dt><strong>omega_num</strong><span class="classifier">int</span></dt><dd><p>Number of samples to use for the frequency range.  Defaults to
+<cite>config.defaults[‘freqplot.number_of_samples’]</cite>.  Ignored if data is
+not a list of systems.</p>
+</dd>
+<dt><strong>Hz</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, when computing frequency limits automatically set
+limits to full decades in Hz instead of rad/s.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>cplt</strong><span class="classifier"><cite>ControlPlot</cite> object</span></dt><dd><p>Object containing the data that were plotted.  See <cite>ControlPlot</cite>
+for more detailed information.</p>
+</dd>
+<dt><strong>cplt.lines</strong><span class="classifier">2x2 array of <cite>matplotlib.lines.Line2D</cite></span></dt><dd><p>Array containing information on each line in the plot.  The value
+of each array entry is a list of Line2D objects in that subplot.</p>
+</dd>
+<dt><strong>cplt.axes</strong><span class="classifier">2D array of <cite>matplotlib.axes.Axes</cite></span></dt><dd><p>Axes for each subplot.</p>
+</dd>
+<dt><strong>cplt.figure</strong><span class="classifier"><cite>matplotlib.figure.Figure</cite></span></dt><dd><p>Figure containing the plot.</p>
+</dd>
+<dt><strong>cplt.legend</strong><span class="classifier">2D array of <cite>matplotlib.legend.Legend</cite></span></dt><dd><p>Legend object(s) contained in the plot.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.freqplot.gangof4_plot">
+<span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">gangof4_plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">response)</span>&#160;&#160;&#160;&#160; <span class="pre">gangof4_plot(P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#gangof4_plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.gangof4_plot" title="Link to this definition">¶</a></dt>
+<dd><p>Plot response of “Gang of 4” transfer functions.</p>
+<p>Plots a 2x2 frequency response for the “Gang of 4” sensitivity
+functions [T, PS; CS, S].  Can be called in one of two ways:</p>
+<blockquote>
+<div><p>gangof4_plot(response[, …])
+gangof4_plot(P, C[, …])</p>
+</div></blockquote>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>response</strong><span class="classifier">FrequencyPlotData</span></dt><dd><p>Gang of 4 frequency response from <cite>gangof4_response</cite>.</p>
+</dd>
+<dt><strong>P, C</strong><span class="classifier">LTI</span></dt><dd><p>Linear input/output systems (process and control).</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array</span></dt><dd><p>Range of frequencies (list or bounds) in rad/sec.</p>
+</dd>
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>. Ignored if
+data is not a list of systems.</p>
+</dd>
+<dt><strong>omega_num</strong><span class="classifier">int</span></dt><dd><p>Number of samples to use for the frequency range.  Defaults to
+<cite>config.defaults[‘freqplot.number_of_samples’]</cite>.  Ignored if data is
+not a list of systems.</p>
+</dd>
+<dt><strong>Hz</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, when computing frequency limits automatically set
+limits to full decades in Hz instead of rad/s.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>cplt</strong><span class="classifier"><cite>ControlPlot</cite> object</span></dt><dd><p>Object containing the data that were plotted.  See <cite>ControlPlot</cite>
+for more detailed information.</p>
+</dd>
+<dt><strong>cplt.lines</strong><span class="classifier">2x2 array of <cite>matplotlib.lines.Line2D</cite></span></dt><dd><p>Array containing information on each line in the plot.  The value
+of each array entry is a list of Line2D objects in that subplot.</p>
+</dd>
+<dt><strong>cplt.axes</strong><span class="classifier">2D array of <cite>matplotlib.axes.Axes</cite></span></dt><dd><p>Axes for each subplot.</p>
+</dd>
+<dt><strong>cplt.figure</strong><span class="classifier"><cite>matplotlib.figure.Figure</cite></span></dt><dd><p>Figure containing the plot.</p>
+</dd>
+<dt><strong>cplt.legend</strong><span class="classifier">2D array of <cite>matplotlib.legend.Legend</cite></span></dt><dd><p>Legend object(s) contained in the plot.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.freqplot.gangof4_response">
+<span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">gangof4_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">C</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_limits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#gangof4_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.gangof4_response" title="Link to this definition">¶</a></dt>
+<dd><p>Compute response of “Gang of 4” transfer functions.</p>
+<p>Generates a 2x2 frequency response for the “Gang of 4” sensitivity
+functions [T, PS; CS, S].</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>P, C</strong><span class="classifier">LTI</span></dt><dd><p>Linear input/output systems (process and control).</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array</span></dt><dd><p>Range of frequencies (list or bounds) in rad/sec.</p>
+</dd>
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>. Ignored if
+data is not a list of systems.</p>
+</dd>
+<dt><strong>omega_num</strong><span class="classifier">int</span></dt><dd><p>Number of samples to use for the frequency range.  Defaults to
+<cite>config.defaults[‘freqplot.number_of_samples’]</cite>.  Ignored if data is
+not a list of systems.</p>
+</dd>
+<dt><strong>Hz</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, when computing frequency limits automatically set
+limits to full decades in Hz instead of rad/s.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>response</strong><span class="classifier"><cite>FrequencyResponseData</cite></span></dt><dd><p>Frequency response with inputs ‘r’ and ‘d’ and outputs ‘y’, and ‘u’
+representing the 2x2 matrix of transfer functions in the Gang of 4.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">P</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">C</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">response</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">gangof4_response</span><span class="p">(</span><span class="n">P</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cplt</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.freqplot.nyquist">
+<span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">nyquist</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_freq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_contour</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_circle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mt_circles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ms_circles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#control.freqplot.nyquist" title="Link to this definition">¶</a></dt>
+<dd><p>Nyquist plot for a system.</p>
+<p>Generates a Nyquist plot for the system over a (optional) frequency
+range.  The curve is computed by evaluating the Nyquist segment along
+the positive imaginary axis, with a mirror image generated to reflect
+the negative imaginary axis.  Poles on or near the imaginary axis are
+avoided using a small indentation.  The portion of the Nyquist contour
+at infinity is not explicitly computed (since it maps to a constant
+value for any system with a proper transfer function).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>data</strong><span class="classifier">list of <cite>LTI</cite> or <cite>NyquistResponseData</cite></span></dt><dd><p>List of linear input/output systems (single system is OK) or
+Nyquist responses (computed using <cite>nyquist_response</cite>).
+Nyquist curves for each system are plotted on the same graph.</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array_like, optional</span></dt><dd><p>Set of frequencies to be evaluated, in rad/sec. Specifying
+<cite>omega</cite> as a list of two elements is equivalent to providing
+<cite>omega_limits</cite>.</p>
+</dd>
+<dt><strong>unit_circle</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, display the unit circle, to read gain crossover
+frequency.  The circle style is determined by
+<cite>config.defaults[‘nyquist.circle_style’]</cite>.</p>
+</dd>
+<dt><strong>mt_circles</strong><span class="classifier">array_like, optional</span></dt><dd><p>Draw circles corresponding to the given magnitudes of sensitivity.</p>
+</dd>
+<dt><strong>ms_circles</strong><span class="classifier">array_like, optional</span></dt><dd><p>Draw circles corresponding to the given magnitudes of complementary
+sensitivity.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier"><cite>matplotlib.pyplot.plot</cite> keyword properties, optional</span></dt><dd><p>Additional keywords passed to <cite>matplotlib</cite> to specify line properties.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>cplt</strong><span class="classifier"><cite>ControlPlot</cite> object</span></dt><dd><p>Object containing the data that were plotted.  See <cite>ControlPlot</cite>
+for more detailed information.</p>
+</dd>
+<dt><strong>cplt.lines</strong><span class="classifier">2D array of <cite>matplotlib.lines.Line2D</cite></span></dt><dd><p>Array containing information on each line in the plot.  The shape
+of the array is given by (nsys, 4) where nsys is the number of
+systems or Nyquist responses passed to the function.  The second
+index specifies the segment type:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>lines[idx, 0]: unscaled portion of the primary curve</p></li>
+<li><p>lines[idx, 1]: scaled portion of the primary curve</p></li>
+<li><p>lines[idx, 2]: unscaled portion of the mirror curve</p></li>
+<li><p>lines[idx, 3]: scaled portion of the mirror curve</p></li>
+</ul>
+</div></blockquote>
+</dd>
+<dt><strong>cplt.axes</strong><span class="classifier">2D array of <cite>matplotlib.axes.Axes</cite></span></dt><dd><p>Axes for each subplot.</p>
+</dd>
+<dt><strong>cplt.figure</strong><span class="classifier"><cite>matplotlib.figure.Figure</cite></span></dt><dd><p>Figure containing the plot.</p>
+</dd>
+<dt><strong>cplt.legend</strong><span class="classifier">2D array of <cite>matplotlib.legend.Legend</cite></span></dt><dd><p>Legend object(s) contained in the plot.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>arrows</strong><span class="classifier">int or 1D/2D array of floats, optional</span></dt><dd><p>Specify the number of arrows to plot on the Nyquist curve.  If an
+integer is passed. that number of equally spaced arrows will be
+plotted on each of the primary segment and the mirror image.  If a
+1D array is passed, it should consist of a sorted list of floats
+between 0 and 1, indicating the location along the curve to plot an
+arrow.  If a 2D array is passed, the first row will be used to
+specify arrow locations for the primary curve and the second row
+will be used for the mirror image.  Default value is 2 and can be
+set using <cite>config.defaults[‘nyquist.arrows’]</cite>.</p>
+</dd>
+<dt><strong>arrow_size</strong><span class="classifier">float, optional</span></dt><dd><p>Arrowhead width and length (in display coordinates).  Default value is
+8 and can be set using <cite>config.defaults[‘nyquist.arrow_size’]</cite>.</p>
+</dd>
+<dt><strong>arrow_style</strong><span class="classifier">matplotlib.patches.ArrowStyle, optional</span></dt><dd><p>Define style used for Nyquist curve arrows (overrides <cite>arrow_size</cite>).</p>
+</dd>
+<dt><strong>ax</strong><span class="classifier"><cite>matplotlib.axes.Axes</cite>, optional</span></dt><dd><p>The matplotlib axes to draw the figure on.  If not specified and
+the current figure has a single axes, that axes is used.
+Otherwise, a new figure is created.</p>
+</dd>
+<dt><strong>blend_fraction</strong><span class="classifier">float, optional</span></dt><dd><p>For portions of the Nyquist curve that are scaled to have a maximum
+magnitude of <cite>max_curve_magnitude</cite>, begin a smooth rescaling at
+this fraction of <cite>max_curve_magnitude</cite>. Default value is 0.15.</p>
+</dd>
+<dt><strong>encirclement_threshold</strong><span class="classifier">float, optional</span></dt><dd><p>Define the threshold for generating a warning if the number of net
+encirclements is a non-integer value.  Default value is 0.05 and can
+be set using <cite>config.defaults[‘nyquist.encirclement_threshold’]</cite>.</p>
+</dd>
+<dt><strong>indent_direction</strong><span class="classifier">str, optional</span></dt><dd><p>For poles on the imaginary axis, set the direction of indentation to
+be ‘right’ (default), ‘left’, or ‘none’.</p>
+</dd>
+<dt><strong>indent_points</strong><span class="classifier">int, optional</span></dt><dd><p>Number of points to insert in the Nyquist contour around poles that
+are at or near the imaginary axis.</p>
+</dd>
+<dt><strong>indent_radius</strong><span class="classifier">float, optional</span></dt><dd><p>Amount to indent the Nyquist contour around poles on or near the
+imaginary axis. Portions of the Nyquist plot corresponding to indented
+portions of the contour are plotted using a different line style.</p>
+</dd>
+<dt><strong>label</strong><span class="classifier">str or array_like of str, optional</span></dt><dd><p>If present, replace automatically generated label(s) with the given
+label(s).  If <cite>data</cite> is a list, strings should be specified for each
+system.</p>
+</dd>
+<dt><strong>label_freq</strong><span class="classifier">int, optional</span></dt><dd><p>Label every nth frequency on the plot.  If not specified, no labels
+are generated.</p>
+</dd>
+<dt><strong>legend_loc</strong><span class="classifier">int or str, optional</span></dt><dd><p>Include a legend in the given location. Default is ‘upper right’,
+with no legend for a single response.  Use False to suppress legend.</p>
+</dd>
+<dt><strong>max_curve_magnitude</strong><span class="classifier">float, optional</span></dt><dd><p>Restrict the maximum magnitude of the Nyquist plot to this value.
+Portions of the Nyquist plot whose magnitude is restricted are
+plotted using a different line style.  The default value is 20 and
+can be set using <cite>config.defaults[‘nyquist.max_curve_magnitude’]</cite>.</p>
+</dd>
+<dt><strong>max_curve_offset</strong><span class="classifier">float, optional</span></dt><dd><p>When plotting scaled portion of the Nyquist plot, increase/decrease
+the magnitude by this fraction of the max_curve_magnitude to allow
+any overlaps between the primary and mirror curves to be avoided.
+The default value is 0.02 and can be set using
+<cite>config.defaults[‘nyquist.max_curve_magnitude’]</cite>.</p>
+</dd>
+<dt><strong>mirror_style</strong><span class="classifier">[str, str] or False</span></dt><dd><p>Linestyles for mirror image of the Nyquist curve.  The first element
+is used for unscaled portions of the Nyquist curve, the second element
+is used for portions that are scaled (using max_curve_magnitude).  If
+False then omit completely.  Default linestyle ([’–’, ‘:’]) is
+determined by <cite>config.defaults[‘nyquist.mirror_style’]</cite>.</p>
+</dd>
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>.</p>
+</dd>
+<dt><strong>omega_num</strong><span class="classifier">int, optional</span></dt><dd><p>Number of samples to use for the frequency range.  Defaults to
+<cite>config.defaults[‘freqplot.number_of_samples’]</cite>.  Ignored if <cite>data</cite>
+is not a system or list of systems.</p>
+</dd>
+<dt><strong>plot</strong><span class="classifier">bool, optional</span></dt><dd><p>(legacy) If given, <cite>nyquist_plot</cite> returns the legacy return values
+of (counts, contours).  If False, return the values with no plot.</p>
+</dd>
+<dt><strong>primary_style</strong><span class="classifier">[str, str], optional</span></dt><dd><p>Linestyles for primary image of the Nyquist curve.  The first
+element is used for unscaled portions of the Nyquist curve,
+the second element is used for portions that are scaled (using
+max_curve_magnitude).  Default linestyle ([‘-’, ‘-.’]) is
+determined by <cite>config.defaults[‘nyquist.mirror_style’]</cite>.</p>
+</dd>
+<dt><strong>rcParams</strong><span class="classifier">dict</span></dt><dd><p>Override the default parameters used for generating plots.
+Default is set by <cite>config.defaults[‘ctrlplot.rcParams’]</cite>.</p>
+</dd>
+<dt><strong>return_contour</strong><span class="classifier">bool, optional</span></dt><dd><p>(legacy) If True, return the encirclement count and Nyquist
+contour used to generate the Nyquist plot.</p>
+</dd>
+<dt><strong>show_legend</strong><span class="classifier">bool, optional</span></dt><dd><p>Force legend to be shown if True or hidden if False.  If
+None, then show legend when there is more than one line on the
+plot or <cite>legend_loc</cite> has been specified.</p>
+</dd>
+<dt><strong>start_marker</strong><span class="classifier">str, optional</span></dt><dd><p>Matplotlib marker to use to mark the starting point of the Nyquist
+plot.  Defaults value is ‘o’ and can be set using
+<cite>config.defaults[‘nyquist.start_marker’]</cite>.</p>
+</dd>
+<dt><strong>start_marker_size</strong><span class="classifier">float, optional</span></dt><dd><p>Start marker size (in display coordinates).  Default value is
+4 and can be set using <cite>config.defaults[‘nyquist.start_marker_size’]</cite>.</p>
+</dd>
+<dt><strong>title</strong><span class="classifier">str, optional</span></dt><dd><p>Set the title of the plot.  Defaults to plot type and system name(s).</p>
+</dd>
+<dt><strong>title_frame</strong><span class="classifier">str, optional</span></dt><dd><p>Set the frame of reference used to center the plot title. If set to
+‘axes’ (default), the horizontal position of the title will
+centered relative to the axes.  If set to ‘figure’, it will be
+centered with respect to the figure (faster execution).</p>
+</dd>
+<dt><strong>warn_nyquist</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to False, turn off warnings about frequencies above Nyquist.</p>
+</dd>
+<dt><strong>warn_encirclements</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to False, turn off warnings about number of encirclements not
+meeting the Nyquist criterion.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.freqplot.nyquist_response" title="control.freqplot.nyquist_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nyquist_response</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>If a discrete-time model is given, the frequency response is computed
+along the upper branch of the unit circle, using the mapping <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span>
+<span class="pre">exp(1j</span> <span class="pre">*</span> <span class="pre">omega</span> <span class="pre">*</span> <span class="pre">dt)</span></code> where <cite>omega</cite> ranges from 0 to pi/<cite>dt</cite> and
+<cite>dt</cite> is the discrete timebase.  If timebase not specified
+(<cite>dt</cite> = True), <cite>dt</cite> is set to 1.</p>
+<p>If a continuous-time system contains poles on or near the imaginary
+axis, a small indentation will be used to avoid the pole.  The radius
+of the indentation is given by <cite>indent_radius</cite> and it is taken to the
+right of stable poles and the left of unstable poles.  If a pole is
+exactly on the imaginary axis, the <cite>indent_direction</cite> parameter can be
+used to set the direction of indentation.  Setting <cite>indent_direction</cite>
+to ‘none’ will turn off indentation.  If <cite>return_contour</cite> is True,
+the exact contour used for evaluation is returned.</p>
+<p>For those portions of the Nyquist plot in which the contour is indented
+to avoid poles, resulting in a scaling of the Nyquist plot, the line
+styles are according to the settings of the <cite>primary_style</cite> and
+<cite>mirror_style</cite> keywords.  By default the scaled portions of the primary
+curve use a dashdot line style and the scaled portions of the mirror
+image use a dotted line style.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">zpk</span><span class="p">([],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">],</span> <span class="n">gain</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">out</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">nyquist_plot</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.freqplot.nyquist_plot">
+<span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">nyquist_plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_freq</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_contour</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit_circle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mt_circles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ms_circles</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#nyquist_plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.nyquist_plot" title="Link to this definition">¶</a></dt>
+<dd><p>Nyquist plot for a system.</p>
+<p>Generates a Nyquist plot for the system over a (optional) frequency
+range.  The curve is computed by evaluating the Nyquist segment along
+the positive imaginary axis, with a mirror image generated to reflect
+the negative imaginary axis.  Poles on or near the imaginary axis are
+avoided using a small indentation.  The portion of the Nyquist contour
+at infinity is not explicitly computed (since it maps to a constant
+value for any system with a proper transfer function).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>data</strong><span class="classifier">list of <cite>LTI</cite> or <cite>NyquistResponseData</cite></span></dt><dd><p>List of linear input/output systems (single system is OK) or
+Nyquist responses (computed using <cite>nyquist_response</cite>).
+Nyquist curves for each system are plotted on the same graph.</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array_like, optional</span></dt><dd><p>Set of frequencies to be evaluated, in rad/sec. Specifying
+<cite>omega</cite> as a list of two elements is equivalent to providing
+<cite>omega_limits</cite>.</p>
+</dd>
+<dt><strong>unit_circle</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, display the unit circle, to read gain crossover
+frequency.  The circle style is determined by
+<cite>config.defaults[‘nyquist.circle_style’]</cite>.</p>
+</dd>
+<dt><strong>mt_circles</strong><span class="classifier">array_like, optional</span></dt><dd><p>Draw circles corresponding to the given magnitudes of sensitivity.</p>
+</dd>
+<dt><strong>ms_circles</strong><span class="classifier">array_like, optional</span></dt><dd><p>Draw circles corresponding to the given magnitudes of complementary
+sensitivity.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier"><cite>matplotlib.pyplot.plot</cite> keyword properties, optional</span></dt><dd><p>Additional keywords passed to <cite>matplotlib</cite> to specify line properties.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>cplt</strong><span class="classifier"><cite>ControlPlot</cite> object</span></dt><dd><p>Object containing the data that were plotted.  See <cite>ControlPlot</cite>
+for more detailed information.</p>
+</dd>
+<dt><strong>cplt.lines</strong><span class="classifier">2D array of <cite>matplotlib.lines.Line2D</cite></span></dt><dd><p>Array containing information on each line in the plot.  The shape
+of the array is given by (nsys, 4) where nsys is the number of
+systems or Nyquist responses passed to the function.  The second
+index specifies the segment type:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>lines[idx, 0]: unscaled portion of the primary curve</p></li>
+<li><p>lines[idx, 1]: scaled portion of the primary curve</p></li>
+<li><p>lines[idx, 2]: unscaled portion of the mirror curve</p></li>
+<li><p>lines[idx, 3]: scaled portion of the mirror curve</p></li>
+</ul>
+</div></blockquote>
+</dd>
+<dt><strong>cplt.axes</strong><span class="classifier">2D array of <cite>matplotlib.axes.Axes</cite></span></dt><dd><p>Axes for each subplot.</p>
+</dd>
+<dt><strong>cplt.figure</strong><span class="classifier"><cite>matplotlib.figure.Figure</cite></span></dt><dd><p>Figure containing the plot.</p>
+</dd>
+<dt><strong>cplt.legend</strong><span class="classifier">2D array of <cite>matplotlib.legend.Legend</cite></span></dt><dd><p>Legend object(s) contained in the plot.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>arrows</strong><span class="classifier">int or 1D/2D array of floats, optional</span></dt><dd><p>Specify the number of arrows to plot on the Nyquist curve.  If an
+integer is passed. that number of equally spaced arrows will be
+plotted on each of the primary segment and the mirror image.  If a
+1D array is passed, it should consist of a sorted list of floats
+between 0 and 1, indicating the location along the curve to plot an
+arrow.  If a 2D array is passed, the first row will be used to
+specify arrow locations for the primary curve and the second row
+will be used for the mirror image.  Default value is 2 and can be
+set using <cite>config.defaults[‘nyquist.arrows’]</cite>.</p>
+</dd>
+<dt><strong>arrow_size</strong><span class="classifier">float, optional</span></dt><dd><p>Arrowhead width and length (in display coordinates).  Default value is
+8 and can be set using <cite>config.defaults[‘nyquist.arrow_size’]</cite>.</p>
+</dd>
+<dt><strong>arrow_style</strong><span class="classifier">matplotlib.patches.ArrowStyle, optional</span></dt><dd><p>Define style used for Nyquist curve arrows (overrides <cite>arrow_size</cite>).</p>
+</dd>
+<dt><strong>ax</strong><span class="classifier"><cite>matplotlib.axes.Axes</cite>, optional</span></dt><dd><p>The matplotlib axes to draw the figure on.  If not specified and
+the current figure has a single axes, that axes is used.
+Otherwise, a new figure is created.</p>
+</dd>
+<dt><strong>blend_fraction</strong><span class="classifier">float, optional</span></dt><dd><p>For portions of the Nyquist curve that are scaled to have a maximum
+magnitude of <cite>max_curve_magnitude</cite>, begin a smooth rescaling at
+this fraction of <cite>max_curve_magnitude</cite>. Default value is 0.15.</p>
+</dd>
+<dt><strong>encirclement_threshold</strong><span class="classifier">float, optional</span></dt><dd><p>Define the threshold for generating a warning if the number of net
+encirclements is a non-integer value.  Default value is 0.05 and can
+be set using <cite>config.defaults[‘nyquist.encirclement_threshold’]</cite>.</p>
+</dd>
+<dt><strong>indent_direction</strong><span class="classifier">str, optional</span></dt><dd><p>For poles on the imaginary axis, set the direction of indentation to
+be ‘right’ (default), ‘left’, or ‘none’.</p>
+</dd>
+<dt><strong>indent_points</strong><span class="classifier">int, optional</span></dt><dd><p>Number of points to insert in the Nyquist contour around poles that
+are at or near the imaginary axis.</p>
+</dd>
+<dt><strong>indent_radius</strong><span class="classifier">float, optional</span></dt><dd><p>Amount to indent the Nyquist contour around poles on or near the
+imaginary axis. Portions of the Nyquist plot corresponding to indented
+portions of the contour are plotted using a different line style.</p>
+</dd>
+<dt><strong>label</strong><span class="classifier">str or array_like of str, optional</span></dt><dd><p>If present, replace automatically generated label(s) with the given
+label(s).  If <cite>data</cite> is a list, strings should be specified for each
+system.</p>
+</dd>
+<dt><strong>label_freq</strong><span class="classifier">int, optional</span></dt><dd><p>Label every nth frequency on the plot.  If not specified, no labels
+are generated.</p>
+</dd>
+<dt><strong>legend_loc</strong><span class="classifier">int or str, optional</span></dt><dd><p>Include a legend in the given location. Default is ‘upper right’,
+with no legend for a single response.  Use False to suppress legend.</p>
+</dd>
+<dt><strong>max_curve_magnitude</strong><span class="classifier">float, optional</span></dt><dd><p>Restrict the maximum magnitude of the Nyquist plot to this value.
+Portions of the Nyquist plot whose magnitude is restricted are
+plotted using a different line style.  The default value is 20 and
+can be set using <cite>config.defaults[‘nyquist.max_curve_magnitude’]</cite>.</p>
+</dd>
+<dt><strong>max_curve_offset</strong><span class="classifier">float, optional</span></dt><dd><p>When plotting scaled portion of the Nyquist plot, increase/decrease
+the magnitude by this fraction of the max_curve_magnitude to allow
+any overlaps between the primary and mirror curves to be avoided.
+The default value is 0.02 and can be set using
+<cite>config.defaults[‘nyquist.max_curve_magnitude’]</cite>.</p>
+</dd>
+<dt><strong>mirror_style</strong><span class="classifier">[str, str] or False</span></dt><dd><p>Linestyles for mirror image of the Nyquist curve.  The first element
+is used for unscaled portions of the Nyquist curve, the second element
+is used for portions that are scaled (using max_curve_magnitude).  If
+False then omit completely.  Default linestyle ([’–’, ‘:’]) is
+determined by <cite>config.defaults[‘nyquist.mirror_style’]</cite>.</p>
+</dd>
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>.</p>
+</dd>
+<dt><strong>omega_num</strong><span class="classifier">int, optional</span></dt><dd><p>Number of samples to use for the frequency range.  Defaults to
+<cite>config.defaults[‘freqplot.number_of_samples’]</cite>.  Ignored if <cite>data</cite>
+is not a system or list of systems.</p>
+</dd>
+<dt><strong>plot</strong><span class="classifier">bool, optional</span></dt><dd><p>(legacy) If given, <cite>nyquist_plot</cite> returns the legacy return values
+of (counts, contours).  If False, return the values with no plot.</p>
+</dd>
+<dt><strong>primary_style</strong><span class="classifier">[str, str], optional</span></dt><dd><p>Linestyles for primary image of the Nyquist curve.  The first
+element is used for unscaled portions of the Nyquist curve,
+the second element is used for portions that are scaled (using
+max_curve_magnitude).  Default linestyle ([‘-’, ‘-.’]) is
+determined by <cite>config.defaults[‘nyquist.mirror_style’]</cite>.</p>
+</dd>
+<dt><strong>rcParams</strong><span class="classifier">dict</span></dt><dd><p>Override the default parameters used for generating plots.
+Default is set by <cite>config.defaults[‘ctrlplot.rcParams’]</cite>.</p>
+</dd>
+<dt><strong>return_contour</strong><span class="classifier">bool, optional</span></dt><dd><p>(legacy) If True, return the encirclement count and Nyquist
+contour used to generate the Nyquist plot.</p>
+</dd>
+<dt><strong>show_legend</strong><span class="classifier">bool, optional</span></dt><dd><p>Force legend to be shown if True or hidden if False.  If
+None, then show legend when there is more than one line on the
+plot or <cite>legend_loc</cite> has been specified.</p>
+</dd>
+<dt><strong>start_marker</strong><span class="classifier">str, optional</span></dt><dd><p>Matplotlib marker to use to mark the starting point of the Nyquist
+plot.  Defaults value is ‘o’ and can be set using
+<cite>config.defaults[‘nyquist.start_marker’]</cite>.</p>
+</dd>
+<dt><strong>start_marker_size</strong><span class="classifier">float, optional</span></dt><dd><p>Start marker size (in display coordinates).  Default value is
+4 and can be set using <cite>config.defaults[‘nyquist.start_marker_size’]</cite>.</p>
+</dd>
+<dt><strong>title</strong><span class="classifier">str, optional</span></dt><dd><p>Set the title of the plot.  Defaults to plot type and system name(s).</p>
+</dd>
+<dt><strong>title_frame</strong><span class="classifier">str, optional</span></dt><dd><p>Set the frame of reference used to center the plot title. If set to
+‘axes’ (default), the horizontal position of the title will
+centered relative to the axes.  If set to ‘figure’, it will be
+centered with respect to the figure (faster execution).</p>
+</dd>
+<dt><strong>warn_nyquist</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to False, turn off warnings about frequencies above Nyquist.</p>
+</dd>
+<dt><strong>warn_encirclements</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to False, turn off warnings about number of encirclements not
+meeting the Nyquist criterion.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.freqplot.nyquist_response" title="control.freqplot.nyquist_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nyquist_response</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>If a discrete-time model is given, the frequency response is computed
+along the upper branch of the unit circle, using the mapping <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span>
+<span class="pre">exp(1j</span> <span class="pre">*</span> <span class="pre">omega</span> <span class="pre">*</span> <span class="pre">dt)</span></code> where <cite>omega</cite> ranges from 0 to pi/<cite>dt</cite> and
+<cite>dt</cite> is the discrete timebase.  If timebase not specified
+(<cite>dt</cite> = True), <cite>dt</cite> is set to 1.</p>
+<p>If a continuous-time system contains poles on or near the imaginary
+axis, a small indentation will be used to avoid the pole.  The radius
+of the indentation is given by <cite>indent_radius</cite> and it is taken to the
+right of stable poles and the left of unstable poles.  If a pole is
+exactly on the imaginary axis, the <cite>indent_direction</cite> parameter can be
+used to set the direction of indentation.  Setting <cite>indent_direction</cite>
+to ‘none’ will turn off indentation.  If <cite>return_contour</cite> is True,
+the exact contour used for evaluation is returned.</p>
+<p>For those portions of the Nyquist plot in which the contour is indented
+to avoid poles, resulting in a scaling of the Nyquist plot, the line
+styles are according to the settings of the <cite>primary_style</cite> and
+<cite>mirror_style</cite> keywords.  By default the scaled portions of the primary
+curve use a dashdot line style and the scaled portions of the mirror
+image use a dotted line style.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">zpk</span><span class="p">([],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">],</span> <span class="n">gain</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">out</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">nyquist_plot</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.freqplot.nyquist_response">
+<span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">nyquist_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sysdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_limits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_contour</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warn_encirclements</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">warn_nyquist</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">_check_kwargs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#nyquist_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.nyquist_response" title="Link to this definition">¶</a></dt>
+<dd><p>Nyquist response for a system.</p>
+<p>Computes a Nyquist contour for the system over a (optional) frequency
+range and evaluates the number of net encirclements.  The curve is
+computed by evaluating the Nyquist segment along the positive imaginary
+axis, with a mirror image generated to reflect the negative imaginary
+axis.  Poles on or near the imaginary axis are avoided using a small
+indentation.  The portion of the Nyquist contour at infinity is not
+explicitly computed (since it maps to a constant value for any system
+with a proper transfer function).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sysdata</strong><span class="classifier">LTI or list of LTI</span></dt><dd><p>List of linear input/output systems (single system is OK). Nyquist
+curves for each system are plotted on the same graph.</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array_like, optional</span></dt><dd><p>Set of frequencies to be evaluated, in rad/sec.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>responses</strong><span class="classifier">list of <cite>NyquistResponseData</cite></span></dt><dd><p>For each system, a Nyquist response data object is returned.  If
+<cite>sysdata</cite> is a single system, a single element is returned (not a
+list).</p>
+</dd>
+<dt><strong>response.count</strong><span class="classifier">int</span></dt><dd><p>Number of encirclements of the point -1 by the Nyquist curve.  If
+multiple systems are given, an array of counts is returned.</p>
+</dd>
+<dt><strong>response.contour</strong><span class="classifier">ndarray</span></dt><dd><p>The contour used to create the primary Nyquist curve segment.  To
+obtain the Nyquist curve values, evaluate system(s) along contour.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>encirclement_threshold</strong><span class="classifier">float, optional</span></dt><dd><p>Define the threshold for generating a warning if the number of net
+encirclements is a non-integer value.  Default value is 0.05 and can
+be set using <cite>config.defaults[‘nyquist.encirclement_threshold’]</cite>.</p>
+</dd>
+<dt><strong>indent_direction</strong><span class="classifier">str, optional</span></dt><dd><p>For poles on the imaginary axis, set the direction of indentation to
+be ‘right’ (default), ‘left’, or ‘none’.  The default value can
+be set using <cite>config.defaults[‘nyquist.indent_direction’]</cite>.</p>
+</dd>
+<dt><strong>indent_points</strong><span class="classifier">int, optional</span></dt><dd><p>Number of points to insert in the Nyquist contour around poles that
+are at or near the imaginary axis.</p>
+</dd>
+<dt><strong>indent_radius</strong><span class="classifier">float, optional</span></dt><dd><p>Amount to indent the Nyquist contour around poles on or near the
+imaginary axis. Portions of the Nyquist plot corresponding to
+indented portions of the contour are plotted using a different line
+style. The default value can be set using
+<cite>config.defaults[‘nyquist.indent_radius’]</cite>.</p>
+</dd>
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>.</p>
+</dd>
+<dt><strong>omega_num</strong><span class="classifier">int, optional</span></dt><dd><p>Number of samples to use for the frequency range.  Defaults to
+<cite>config.defaults[‘freqplot.number_of_samples’]</cite>.</p>
+</dd>
+<dt><strong>warn_nyquist</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to False, turn off warnings about frequencies above Nyquist.</p>
+</dd>
+<dt><strong>warn_encirclements</strong><span class="classifier">bool, optional</span></dt><dd><p>If set to False, turn off warnings about number of encirclements not
+meeting the Nyquist criterion.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.freqplot.nyquist_plot" title="control.freqplot.nyquist_plot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">nyquist_plot</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>If a discrete-time model is given, the frequency response is computed
+along the upper branch of the unit circle, using the mapping <code class="docutils literal notranslate"><span class="pre">z</span> <span class="pre">=</span>
+<span class="pre">exp(1j</span> <span class="pre">*</span> <span class="pre">omega</span> <span class="pre">*</span> <span class="pre">dt)</span></code> where <cite>omega</cite> ranges from 0 to pi/<cite>dt</cite> and
+<cite>dt</cite> is the discrete timebase.  If timebase not specified
+(<cite>dt</cite> = True), <cite>dt</cite> is set to 1.</p>
+<p>If a continuous-time system contains poles on or near the imaginary
+axis, a small indentation will be used to avoid the pole.  The radius
+of the indentation is given by <cite>indent_radius</cite> and it is taken to the
+right of stable poles and the left of unstable poles.  If a pole is
+exactly on the imaginary axis, the <cite>indent_direction</cite> parameter can be
+used to set the direction of indentation.  Setting <cite>indent_direction</cite>
+to ‘none’ will turn off indentation.</p>
+<p>For those portions of the Nyquist plot in which the contour is indented
+to avoid poles, resulting in a scaling of the Nyquist plot, the line
+styles are according to the settings of the <cite>primary_style</cite> and
+<cite>mirror_style</cite> keywords.  By default the scaled portions of the primary
+curve use a dotted line style and the scaled portion of the mirror
+image use a dashdot line style.</p>
+<p>If the legacy keyword <cite>return_contour</cite> is specified as True, the
+response object can be iterated over to return <code class="docutils literal notranslate"><span class="pre">(count,</span> <span class="pre">contour)</span></code>.
+This behavior is deprecated and will be removed in a future release.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">zpk</span><span class="p">([],</span> <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">],</span> <span class="n">gain</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">response</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">nyquist_response</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">count</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">count</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">cplt</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.freqplot.singular_values_plot">
+<span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">singular_values_plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">fmt</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_limits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ax</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#singular_values_plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.singular_values_plot" title="Link to this definition">¶</a></dt>
+<dd><p>Plot the singular values for a system.</p>
+<p>Plot the singular values as a function of frequency for a system or
+list of systems.  If multiple systems are plotted, each system in the
+list is plotted in a different color.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>data</strong><span class="classifier">list of <cite>FrequencyResponseData</cite></span></dt><dd><p>List of <cite>FrequencyResponseData</cite> objects.  For backward
+compatibility, a list of LTI systems can also be given.</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array_like</span></dt><dd><p>List of frequencies in rad/sec over to plot over.</p>
+</dd>
+<dt><strong>*fmt</strong><span class="classifier"><cite>matplotlib.pyplot.plot</cite> format string, optional</span></dt><dd><p>Passed to <cite>matplotlib</cite> as the format string for all lines in the plot.
+The <cite>omega</cite> parameter must be present (use omega=None if needed).</p>
+</dd>
+<dt><strong>dB</strong><span class="classifier">bool</span></dt><dd><p>If True, plot result in dB.  Default is False.</p>
+</dd>
+<dt><strong>Hz</strong><span class="classifier">bool</span></dt><dd><p>If True, plot frequency in Hz (omega must be provided in rad/sec).
+Default value (False) set by <cite>config.defaults[‘freqplot.Hz’]</cite>.</p>
+</dd>
+<dt><strong>**kwargs</strong><span class="classifier"><cite>matplotlib.pyplot.plot</cite> keyword properties, optional</span></dt><dd><p>Additional keywords passed to <cite>matplotlib</cite> to specify line properties.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>cplt</strong><span class="classifier"><cite>ControlPlot</cite> object</span></dt><dd><p>Object containing the data that were plotted.  See <cite>ControlPlot</cite>
+for more detailed information.</p>
+</dd>
+<dt><strong>cplt.lines</strong><span class="classifier">array of <cite>matplotlib.lines.Line2D</cite></span></dt><dd><p>Array containing information on each line in the plot.  The size of
+the array matches the number of systems and the value of the array
+is a list of Line2D objects for that system.</p>
+</dd>
+<dt><strong>cplt.axes</strong><span class="classifier">2D array of <cite>matplotlib.axes.Axes</cite></span></dt><dd><p>Axes for each subplot.</p>
+</dd>
+<dt><strong>cplt.figure</strong><span class="classifier"><cite>matplotlib.figure.Figure</cite></span></dt><dd><p>Figure containing the plot.</p>
+</dd>
+<dt><strong>cplt.legend</strong><span class="classifier">2D array of <cite>matplotlib.legend.Legend</cite></span></dt><dd><p>Legend object(s) contained in the plot.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>ax</strong><span class="classifier"><cite>matplotlib.axes.Axes</cite>, optional</span></dt><dd><p>The matplotlib axes to draw the figure on.  If not specified and
+the current figure has a single axes, that axes is used.
+Otherwise, a new figure is created.</p>
+</dd>
+<dt><strong>color</strong><span class="classifier">matplotlib color spec</span></dt><dd><p>Color to use for singular values (or None for matplotlib default).</p>
+</dd>
+<dt><strong>grid</strong><span class="classifier">bool</span></dt><dd><p>If True, plot grid lines on gain and phase plots.  Default is
+set by <cite>config.defaults[‘freqplot.grid’]</cite>.</p>
+</dd>
+<dt><strong>label</strong><span class="classifier">str or array_like of str, optional</span></dt><dd><p>If present, replace automatically generated label(s) with the given
+label(s).  If sysdata is a list, strings should be specified for each
+system.</p>
+</dd>
+<dt><strong>legend_loc</strong><span class="classifier">int or str, optional</span></dt><dd><p>Include a legend in the given location. Default is ‘center right’,
+with no legend for a single response.  Use False to suppress legend.</p>
+</dd>
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>.</p>
+</dd>
+<dt><strong>omega_num</strong><span class="classifier">int, optional</span></dt><dd><p>Number of samples to use for the frequency range.  Defaults to
+<cite>config.defaults[‘freqplot.number_of_samples’]</cite>.  Ignored if data is
+not a list of systems.</p>
+</dd>
+<dt><strong>plot</strong><span class="classifier">bool, optional</span></dt><dd><p>(legacy) If given, <cite>singular_values_plot</cite> returns the legacy return
+values of magnitude, phase, and frequency.  If False, just return
+the values with no plot.</p>
+</dd>
+<dt><strong>rcParams</strong><span class="classifier">dict</span></dt><dd><p>Override the default parameters used for generating plots.
+Default is set up <cite>config.defaults[‘ctrlplot.rcParams’]</cite>.</p>
+</dd>
+<dt><strong>show_legend</strong><span class="classifier">bool, optional</span></dt><dd><p>Force legend to be shown if True or hidden if False.  If
+None, then show legend when there is more than one line on an
+axis or <cite>legend_loc</cite> or <cite>legend_map</cite> has been specified.</p>
+</dd>
+<dt><strong>title</strong><span class="classifier">str, optional</span></dt><dd><p>Set the title of the plot.  Defaults to plot type and system name(s).</p>
+</dd>
+<dt><strong>title_frame</strong><span class="classifier">str, optional</span></dt><dd><p>Set the frame of reference used to center the plot title. If set to
+‘axes’ (default), the horizontal position of the title will
+centered relative to the axes.  If set to ‘figure’, it will be
+centered with respect to the figure (faster execution).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.freqplot.singular_values_response" title="control.freqplot.singular_values_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">singular_values_response</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<dl class="simple">
+<dt>If <cite>plot</cite> = False, the following legacy values are returned:</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt><cite>mag</cite><span class="classifier">ndarray (or list of ndarray if len(data) &gt; 1))</span></dt><dd><p>Magnitude of the response (deprecated).</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>phase</cite><span class="classifier">ndarray (or list of ndarray if len(data) &gt; 1))</span></dt><dd><p>Phase in radians of the response (deprecated).</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><cite>omega</cite><span class="classifier">ndarray (or list of ndarray if len(data) &gt; 1))</span></dt><dd><p>Frequency in rad/sec (deprecated).</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.freqplot.singular_values_response">
+<span class="sig-prename descclassname"><span class="pre">control.freqplot.</span></span><span class="sig-name descname"><span class="pre">singular_values_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sysdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_limits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">omega_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">Hz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/freqplot.html#singular_values_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.freqplot.singular_values_response" title="Link to this definition">¶</a></dt>
+<dd><p>Singular value response for a system.</p>
+<p>Computes the singular values for a system or list of systems over
+a (optional) frequency range.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sysdata</strong><span class="classifier">LTI or list of LTI</span></dt><dd><p>List of linear input/output systems (single system is OK).</p>
+</dd>
+<dt><strong>omega</strong><span class="classifier">array_like</span></dt><dd><p>List of frequencies in rad/sec to be used for frequency response.</p>
+</dd>
+<dt><strong>Hz</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, when computing frequency limits automatically set
+limits to full decades in Hz instead of rad/s.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>response</strong><span class="classifier"><cite>FrequencyResponseData</cite></span></dt><dd><p>Frequency response with the number of outputs equal to the
+number of singular values in the response, and a single input.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>omega_limits</strong><span class="classifier">array_like of two values</span></dt><dd><p>Set limits for plotted frequency range. If Hz=True the limits are
+in Hz otherwise in rad/s.  Specifying <cite>omega</cite> as a list of two
+elements is equivalent to providing <cite>omega_limits</cite>.</p>
+</dd>
+<dt><strong>omega_num</strong><span class="classifier">int, optional</span></dt><dd><p>Number of samples to use for the frequency range.  Defaults to
+<cite>config.defaults[‘freqplot.number_of_samples’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.freqplot.singular_values_plot" title="control.freqplot.singular_values_plot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">singular_values_plot</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">omegas</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">logspace</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">den</span> <span class="o">=</span> <span class="p">[</span><span class="mi">75</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">tf</span><span class="p">([[[</span><span class="mf">87.8</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">86.4</span><span class="p">]],</span> <span class="p">[[</span><span class="mf">108.2</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">109.6</span><span class="p">]]],</span>
+<span class="gp">... </span>          <span class="p">[[</span><span class="n">den</span><span class="p">,</span> <span class="n">den</span><span class="p">],</span> <span class="p">[</span><span class="n">den</span><span class="p">,</span> <span class="n">den</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">response</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">singular_values_response</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">omega</span><span class="o">=</span><span class="n">omegas</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="control.grid.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">control.grid module</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="control.frdata.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">control.frdata module</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">control.freqplot module</a><ul>
+<li><a class="reference internal" href="#control.freqplot.FrequencyResponseList"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseList</span></code></a><ul>
+<li><a class="reference internal" href="#control.freqplot.FrequencyResponseList.plot"><code class="docutils literal notranslate"><span class="pre">FrequencyResponseList.plot()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.freqplot.NyquistResponseData"><code class="docutils literal notranslate"><span class="pre">NyquistResponseData</span></code></a><ul>
+<li><a class="reference internal" href="#control.freqplot.NyquistResponseData.plot"><code class="docutils literal notranslate"><span class="pre">NyquistResponseData.plot()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.freqplot.NyquistResponseList"><code class="docutils literal notranslate"><span class="pre">NyquistResponseList</span></code></a><ul>
+<li><a class="reference internal" href="#control.freqplot.NyquistResponseList.plot"><code class="docutils literal notranslate"><span class="pre">NyquistResponseList.plot()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.freqplot.bode"><code class="docutils literal notranslate"><span class="pre">bode()</span></code></a></li>
+<li><a class="reference internal" href="#control.freqplot.bode_plot"><code class="docutils literal notranslate"><span class="pre">bode_plot()</span></code></a></li>
+<li><a class="reference internal" href="#control.freqplot.gangof4"><code class="docutils literal notranslate"><span class="pre">gangof4()</span></code></a></li>
+<li><a class="reference internal" href="#control.freqplot.gangof4_plot"><code class="docutils literal notranslate"><span class="pre">gangof4_plot()</span></code></a></li>
+<li><a class="reference internal" href="#control.freqplot.gangof4_response"><code class="docutils literal notranslate"><span class="pre">gangof4_response()</span></code></a></li>
+<li><a class="reference internal" href="#control.freqplot.nyquist"><code class="docutils literal notranslate"><span class="pre">nyquist()</span></code></a></li>
+<li><a class="reference internal" href="#control.freqplot.nyquist_plot"><code class="docutils literal notranslate"><span class="pre">nyquist_plot()</span></code></a></li>
+<li><a class="reference internal" href="#control.freqplot.nyquist_response"><code class="docutils literal notranslate"><span class="pre">nyquist_response()</span></code></a></li>
+<li><a class="reference internal" href="#control.freqplot.singular_values_plot"><code class="docutils literal notranslate"><span class="pre">singular_values_plot()</span></code></a></li>
+<li><a class="reference internal" href="#control.freqplot.singular_values_response"><code class="docutils literal notranslate"><span class="pre">singular_values_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=b36d651a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    </body>
+</html>

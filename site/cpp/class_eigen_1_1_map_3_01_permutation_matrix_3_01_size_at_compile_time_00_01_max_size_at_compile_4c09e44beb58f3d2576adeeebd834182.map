@@ -1,0 +1,9 @@
+<map id="Eigen::Map&lt; PermutationMatrix&lt; SizeAtCompileTime, MaxSizeAtCompileTime, StorageIndex_ &gt;, PacketAccess_ &gt;" name="Eigen::Map&lt; PermutationMatrix&lt; SizeAtCompileTime, MaxSizeAtCompileTime, StorageIndex_ &gt;, PacketAccess_ &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="593,39,862,97"/>
+<area shape="rect" id="Node000002" href="$class_eigen_1_1_map_base.html" title=" " alt="" coords="317,5,495,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="511,37,595,50,590,51,511,43"/>
+<area shape="rect" id="Node000003" href="$class_eigen_1_1_permutation_base.html" title=" " alt="" coords="267,72,545,147"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="560,87,590,86,595,85,561,92"/>
+<area shape="rect" id="Node000004" href="$struct_eigen_1_1_eigen_base.html" title=" " alt="" coords="5,64,219,155"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="234,107,269,109,264,110,235,112"/>
+</map>

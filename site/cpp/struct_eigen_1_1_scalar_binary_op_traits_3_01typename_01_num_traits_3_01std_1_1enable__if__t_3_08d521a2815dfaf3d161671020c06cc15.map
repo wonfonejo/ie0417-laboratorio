@@ -1,0 +1,5 @@
+<map id="Eigen::ScalarBinaryOpTraits&lt; typename NumTraits&lt; std::enable_if_t&lt; NumTraits&lt; T &gt;::IsComplex, T &gt; &gt;::Real, T, BinaryOp &gt;" name="Eigen::ScalarBinaryOpTraits&lt; typename NumTraits&lt; std::enable_if_t&lt; NumTraits&lt; T &gt;::IsComplex, T &gt; &gt;::Real, T, BinaryOp &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,96,199,187"/>
+<area shape="rect" id="Node000002" href="$struct_eigen_1_1internal_1_1scalar__product__traits.html" title=" " alt="" coords="24,5,180,48"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,61,105,96,99,95,101,66"/>
+</map>

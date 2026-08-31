@@ -1,0 +1,7 @@
+<map id="Eigen::internal::check_transpose_aliasing_compile_time_selector&lt; DestIsTransposed, CwiseBinaryOp&lt; BinOp, DerivedA, DerivedB &gt; &gt;" name="Eigen::internal::check_transpose_aliasing_compile_time_selector&lt; DestIsTransposed, CwiseBinaryOp&lt; BinOp, DerivedA, DerivedB &gt; &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="325,51,555,141"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,277,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="292,67,327,75,321,76,292,72"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="16,104,266,195"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="281,122,327,116,322,117,282,127"/>
+</map>

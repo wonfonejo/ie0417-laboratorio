@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1find__best__packet__helper_3_01_size_00_01_packet_type_00_01true_01_4 =
+[
+    [ "type", "struct_eigen_1_1internal_1_1find__best__packet__helper_3_01_size_00_01_packet_type_00_01true_01_4.html#a9fb916871430819b4dbedad0f5e51ab2", null ]
+];

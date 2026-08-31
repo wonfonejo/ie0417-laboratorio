@@ -1,0 +1,9 @@
+<map id="Eigen::DiagonalMatrix&lt; Scalar_, SizeAtCompileTime, MaxSizeAtCompileTime &gt;" name="Eigen::DiagonalMatrix&lt; Scalar_, SizeAtCompileTime, MaxSizeAtCompileTime &gt;">
+<area shape="rect" id="Node000001" title="Represents a diagonal matrix with its storage." alt="" coords="624,75,830,133"/>
+<area shape="rect" id="Node000002" href="$class_eigen_1_1_diagonal_base.html" title=" " alt="" coords="278,5,502,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="518,63,627,85,621,85,517,68"/>
+<area shape="rect" id="Node000003" href="$struct_eigen_1_1_eigen_base.html" title=" " alt="" coords="5,13,229,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="244,40,280,42,275,43,245,45"/>
+<area shape="rect" id="Node000004" href="$struct_eigen_1_1internal_1_1traits.html" title=" " alt="" coords="320,104,461,147"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="476,117,621,111,626,110,476,123"/>
+</map>

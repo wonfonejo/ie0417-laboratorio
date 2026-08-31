@@ -1,0 +1,19 @@
+<map id="Eigen::SkewSymmetricBase&lt; Derived &gt;" name="Eigen::SkewSymmetricBase&lt; Derived &gt;">
+<area shape="rect" id="Node000001" title="Base class for skew symmetric matrices and expressions." alt="" coords="248,301,436,344"/>
+<area shape="rect" id="Node000003" href="$class_eigen_1_1_skew_symmetric_matrix3.html" title=" " alt="" coords="546,5,747,48"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="350,285,366,234,393,172,431,110,455,82,482,58,512,41,548,32,544,35,514,46,486,62,459,86,435,113,398,174,371,235,354,287"/>
+<area shape="rect" id="Node000004" href="$class_eigen_1_1_skew_symmetric_wrapper.html" title=" " alt="" coords="494,72,799,163"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="365,287,415,229,448,199,483,172,506,162,501,165,485,177,451,203,419,233,369,291"/>
+<area shape="rect" id="Node000005" href="$class_eigen_1_1_skew_symmetric_wrapper.html" title=" " alt="" coords="484,187,809,261"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="417,293,483,271,522,261,517,263,485,276,420,298"/>
+<area shape="rect" id="Node000006" href="$class_eigen_1_1_skew_symmetric_wrapper.html" title=" " alt="" coords="488,285,805,360"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="451,320,490,322,486,324,452,325"/>
+<area shape="rect" id="Node000007" href="$class_eigen_1_1_skew_symmetric_wrapper.html" title=" " alt="" coords="494,384,799,475"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="420,347,518,383,513,384,420,352"/>
+<area shape="rect" id="Node000008" href="$class_eigen_1_1_skew_symmetric_wrapper.html" title=" " alt="" coords="494,499,799,589"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="365,354,416,421,449,455,486,484,505,498,500,498,482,489,446,459,412,424,364,360"/>
+<area shape="rect" id="Node000009" href="$class_eigen_1_1_skew_symmetric_wrapper.html" title=" " alt="" coords="498,613,795,688"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="353,357,371,412,397,477,435,543,459,573,486,599,502,613,497,612,482,603,455,577,431,546,392,479,366,414,351,362"/>
+<area shape="rect" id="Node000002" href="$struct_eigen_1_1_eigen_base.html" title=" " alt="" coords="5,309,200,336"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="214,320,249,321,245,324,216,325"/>
+</map>

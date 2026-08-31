@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1functor__traits_3_01scalar__quotient__op_3_01_lhs_scalar_00_01_rhs_scalar_01_4_01_4 =
+[
+    [ "result_type", "struct_eigen_1_1internal_1_1functor__traits_3_01scalar__quotient__op_3_01_lhs_scalar_00_01_rhs_scalar_01_4_01_4.html#a00e8df366d37fc77b0ab3ec1a82b96ee", null ]
+];

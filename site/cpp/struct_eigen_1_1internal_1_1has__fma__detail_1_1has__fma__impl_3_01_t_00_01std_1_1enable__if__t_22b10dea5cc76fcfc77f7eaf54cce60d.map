@@ -1,0 +1,7 @@
+<map id="Eigen::internal::has_fma_detail::has_fma_impl&lt; T, std::enable_if_t&lt; std::is_same&lt; T, decltype(fma(std::declval&lt; T &gt;(), std::declval&lt; T &gt;(), std::declval&lt; T &gt;()))&gt;::value &gt; &gt;" name="Eigen::internal::has_fma_detail::has_fma_impl&lt; T, std::enable_if_t&lt; std::is_same&lt; T, decltype(fma(std::declval&lt; T &gt;(), std::declval&lt; T &gt;(), std::declval&lt; T &gt;()))&gt;::value &gt; &gt;">
+<area shape="rect" id="Node000001" title=" " alt="" coords="37,80,209,219"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,113,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,43,91,79,86,80,72,49"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="136,5,238,32"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,44,160,81,155,78,172,48"/>
+</map>

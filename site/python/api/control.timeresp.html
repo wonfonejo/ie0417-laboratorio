@@ -1,0 +1,1159 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="control.xferfcn module" href="control.xferfcn.html"><link rel="prev" title="control.timeplot module" href="control.timeplot.html">
+
+    <!-- Generated with Sphinx 9.0.4 and Furo 2025.12.19 -->
+        <title>control.timeresp module - python-control commit a7754794 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">python-control commit a7754794 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">python-control commit a7754794 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Contenido</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Descripción general</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="modules.html">control</a><input aria-label="Toggle navigation of control" checked="" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2 current has-children"><a class="reference internal" href="control.html">control package</a><input aria-label="Toggle navigation of control package" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.flatsys.html">control.flatsys package</a><input aria-label="Toggle navigation of control.flatsys package" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.basis.html">control.flatsys.basis module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bezier.html">control.flatsys.bezier module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.bspline.html">control.flatsys.bspline module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.flatsys.html">control.flatsys.flatsys module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.linflat.html">control.flatsys.linflat module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.poly.html">control.flatsys.poly module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.flatsys.systraj.html">control.flatsys.systraj module</a></li>
+</ul>
+</li>
+<li class="toctree-l3 has-children"><a class="reference internal" href="control.matlab.html">control.matlab package</a><input aria-label="Toggle navigation of control.matlab package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.timeresp.html">control.matlab.timeresp module</a></li>
+<li class="toctree-l4"><a class="reference internal" href="control.matlab.wrappers.html">control.matlab.wrappers module</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="control.bdalg.html">control.bdalg module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.canonical.html">control.canonical module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.config.html">control.config module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlplot.html">control.ctrlplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.ctrlutil.html">control.ctrlutil module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.delay.html">control.delay module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.descfcn.html">control.descfcn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.dtime.html">control.dtime module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.exception.html">control.exception module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.frdata.html">control.frdata module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.freqplot.html">control.freqplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.grid.html">control.grid module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.iosys.html">control.iosys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.lti.html">control.lti module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.margins.html">control.margins module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.mateqn.html">control.mateqn module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.modelsimp.html">control.modelsimp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nichols.html">control.nichols module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.nlsys.html">control.nlsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.optimal.html">control.optimal module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.passivity.html">control.passivity module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.phaseplot.html">control.phaseplot module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.pzmap.html">control.pzmap module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.rlocus.html">control.rlocus module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.robust.html">control.robust module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sisotool.html">control.sisotool module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statefbk.html">control.statefbk module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.statesp.html">control.statesp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.stochsys.html">control.stochsys module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.sysnorm.html">control.sysnorm module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.timeplot.html">control.timeplot module</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">control.timeresp module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="control.xferfcn.html">control.xferfcn module</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/control.timeresp.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-control.timeresp">
+<span id="control-timeresp-module"></span><h1>control.timeresp module<a class="headerlink" href="#module-control.timeresp" title="Link to this heading">¶</a></h1>
+<p>Time domain simulation routines.</p>
+<p>This module contains a collection of functions that are used to
+compute time-domain simulations of LTI systems.</p>
+<p>Arguments to time-domain simulations include a time vector, an input
+vector (when needed), and an initial condition vector.  The most
+general function for simulating LTI systems the
+<cite>forced_response</cite> function, which has the form:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">t</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">forced_response</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">U</span><span class="p">,</span> <span class="n">X0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>where <cite>T</cite> is a vector of times at which the response should be
+evaluated, <cite>U</cite> is a vector of inputs (one for each time point) and
+<cite>X0</cite> is the initial condition for the system.</p>
+<p>See <span class="xref std std-ref">time-series-convention</span> for more information on how time
+series data are represented.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="control.timeresp.TimeResponseData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.timeresp.</span></span><span class="sig-name descname"><span class="pre">TimeResponseData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">outputs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">issiso</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">multi_trace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trace_types</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">plot_inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sysname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">success</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/timeresp.html#TimeResponseData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.timeresp.TimeResponseData" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Input/output system time response data.</p>
+<p>This class maintains and manipulates the data corresponding to the
+temporal response of an input/output system.  It is used as the return
+type for time domain simulations (<cite>step_response</cite>, <cite>input_output_response</cite>,
+etc).</p>
+<p>A time response consists of a time vector, an output vector, and
+optionally an input vector and/or state vector.  Inputs and outputs can
+be 1D (scalar input/output) or 2D (vector input/output).</p>
+<p>A time response can be stored for multiple input signals (called traces),
+with the output and state indexed by the trace number.  This allows for
+input/output response matrices, which is mainly useful for impulse and
+step responses for linear systems.  For multi-trace responses, the same
+time vector must be used for all traces.</p>
+<p>Time responses are accessed through either the raw data, stored as <cite>t</cite>,
+<cite>y</cite>, <cite>x</cite>, <cite>u</cite>, or using a set of properties <cite>time</cite>, <cite>outputs</cite>,
+<cite>states</cite>, <cite>inputs</cite>.  When accessing time responses via their
+properties, squeeze processing is applied so that (by default)
+single-input, single-output systems will have the output and input
+indices suppressed.  This behavior is set using the <cite>squeeze</cite> parameter.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>time</strong><span class="classifier">1D array</span></dt><dd><p>Time values of the output.  Ignored if None.</p>
+</dd>
+<dt><strong>outputs</strong><span class="classifier">ndarray</span></dt><dd><p>Output response of the system.  This can either be a 1D array
+indexed by time (for SISO systems or MISO systems with a specified
+input), a 2D array indexed by output and time (for MIMO systems
+with no input indexing, such as initial_response or forced
+response) or trace and time (for SISO systems with multiple
+traces), or a 3D array indexed by output, trace, and time (for
+multi-trace input/output responses).</p>
+</dd>
+<dt><strong>states</strong><span class="classifier">array, optional</span></dt><dd><p>Individual response of each state variable. This should be a 2D
+array indexed by the state index and time (for single trace
+systems) or a 3D array indexed by state, trace, and time.</p>
+</dd>
+<dt><strong>inputs</strong><span class="classifier">array, optional</span></dt><dd><p>Inputs used to generate the output.  This can either be a 1D array
+indexed by time (for SISO systems or MISO/MIMO systems with a
+specified input), a 2D array indexed either by input and time (for
+a multi-input system) or trace and time (for a single-input,
+multi-trace response), or a 3D array indexed by input, trace, and
+time.</p>
+</dd>
+<dt><strong>title</strong><span class="classifier">str, optional</span></dt><dd><p>Title of the data set (used as figure title in plotting).</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>By default, if a system is single-input, single-output (SISO) then
+the inputs and outputs are returned as a 1D array (indexed by time)
+and if a system is multi-input or multi-output, then the inputs are
+returned as a 2D array (indexed by input and time) and the outputs
+are returned as either a 2D array (indexed by output and time) or a
+3D array (indexed by output, trace, and time).  If <cite>squeeze</cite> = True,
+access to the output response will remove single-dimensional
+entries from the shape of the inputs and outputs even if the system
+is not SISO. If squeeze=False, keep the input as a 2D or 3D array
+(indexed by the input (if multi-input), trace (if single input) and
+time) and the output as a 3D array (indexed by the output, trace,
+and time) even if the system is SISO. The default value can be set
+using <cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Attributes<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><strong>t</strong><span class="classifier">1D array</span></dt><dd><p>Time values of the input/output response(s).  This attribute is
+normally accessed via the <cite>time</cite> property.</p>
+</dd>
+<dt><strong>y</strong><span class="classifier">2D or 3D array</span></dt><dd><p>Output response data, indexed either by output index and time (for
+single trace responses) or output, trace, and time (for multi-trace
+responses).  These data are normally accessed via the <cite>outputs</cite>
+property, which performs squeeze processing.</p>
+</dd>
+<dt><strong>x</strong><span class="classifier">2D or 3D array, or None</span></dt><dd><p>State space data, indexed either by output number and time (for
+single trace responses) or output, trace, and time (for multi-trace
+responses).  If no state data are present, value is None. These
+data are normally accessed via the <cite>states</cite> property, which
+performs squeeze processing.</p>
+</dd>
+<dt><strong>u</strong><span class="classifier">2D or 3D array, or None</span></dt><dd><p>Input signal data, indexed either by input index and time (for single
+trace responses) or input, trace, and time (for multi-trace
+responses).  If no input data are present, value is None.  These
+data are normally accessed via the <cite>inputs</cite> property, which
+performs squeeze processing.</p>
+</dd>
+<dt><strong>issiso</strong><span class="classifier">bool, optional</span></dt><dd><p>Set to True if the system generating the data is single-input,
+single-output.  If passed as None (default), the input and output
+data will be used to set the value.</p>
+</dd>
+<dt><strong>ninputs, noutputs, nstates</strong><span class="classifier">int</span></dt><dd><p>Number of inputs, outputs, and states of the underlying system.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>If system is a nonlinear I/O system, set parameter values.</p>
+</dd>
+<dt><strong>ntraces</strong><span class="classifier">int, optional</span></dt><dd><p>Number of independent traces represented in the input/output
+response.  If <cite>ntraces</cite> is 0 (default) then the data represents a
+single trace with the trace index suppressed in the data.</p>
+</dd>
+<dt><strong>trace_labels</strong><span class="classifier">array of string, optional</span></dt><dd><p>Labels to use for traces (set to sysname it <cite>ntraces</cite> is 0).</p>
+</dd>
+<dt><strong>trace_types</strong><span class="classifier">array of string, optional</span></dt><dd><p>Type of trace.  Currently only ‘step’ is supported, which controls
+the way in which the signal is plotted.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Other Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>input_labels, output_labels, state_labels</strong><span class="classifier">array of str, optional</span></dt><dd><p>Optional labels for the inputs, outputs, and states, given as a
+list of strings matching the appropriate signal dimension.</p>
+</dd>
+<dt><strong>sysname</strong><span class="classifier">str, optional</span></dt><dd><p>Name of the system that created the data.</p>
+</dd>
+<dt><strong>transpose</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, transpose all input and output arrays (for backward
+compatibility with MATLAB and <cite>scipy.signal.lsim</cite>).  Default value
+is False.</p>
+</dd>
+<dt><strong>return_x</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return the state vector when enumerating result by
+assigning to a tuple (default = False).</p>
+</dd>
+<dt><strong>plot_inputs</strong><span class="classifier">bool, optional</span></dt><dd><p>Whether or not to plot the inputs by default (can be overridden
+in the <cite>~TimeResponseData.plot</cite> method).</p>
+</dd>
+<dt><strong>multi_trace</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, then 2D input array represents multiple traces.  For
+a MIMO system, the <cite>input</cite> attribute should then be set to
+indicate which trace is being specified.  Default is False.</p>
+</dd>
+<dt><strong>success</strong><span class="classifier">bool, optional</span></dt><dd><p>If False, result may not be valid (see <cite>input_output_response</cite>).</p>
+</dd>
+<dt><strong>message</strong><span class="classifier">str, optional</span></dt><dd><p>Informational message if <cite>success</cite> is False.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">input_output_response</span></code>, <a class="reference internal" href="#control.timeresp.forced_response" title="control.timeresp.forced_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forced_response</span></code></a>, <a class="reference internal" href="#control.timeresp.impulse_response" title="control.timeresp.impulse_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">impulse_response</span></code></a>, <a class="reference internal" href="#control.timeresp.initial_response" title="control.timeresp.initial_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_response</span></code></a>, <a class="reference internal" href="#control.timeresp.step_response" title="control.timeresp.step_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">step_response</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">FrequencyResponseData</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>The responses for individual elements of the time response can be
+accessed using integers, slices, or lists of signal offsets or the
+names of the appropriate signals:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sys</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">rss</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">resp</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">initial_response</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">initial_state</span><span class="o">=</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">resp</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">resp</span><span class="o">.</span><span class="n">outputs</span><span class="p">[</span><span class="s1">'y[0]'</span><span class="p">])</span>
+</pre></div>
+</div>
+<p>In the case of multi-trace data, the responses should be indexed using
+the output signal name (or offset) and the input signal name (or
+offset):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sys</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">rss</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">strictly_proper</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">resp</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">step_response</span><span class="p">(</span><span class="n">sys</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">resp</span><span class="o">.</span><span class="n">time</span><span class="p">,</span> <span class="n">resp</span><span class="o">.</span><span class="n">outputs</span><span class="p">[[</span><span class="s1">'y[0]'</span><span class="p">,</span> <span class="s1">'y[1]'</span><span class="p">],</span> <span class="s1">'u[0]'</span><span class="p">]</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>For backward compatibility with earlier versions of python-control,
+this class has an <cite>__iter__</cite> method that allows it to be assigned to
+a tuple with a variable number of elements.  This allows the following
+patterns to work:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">t</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">step_response</span><span class="p">(</span><span class="n">sys</span><span class="p">)</span>
+<span class="n">t</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">x</span> <span class="o">=</span> <span class="n">step_response</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">return_x</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Similarly, the class has <cite>__getitem__</cite> and <cite>__len__</cite> methods that
+allow the return value to be indexed:</p>
+<ul class="simple">
+<li><p>response[0]: returns the time vector</p></li>
+<li><p>response[1]: returns the output vector</p></li>
+<li><p>response[2]: returns the state vector</p></li>
+</ul>
+<p>When using this (legacy) interface, the state vector is not affected
+by the <cite>squeeze</cite> parameter.</p>
+<p>The default settings for <cite>return_x</cite>, <cite>squeeze</cite> and <cite>transpose</cite>
+can be changed by calling the class instance and passing new values:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">response</span><span class="p">(</span><span class="n">transpose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">input</span>
+</pre></div>
+</div>
+<p>See <cite>TimeResponseData.__call__</cite> for more information.</p>
+<dl class="py property">
+<dt class="sig sig-object py" id="control.timeresp.TimeResponseData.inputs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">inputs</span></span><a class="headerlink" href="#control.timeresp.TimeResponseData.inputs" title="Link to this definition">¶</a></dt>
+<dd><p>Time response input vector.</p>
+<p>Input(s) to the system, indexed by input (optional), trace (optional),
+and time.  If a 1D vector is passed, the input corresponds to a
+scalar-valued input.  If a 2D vector is passed, then it can either
+represent multiple single-input traces or a single multi-input trace.
+The optional <cite>multi_trace</cite> keyword should be used to disambiguate
+the two.  If a 3D vector is passed, then it represents a multi-trace,
+multi-input signal, indexed by input, trace, and time.</p>
+<p>Input and output signal names can be used to index the data in
+place of integer offsets, with the input signal names being used to
+access multi-input data.</p>
+<p>See <cite>TimeResponseData.squeeze</cite> for a description of how the
+dimensions of the input vector can be modified using the <cite>squeeze</cite>
+keyword.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1D or 2D array</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="control.timeresp.TimeResponseData.outputs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">outputs</span></span><a class="headerlink" href="#control.timeresp.TimeResponseData.outputs" title="Link to this definition">¶</a></dt>
+<dd><p>Time response output vector.</p>
+<p>Output response of the system, indexed by either the output and time
+(if only a single input is given) or the output, trace, and time
+(for multiple traces).  See <cite>TimeResponseData.squeeze</cite> for a
+description of how this can be modified using the <cite>squeeze</cite> keyword.</p>
+<p>Input and output signal names can be used to index the data in
+place of integer offsets, with the input signal names being used to
+access multi-input data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1D, 2D, or 3D array</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.timeresp.TimeResponseData.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/timeresp.html#TimeResponseData.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.timeresp.TimeResponseData.plot" title="Link to this definition">¶</a></dt>
+<dd><p>Plot the time response data objects.</p>
+<p>This method calls <cite>time_response_plot</cite>, passing all arguments
+and keywords.  See <cite>time_response_plot</cite> for details.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="control.timeresp.TimeResponseData.squeeze">
+<span class="sig-name descname"><span class="pre">squeeze</span></span><a class="headerlink" href="#control.timeresp.TimeResponseData.squeeze" title="Link to this definition">¶</a></dt>
+<dd><p>Squeeze processing parameter.</p>
+<p>By default, if a system is single-input, single-output (SISO)
+then the inputs and outputs are returned as a 1D array (indexed
+by time) and if a system is multi-input or multi-output, then
+the inputs are returned as a 2D array (indexed by input and
+time) and the outputs are returned as either a 2D array (indexed
+by output and time) or a 3D array (indexed by output, trace, and
+time).  If squeeze=True, access to the output response will
+remove single-dimensional entries from the shape of the inputs
+and outputs even if the system is not SISO. If squeeze=False,
+keep the input as a 2D or 3D array (indexed by the input (if
+multi-input), trace (if single input) and time) and the output
+as a 3D array (indexed by the output, trace, and time) even if
+the system is SISO. The default value can be set using
+config.defaults[‘control.squeeze_time_response’].</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="control.timeresp.TimeResponseData.states">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">states</span></span><a class="headerlink" href="#control.timeresp.TimeResponseData.states" title="Link to this definition">¶</a></dt>
+<dd><p>Time response state vector.</p>
+<p>Time evolution of the state vector, indexed by either the state and
+time (if only a single trace is given) or the state, trace, and
+time (for multiple traces).  See <cite>TimeResponseData.squeeze</cite> for a
+description of how this can be modified using the <cite>squeeze</cite>
+keyword.</p>
+<p>Input and output signal names can be used to index the data in
+place of integer offsets, with the input signal names being used to
+access multi-input data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>2D or 3D array</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="control.timeresp.TimeResponseData.time">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">time</span></span><a class="headerlink" href="#control.timeresp.TimeResponseData.time" title="Link to this definition">¶</a></dt>
+<dd><p>Time vector.</p>
+<p>Time values of the input/output response(s).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>1D array</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="control.timeresp.TimeResponseData.to_pandas">
+<span class="sig-name descname"><span class="pre">to_pandas</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/timeresp.html#TimeResponseData.to_pandas"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.timeresp.TimeResponseData.to_pandas" title="Link to this definition">¶</a></dt>
+<dd><p>Convert response data to pandas data frame.</p>
+<p>Creates a pandas data frame using the input, output, and state labels
+for the time response.  The column labels are given by the input and
+output (and state, when present) labels, with time labeled by ‘time’
+and traces (for multi-trace responses) labeled by ‘trace’.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="control.timeresp.TimeResponseList">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">control.timeresp.</span></span><span class="sig-name descname"><span class="pre">TimeResponseList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/timeresp.html#TimeResponseList"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.timeresp.TimeResponseList" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></p>
+<p>List of TimeResponseData objects with plotting capability.</p>
+<p>This class consists of a list of <cite>TimeResponseData</cite> objects.
+It is a subclass of the Python <cite>list</cite> class, with a <cite>plot</cite> method that
+plots the individual <cite>TimeResponseData</cite> objects.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="control.timeresp.TimeResponseList.plot">
+<span class="sig-name descname"><span class="pre">plot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/timeresp.html#TimeResponseList.plot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.timeresp.TimeResponseList.plot" title="Link to this definition">¶</a></dt>
+<dd><p>Plot a list of time responses.</p>
+<p>See <cite>time_response_plot</cite> for details.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.timeresp.forced_response">
+<span class="sig-prename descclassname"><span class="pre">control.timeresp.</span></span><span class="sig-name descname"><span class="pre">forced_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sysdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">inputs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">interpolate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/timeresp.html#forced_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.timeresp.forced_response" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the output of a linear system given the input.</p>
+<p>As a convenience for parameters <cite>U</cite>, <cite>X0</cite>: Numbers (scalars) are
+converted to constant arrays with the correct shape.  The correct shape
+is inferred from arguments <cite>sys</cite> and <cite>T</cite>.</p>
+<p>For information on the <strong>shape</strong> of parameters <cite>U</cite>, <cite>T</cite>, <cite>X0</cite> and
+return values <cite>T</cite>, <cite>yout</cite>, <cite>xout</cite>, see <span class="xref std std-ref">time-series-convention</span>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sysdata</strong><span class="classifier">I/O system or list of I/O systems</span></dt><dd><p>I/O system(s) for which forced response is computed.</p>
+</dd>
+<dt><strong>timepts (or T)</strong><span class="classifier">array_like, optional for discrete LTI <cite>sys</cite></span></dt><dd><p>Time steps at which the input is defined; values must be evenly
+spaced.  If None, <cite>inputs</cite> must be given and <code class="docutils literal notranslate"><span class="pre">len(inputs)</span></code> time
+steps of <cite>sys.dt</cite> are simulated. If <cite>sys.dt</cite> is None or True
+(undetermined time step), a time step of 1.0 is assumed.</p>
+</dd>
+<dt><strong>inputs (or U)</strong><span class="classifier">array_like or float, optional</span></dt><dd><p>Input array giving input at each time in <cite>timepts</cite>.  If <cite>inputs</cite> is
+None or 0, <cite>timepts</cite> must be given, even for discrete-time
+systems. In this case, for continuous-time systems, a direct
+calculation of the matrix exponential is used, which is faster than
+the general interpolating algorithm used otherwise.</p>
+</dd>
+<dt><strong>initial_state (or X0)</strong><span class="classifier">array_like or float, default=0.</span></dt><dd><p>Initial condition.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>If system is a nonlinear I/O system, set parameter values.</p>
+</dd>
+<dt><strong>transpose</strong><span class="classifier">bool, default=False</span></dt><dd><p>If True, transpose all input and output arrays (for backward
+compatibility with MATLAB and <cite>scipy.signal.lsim</cite>).</p>
+</dd>
+<dt><strong>interpolate</strong><span class="classifier">bool, default=False</span></dt><dd><p>If True and system is a discrete-time system, the input will
+be interpolated between the given time steps and the output
+will be given at system sampling rate.  Otherwise, only return
+the output at the times given in <cite>T</cite>.  No effect on continuous
+time simulations.</p>
+</dd>
+<dt><strong>return_states (or return_x)</strong><span class="classifier">bool, default=None</span></dt><dd><p>Used if the time response data is assigned to a tuple.  If False,
+return only the time and output vectors.  If True, also return the
+the state vector.  If None, determine the returned variables by
+<cite>config.defaults[‘forced_response.return_x’]</cite>, which was True
+before version 0.9 and is False since then.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>By default, if a system is single-input, single-output (SISO) then
+the output response is returned as a 1D array (indexed by time).
+If <cite>squeeze</cite> is True, remove single-dimensional entries from
+the shape of the output even if the system is not SISO. If
+<cite>squeeze</cite> is False, keep the output as a 2D array (indexed by
+the output number and time) even if the system is SISO. The default
+behavior can be overridden by
+<cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>resp</strong><span class="classifier"><cite>TimeResponseData</cite> or <cite>TimeResponseList</cite></span></dt><dd><p>Input/output response data object.  When accessed as a tuple,
+returns <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">outputs)</span></code> (default) or <code class="docutils literal notranslate"><span class="pre">(time,</span> <span class="pre">outputs,</span> <span class="pre">states)</span></code>
+if <cite>return_x</cite> is True.  The <cite>~TimeResponseData.plot</cite> method can
+be used to create a plot of the time response(s) (see
+<cite>time_response_plot</cite> for more information).  If <cite>sysdata</cite> is a list
+of systems, a <cite>TimeResponseList</cite> object is returned, which acts as
+a list of <cite>TimeResponseData</cite> objects with a <cite>~TimeResponseList.plot</cite>
+method that will plot responses as multiple traces.  See
+<cite>time_response_plot</cite> for additional information.</p>
+</dd>
+<dt><strong>resp.time</strong><span class="classifier">array</span></dt><dd><p>Time values of the output.</p>
+</dd>
+<dt><strong>resp.outputs</strong><span class="classifier">array</span></dt><dd><p>Response of the system.  If the system is SISO and <cite>squeeze</cite> is not
+True, the array is 1D (indexed by time).  If the system is not SISO or
+<cite>squeeze</cite> is False, the array is 2D (indexed by output and time).</p>
+</dd>
+<dt><strong>resp.states</strong><span class="classifier">array</span></dt><dd><p>Time evolution of the state vector, represented as a 2D array
+indexed by state and time.</p>
+</dd>
+<dt><strong>resp.inputs</strong><span class="classifier">array</span></dt><dd><p>Input(s) to the system, indexed by input and time.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.timeresp.impulse_response" title="control.timeresp.impulse_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">impulse_response</span></code></a>, <a class="reference internal" href="#control.timeresp.initial_response" title="control.timeresp.initial_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_response</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">input_output_response</span></code>, <a class="reference internal" href="#control.timeresp.step_response" title="control.timeresp.step_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">step_response</span></code></a>, <code class="xref py py-obj docutils literal notranslate"><span class="pre">time_response_plot</span></code></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>For discrete-time systems, the input/output response is computed
+using the <cite>scipy.signal.dlsim</cite> function.</p>
+<p>For continuous-time systems, the output is computed using the
+matrix exponential exp(A t) and assuming linear interpolation
+of the inputs between time points.</p>
+<p>If a nonlinear I/O system is passed to <cite>forced_response</cite>, the
+<cite>input_output_response</cite> function is called instead.  The main
+difference between <cite>input_output_response</cite> and <cite>forced_response</cite>
+is that <cite>forced_response</cite> is specialized (and optimized) for
+linear systems.</p>
+<p>(legacy) The return value of the system can also be accessed by
+assigning the function to a tuple of length 2 (time, output) or of
+length 3 (time, output, state) if <cite>return_x</cite> is True.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">rss</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">timepts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">inputs</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">timepts</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tout</span><span class="p">,</span> <span class="n">yout</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">forced_response</span><span class="p">(</span><span class="n">G</span><span class="p">,</span> <span class="n">timepts</span><span class="p">,</span> <span class="n">inputs</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>See <span class="xref std std-ref">time-series-convention</span> and
+<span class="xref std std-ref">package-configuration-parameters</span>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.timeresp.impulse_response">
+<span class="sig-prename descclassname"><span class="pre">control.timeresp.</span></span><span class="sig-name descname"><span class="pre">impulse_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sysdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/timeresp.html#impulse_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.timeresp.impulse_response" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the impulse response for a linear system.</p>
+<p>If the system has multiple inputs and/or multiple outputs, the impulse
+response is computed for each input/output pair, with all other inputs
+set to zero.  Optionally, a single input and/or single output can be
+selected, in which case all other inputs are set to 0 and all other
+outputs are ignored.</p>
+<p>For information on the <strong>shape</strong> of parameters <cite>T</cite>, <cite>X0</cite> and
+return values <cite>T</cite>, <cite>yout</cite>, see <span class="xref std std-ref">time-series-convention</span>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sysdata</strong><span class="classifier">I/O system or list of I/O systems</span></dt><dd><p>I/O system(s) for which impulse response is computed.</p>
+</dd>
+<dt><strong>timepts (or T)</strong><span class="classifier">array_like or float, optional</span></dt><dd><p>Time vector, or simulation time duration if a scalar (time vector is
+auto-computed if not given; see <cite>step_response</cite> for more detail).</p>
+</dd>
+<dt><strong>input_indices (or input)</strong><span class="classifier">int, optional</span></dt><dd><p>Only compute the impulse response for the listed input.  If not
+specified, the impulse responses for each independent input are
+computed.</p>
+</dd>
+<dt><strong>output_indices (or output)</strong><span class="classifier">int, optional</span></dt><dd><p>Only report the step response for the listed output.  If not
+specified, all outputs are reported.</p>
+</dd>
+<dt><strong>timepts_num (or T_num)</strong><span class="classifier">int, optional</span></dt><dd><p>Number of time steps to use in simulation if <cite>T</cite> is not provided as
+an array (auto-computed if not given); ignored if the system is
+discrete time.</p>
+</dd>
+<dt><strong>transpose</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, transpose all input and output arrays (for backward
+compatibility with MATLAB and <cite>scipy.signal.lsim</cite>).  Default
+value is False.</p>
+</dd>
+<dt><strong>return_states (or return_x)</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return the state vector when assigning to a tuple
+(default = False).  See <cite>forced_response</cite> for more details.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>By default, if a system is single-input, single-output (SISO) then
+the output response is returned as a 1D array (indexed by time).
+If <cite>squeeze</cite> = True, remove single-dimensional entries from the
+shape of the output even if the system is not SISO. If
+<cite>squeeze</cite> = False, keep the output as a 2D array (indexed by the
+output number and time) even if the system is SISO. The default
+value can be set using
+<cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>results</strong><span class="classifier"><cite>TimeResponseData</cite> or <cite>TimeResponseList</cite></span></dt><dd><p>Time response represented as a <cite>TimeResponseData</cite> object or
+list of <cite>TimeResponseData</cite> objects.  See
+<cite>forced_response</cite> for additional information.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.timeresp.forced_response" title="control.timeresp.forced_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forced_response</span></code></a>, <a class="reference internal" href="#control.timeresp.initial_response" title="control.timeresp.initial_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_response</span></code></a>, <a class="reference internal" href="#control.timeresp.step_response" title="control.timeresp.step_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">step_response</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>This function uses the <cite>forced_response</cite> function to compute the time
+response. For continuous-time systems, the initial condition is altered
+to account for the initial impulse. For discrete-time systems, the
+impulse is sized so that it has unit area.  The impulse response for
+nonlinear systems is not implemented.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">rss</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span><span class="p">,</span> <span class="n">yout</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">impulse_response</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.timeresp.initial_response">
+<span class="sig-prename descclassname"><span class="pre">control.timeresp.</span></span><span class="sig-name descname"><span class="pre">initial_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sysdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/timeresp.html#initial_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.timeresp.initial_response" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the initial condition response for a linear system.</p>
+<p>If the system has multiple outputs (MIMO), optionally, one output
+may be selected. If no selection is made for the output, all
+outputs are given.</p>
+<p>For information on the <strong>shape</strong> of parameters <cite>T</cite>, <cite>X0</cite> and
+return values <cite>T</cite>, <cite>yout</cite>, see <span class="xref std std-ref">time-series-convention</span>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sysdata</strong><span class="classifier">I/O system or list of I/O systems</span></dt><dd><p>I/O system(s) for which initial response is computed.</p>
+</dd>
+<dt><strong>timepts (or T)</strong><span class="classifier">array_like or float, optional</span></dt><dd><p>Time vector, or simulation time duration if a number (time vector is
+auto-computed if not given; see  <cite>step_response</cite> for more detail).</p>
+</dd>
+<dt><strong>initial_state (or X0)</strong><span class="classifier">array_like or float, optional</span></dt><dd><p>Initial condition (default = 0).  Numbers are converted to constant
+arrays with the correct shape.</p>
+</dd>
+<dt><strong>output_indices (or output)</strong><span class="classifier">int</span></dt><dd><p>Index of the output that will be used in this simulation. Set
+to None to not trim outputs.</p>
+</dd>
+<dt><strong>timepts_num (or T_num)</strong><span class="classifier">int, optional</span></dt><dd><p>Number of time steps to use in simulation if <cite>timepts</cite> is not
+provided as an array (auto-computed if not given); ignored if the
+system is discrete time.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>If system is a nonlinear I/O system, set parameter values.</p>
+</dd>
+<dt><strong>transpose</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, transpose all input and output arrays (for backward
+compatibility with MATLAB and <cite>scipy.signal.lsim</cite>).  Default
+value is False.</p>
+</dd>
+<dt><strong>return_states (or return_x)</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return the state vector when assigning to a tuple
+(default = False).  See <cite>forced_response</cite> for more details.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>By default, if a system is single-input, single-output (SISO) then
+the output response is returned as a 1D array (indexed by time).
+If <cite>squeeze</cite> = True, remove single-dimensional entries from the
+shape of the output even if the system is not SISO. If
+<cite>squeeze</cite> = False, keep the output as a 2D array (indexed by the
+output number and time) even if the system is SISO. The default
+value can be set using
+<cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>results</strong><span class="classifier"><cite>TimeResponseData</cite> or <cite>TimeResponseList</cite></span></dt><dd><p>Time response represented as a <cite>TimeResponseData</cite> object or
+list of <cite>TimeResponseData</cite> objects.  See
+<cite>forced_response</cite> for additional information.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.timeresp.forced_response" title="control.timeresp.forced_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forced_response</span></code></a>, <a class="reference internal" href="#control.timeresp.impulse_response" title="control.timeresp.impulse_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">impulse_response</span></code></a>, <a class="reference internal" href="#control.timeresp.step_response" title="control.timeresp.step_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">step_response</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>This function uses the <cite>forced_response</cite> function with the input set to
+zero.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">rss</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span><span class="p">,</span> <span class="n">yout</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">initial_response</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.timeresp.step_info">
+<span class="sig-prename descclassname"><span class="pre">control.timeresp.</span></span><span class="sig-name descname"><span class="pre">step_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sysdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">final_output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">SettlingTimeThreshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.02</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">RiseTimeLimits</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(0.1,</span> <span class="pre">0.9)</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/timeresp.html#step_info"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.timeresp.step_info" title="Link to this definition">¶</a></dt>
+<dd><p>Step response characteristics (rise time, settling time, etc).</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>sysdata</strong><span class="classifier"><cite>StateSpace</cite> or <cite>TransferFunction</cite> or array_like</span></dt><dd><p>The system data. Either LTI system to simulate (<cite>StateSpace</cite>,
+<cite>TransferFunction</cite>), or a time series of step response data.</p>
+</dd>
+<dt><strong>timepts (or T)</strong><span class="classifier">array_like or float, optional</span></dt><dd><p>Time vector, or simulation time duration if a number (time vector is
+auto-computed if not given, see <cite>step_response</cite> for more detail).
+Required, if sysdata is a time series of response data.</p>
+</dd>
+<dt><strong>timepts_num (or T_num)</strong><span class="classifier">int, optional</span></dt><dd><p>Number of time steps to use in simulation if <cite>T</cite> is not provided as
+an array; auto-computed if not given; ignored if sysdata is a
+discrete-time system or a time series or response data.</p>
+</dd>
+<dt><strong>final_output (or yfinal)</strong><span class="classifier">scalar or array_like, optional</span></dt><dd><p>Steady-state response. If not given, sysdata.dcgain() is used for
+systems to simulate and the last value of the the response data is
+used for a given time series of response data. Scalar for SISO,
+(noutputs, ninputs) array_like for MIMO systems.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>If system is a nonlinear I/O system, set parameter values.</p>
+</dd>
+<dt><strong>SettlingTimeThreshold</strong><span class="classifier">float, optional</span></dt><dd><p>Defines the error to compute settling time (default = 0.02).</p>
+</dd>
+<dt><strong>RiseTimeLimits</strong><span class="classifier">tuple (lower_threshold, upper_threshold)</span></dt><dd><p>Defines the lower and upper threshold for RiseTime computation.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>S</strong><span class="classifier">dict or list of list of dict</span></dt><dd><p>If <cite>sysdata</cite> corresponds to a SISO system, <cite>S</cite> is a dictionary
+containing:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>‘RiseTime’: Time from 10% to 90% of the steady-state value.</p></li>
+<li><p>‘SettlingTime’: Time to enter inside a default error of 2%.</p></li>
+<li><p>‘SettlingMin’: Minimum value after <cite>RiseTime</cite>.</p></li>
+<li><p>‘SettlingMax’: Maximum value after <cite>RiseTime</cite>.</p></li>
+<li><p>‘Overshoot’: Percentage of the peak relative to steady value.</p></li>
+<li><p>‘Undershoot’: Percentage of undershoot.</p></li>
+<li><p>‘Peak’: Absolute peak value.</p></li>
+<li><p>‘PeakTime’: Time that the first peak value is obtained.</p></li>
+<li><p>‘SteadyStateValue’: Steady-state value.</p></li>
+</ul>
+</div></blockquote>
+<p>If <cite>sysdata</cite> corresponds to a MIMO system, <cite>S</cite> is a 2D list of dicts.
+To get the step response characteristics from the jth input to the
+ith output, access <code class="docutils literal notranslate"><span class="pre">S[i][j]</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.timeresp.step_response" title="control.timeresp.step_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">step_response</span></code></a>, <a class="reference internal" href="#control.timeresp.forced_response" title="control.timeresp.forced_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forced_response</span></code></a>, <a class="reference internal" href="#control.timeresp.initial_response" title="control.timeresp.initial_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_response</span></code></a>, <a class="reference internal" href="#control.timeresp.impulse_response" title="control.timeresp.impulse_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">impulse_response</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">TransferFunction</span><span class="p">([</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">step_info</span><span class="p">(</span><span class="n">sys</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">S</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">S</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="si">:</span><span class="s2">3.4</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="gp">...</span>
+<span class="go">RiseTime: 1.256</span>
+<span class="go">SettlingTime: 9.071</span>
+<span class="go">SettlingMin: 0.9011</span>
+<span class="go">SettlingMax: 1.208</span>
+<span class="go">Overshoot: 20.85</span>
+<span class="go">Undershoot: 27.88</span>
+<span class="go">Peak: 1.208</span>
+<span class="go">PeakTime: 4.187</span>
+<span class="go">SteadyStateValue: 1.0</span>
+</pre></div>
+</div>
+<p>MIMO System: Simulate until a final time of 10. Get the step response
+characteristics for the second input and specify a 5% error until the
+signal is considered settled.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">sys</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">StateSpace</span><span class="p">([[</span><span class="o">-</span><span class="mf">1.</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.</span><span class="p">],</span>
+<span class="gp">... </span>                  <span class="p">[</span><span class="mf">1.</span><span class="p">,</span> <span class="mf">0.</span><span class="p">]],</span>
+<span class="gp">... </span>                 <span class="p">[[</span><span class="o">-</span><span class="mf">1.</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.</span><span class="p">),</span> <span class="mf">1.</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.</span><span class="p">)],</span>
+<span class="gp">... </span>                  <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span>
+<span class="gp">... </span>                 <span class="p">[[</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.</span><span class="p">),</span> <span class="o">-</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.</span><span class="p">)]],</span>
+<span class="gp">... </span>                 <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">S</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">step_info</span><span class="p">(</span><span class="n">sys</span><span class="p">,</span> <span class="n">T</span><span class="o">=</span><span class="mf">10.</span><span class="p">,</span> <span class="n">SettlingTimeThreshold</span><span class="o">=</span><span class="mf">0.05</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">S</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="si">:</span><span class="s2">3.4</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="go">RiseTime: 1.212</span>
+<span class="go">SettlingTime: 6.061</span>
+<span class="go">SettlingMin: -1.209</span>
+<span class="go">SettlingMax: -0.9184</span>
+<span class="go">Overshoot: 20.87</span>
+<span class="go">Undershoot: 28.02</span>
+<span class="go">Peak: 1.209</span>
+<span class="go">PeakTime: 4.242</span>
+<span class="go">SteadyStateValue: -1.0</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="control.timeresp.step_response">
+<span class="sig-prename descclassname"><span class="pre">control.timeresp.</span></span><span class="sig-name descname"><span class="pre">step_response</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sysdata</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">initial_state</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">input_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_indices</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timepts_num</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">transpose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">squeeze</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/control/timeresp.html#step_response"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#control.timeresp.step_response" title="Link to this definition">¶</a></dt>
+<dd><p>Compute the step response for a linear system.</p>
+<p>If the system has multiple inputs and/or multiple outputs, the step
+response is computed for each input/output pair, with all other inputs
+set to zero.  Optionally, a single input and/or single output can be
+selected, in which case all other inputs are set to 0 and all other
+outputs are ignored.</p>
+<p>For information on the <strong>shape</strong> of parameters <cite>T</cite>, <cite>X0</cite> and
+return values <cite>T</cite>, <cite>yout</cite>, see <span class="xref std std-ref">time-series-convention</span>.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>sysdata</strong><span class="classifier">I/O system or list of I/O systems</span></dt><dd><p>I/O system(s) for which step response is computed.</p>
+</dd>
+<dt><strong>timepts (or T)</strong><span class="classifier">array_like or float, optional</span></dt><dd><p>Time vector, or simulation time duration if a number. If <cite>T</cite> is not
+provided, an attempt is made to create it automatically from the
+dynamics of the system. If the system continuous time, the time
+increment dt is chosen small enough to show the fastest mode, and
+the simulation time period tfinal long enough to show the slowest
+mode, excluding poles at the origin and pole-zero cancellations. If
+this results in too many time steps (&gt;5000), dt is reduced. If the
+system is discrete time, only tfinal is computed, and final is
+reduced if it requires too many simulation steps.</p>
+</dd>
+<dt><strong>initial_state (or X0)</strong><span class="classifier">array_like or float, optional</span></dt><dd><p>Initial condition (default = 0).  This can be used for a nonlinear
+system where the origin is not an equilibrium point.</p>
+</dd>
+<dt><strong>input_indices (or input)</strong><span class="classifier">int or list of int, optional</span></dt><dd><p>Only compute the step response for the listed input.  If not
+specified, the step responses for each independent input are
+computed (as separate traces).</p>
+</dd>
+<dt><strong>output_indices (or output)</strong><span class="classifier">int, optional</span></dt><dd><p>Only report the step response for the listed output.  If not
+specified, all outputs are reported.</p>
+</dd>
+<dt><strong>params</strong><span class="classifier">dict, optional</span></dt><dd><p>If system is a nonlinear I/O system, set parameter values.</p>
+</dd>
+<dt><strong>timepts_num (or T_num)</strong><span class="classifier">int, optional</span></dt><dd><p>Number of time steps to use in simulation if <cite>T</cite> is not provided as
+an array (auto-computed if not given); ignored if the system is
+discrete time.</p>
+</dd>
+<dt><strong>transpose</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, transpose all input and output arrays (for backward
+compatibility with MATLAB and <cite>scipy.signal.lsim</cite>).  Default
+value is False.</p>
+</dd>
+<dt><strong>return_states (or return_x)</strong><span class="classifier">bool, optional</span></dt><dd><p>If True, return the state vector when assigning to a tuple
+(default = False).  See <cite>forced_response</cite> for more details.</p>
+</dd>
+<dt><strong>squeeze</strong><span class="classifier">bool, optional</span></dt><dd><p>By default, if a system is single-input, single-output (SISO) then
+the output response is returned as a 1D array (indexed by time).
+If <cite>squeeze</cite> = True, remove single-dimensional entries from the
+shape of the output even if the system is not SISO. If
+<cite>squeeze</cite> = False, keep the output as a 3D array (indexed by the
+output, input, and time) even if the system is SISO. The default
+value can be set using
+<cite>config.defaults[‘control.squeeze_time_response’]</cite>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl>
+<dt><strong>results</strong><span class="classifier"><cite>TimeResponseData</cite> or <cite>TimeResponseList</cite></span></dt><dd><p>Time response represented as a <cite>TimeResponseData</cite> object or
+list of <cite>TimeResponseData</cite> objects.  See
+<cite>forced_response</cite> for additional information.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#control.timeresp.forced_response" title="control.timeresp.forced_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">forced_response</span></code></a>, <a class="reference internal" href="#control.timeresp.initial_response" title="control.timeresp.initial_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">initial_response</span></code></a>, <a class="reference internal" href="#control.timeresp.impulse_response" title="control.timeresp.impulse_response"><code class="xref py py-obj docutils literal notranslate"><span class="pre">impulse_response</span></code></a></dt><dd></dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>This function uses the <cite>forced_response</cite> function with the input set to a
+unit step.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">G</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">rss</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">T</span><span class="p">,</span> <span class="n">yout</span> <span class="o">=</span> <span class="n">ct</span><span class="o">.</span><span class="n">step_response</span><span class="p">(</span><span class="n">G</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="control.xferfcn.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">control.xferfcn module</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="control.timeplot.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">control.timeplot module</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">control.timeresp module</a><ul>
+<li><a class="reference internal" href="#control.timeresp.TimeResponseData"><code class="docutils literal notranslate"><span class="pre">TimeResponseData</span></code></a><ul>
+<li><a class="reference internal" href="#control.timeresp.TimeResponseData.inputs"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.inputs</span></code></a></li>
+<li><a class="reference internal" href="#control.timeresp.TimeResponseData.outputs"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.outputs</span></code></a></li>
+<li><a class="reference internal" href="#control.timeresp.TimeResponseData.plot"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.plot()</span></code></a></li>
+<li><a class="reference internal" href="#control.timeresp.TimeResponseData.squeeze"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.squeeze</span></code></a></li>
+<li><a class="reference internal" href="#control.timeresp.TimeResponseData.states"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.states</span></code></a></li>
+<li><a class="reference internal" href="#control.timeresp.TimeResponseData.time"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.time</span></code></a></li>
+<li><a class="reference internal" href="#control.timeresp.TimeResponseData.to_pandas"><code class="docutils literal notranslate"><span class="pre">TimeResponseData.to_pandas()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.timeresp.TimeResponseList"><code class="docutils literal notranslate"><span class="pre">TimeResponseList</span></code></a><ul>
+<li><a class="reference internal" href="#control.timeresp.TimeResponseList.plot"><code class="docutils literal notranslate"><span class="pre">TimeResponseList.plot()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#control.timeresp.forced_response"><code class="docutils literal notranslate"><span class="pre">forced_response()</span></code></a></li>
+<li><a class="reference internal" href="#control.timeresp.impulse_response"><code class="docutils literal notranslate"><span class="pre">impulse_response()</span></code></a></li>
+<li><a class="reference internal" href="#control.timeresp.initial_response"><code class="docutils literal notranslate"><span class="pre">initial_response()</span></code></a></li>
+<li><a class="reference internal" href="#control.timeresp.step_info"><code class="docutils literal notranslate"><span class="pre">step_info()</span></code></a></li>
+<li><a class="reference internal" href="#control.timeresp.step_response"><code class="docutils literal notranslate"><span class="pre">step_response()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=b36d651a"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    </body>
+</html>

@@ -1,0 +1,9 @@
+<map id="Eigen::Inverse&lt; XprType &gt;" name="Eigen::Inverse&lt; XprType &gt;">
+<area shape="rect" id="Node000001" title="Expression of the inverse of another expression." alt="" coords="464,91,642,117"/>
+<area shape="rect" id="Node000002" href="$class_eigen_1_1_inverse_impl.html" title=" " alt="" coords="230,5,368,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="383,60,497,90,492,90,383,66"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,13,177,72"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="192,40,232,42,227,43,193,45"/>
+<area shape="rect" id="Node000004" href="$struct_eigen_1_1internal_1_1ref__selector.html" title=" " alt="" coords="226,104,372,147"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="388,115,461,112,466,111,388,121"/>
+</map>

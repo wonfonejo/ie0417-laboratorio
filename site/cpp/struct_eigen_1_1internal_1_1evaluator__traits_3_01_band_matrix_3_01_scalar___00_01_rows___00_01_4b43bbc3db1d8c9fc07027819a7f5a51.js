@@ -1,0 +1,4 @@
+var struct_eigen_1_1internal_1_1evaluator__traits_3_01_band_matrix_3_01_scalar___00_01_rows___00_01_4b43bbc3db1d8c9fc07027819a7f5a51 =
+[
+    [ "Shape", "struct_eigen_1_1internal_1_1evaluator__traits_3_01_band_matrix_3_01_scalar___00_01_rows___00_01_4b43bbc3db1d8c9fc07027819a7f5a51.html#ad67b9b3f5d855576273d5b26c8c6aa0c", null ]
+];
